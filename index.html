@@ -235,6 +235,26 @@ textarea{resize:vertical;min-height:64px}
 .chint{color:var(--mute);font-size:12px;margin:12px 2px 0}
 .modal{position:fixed;inset:0;background:rgba(20,20,24,.35);display:none;align-items:center;justify-content:center;z-index:9}
 .modal.on{display:flex}
+.ibox{width:min(1280px,96vw)!important;max-width:none!important;max-height:92vh;display:flex;flex-direction:column;padding:18px 20px!important}
+.idrop{border:2px dashed #d9d6de;border-radius:12px;padding:18px;text-align:center;color:var(--mute);cursor:pointer;font-size:14px}.idrop small{display:block;font-size:12px;margin-top:3px}.idrop.over{border-color:var(--acc);background:var(--acc-soft)}
+.ilist{flex:1;overflow:auto;margin-top:12px}.ilist table{width:100%;border-collapse:collapse;font-size:12px}
+.ilist th{background:var(--acc);font-size:10.5px;text-transform:uppercase;letter-spacing:.3px;padding:6px 4px;text-align:left;position:sticky;top:0}
+.ilist td{border-bottom:1px solid var(--line);padding:4px;vertical-align:top}.ilist td input{width:100%;font:inherit;font-size:12px;border:1px solid var(--line);border-radius:6px;padding:4px 5px;background:#fff}
+.ilist td textarea{width:100%;font:inherit;font-size:12px;border:1px solid var(--line);border-radius:6px;padding:4px 5px;resize:vertical;min-height:44px}
+.ilist .ist{font-size:11px;white-space:nowrap}.ilist .ist.dup{color:#b3261e}.ilist .ist.ok{color:#2e7d32}.ilist .ist.warn{color:var(--acc-ink)}.ilist td.ifile{max-width:150px;word-break:break-all;color:var(--mute)}
+.fbox{width:min(860px,92vw)!important;max-width:none!important;height:88vh;display:flex;flex-direction:column;padding:18px 20px!important}
+.fhead{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;margin-bottom:12px}.fhead h3{margin:0}.fhead small{color:var(--mute);font-size:12px}
+.fbtns{display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end}.fbody{flex:1;overflow:auto;background:var(--bg);border-radius:10px;padding:14px 10px}
+.sheet td.fcell .fdoc,.sheet td.fcell .fadd{display:block;margin:2px auto 0;border:0;background:none;font:inherit;font-size:11px;cursor:pointer;padding:2px 4px;border-radius:6px;white-space:nowrap;max-width:100%;overflow:hidden;text-overflow:ellipsis}
+.sheet td.fcell .fdoc{color:var(--acc-ink);font-weight:600}.sheet td.fcell .fdoc:hover{background:rgba(247,178,124,.25)}
+.sheet td.fcell .fnot{display:block;font-size:10px;color:#8d8b90;margin-top:1px;line-height:1.2}
+.sheet td.fcell .fadd{color:#b3b1b8}.sheet td.fcell .fadd:hover{color:var(--acc-ink)}
+.sheet tr.fover td:not(.notea):not(.acts){background:#fff4ea!important;outline:2px dashed #f7b27c;outline-offset:-2px}
+.shlist{margin-top:10px;display:flex;flex-direction:column;gap:6px;max-height:280px;overflow:auto}.shlist.off{opacity:.4;pointer-events:none}
+.shp{display:flex;gap:12px;align-items:center;justify-content:flex-start;text-align:left;border:1px solid var(--line);border-radius:10px;padding:8px 12px;cursor:pointer}.shp input{width:16px!important;height:16px;flex:none;margin:0;accent-color:#f7b27c}.shp span{flex:1;min-width:0}
+.shp b{display:block;font-size:13px}.shp small{color:var(--mute);font-size:11.5px}
+.vetochk.light{background:#fff;color:var(--ink);border:1px solid var(--line)}
+.camp i.lock{font-style:normal;font-size:11px;opacity:.7;margin-left:4px}
 .modal .box{background:#fff;border-radius:14px;width:420px;padding:22px;box-shadow:0 20px 60px rgba(0,0,0,.25)}
 .modal h3{margin:0 0 6px}
 .toast{position:fixed;bottom:22px;left:50%;transform:translateX(-50%);background:#1c1c1f;color:#fff;padding:10px 16px;border-radius:10px;font-size:12.5px;opacity:0;transition:.2s;pointer-events:none}
@@ -271,12 +291,13 @@ textarea{resize:vertical;min-height:64px}
       </div></div>
     </div>
 
-    <div class="grp" id="g-camp"><h4>Campagnes</h4><div class="sbst off" id="sbStatus" hidden></div><div id="campList" class="camplist"></div><button class="link" id="campNew">＋ Créer une campagne à l'avance</button><datalist id="campNames"></datalist>
+    <div class="grp" id="g-camp"><h4>Campagnes</h4><div class="sbst off" id="sbStatus">Local (non partagé)</div><div id="campList" class="camplist"></div><button class="link" id="campNew">＋ Créer une campagne à l'avance</button><datalist id="campNames"></datalist>
 </div>
 
     <div class="used"><span class="usedline">Modèle utilisé : <b id="used">Contrat 9</b></span>
       <button class="link" id="newBtn">＋ Nouveau contrat (formulaire vide)</button>
-      <button class="link" id="setBtn">⚙︎ Réglages (signature)</button>
+      <button class="link" id="impBtn" title="Glisser des contrats PDF déjà signés pour les ajouter au tableau">⤒ Importer des contrats existants</button>
+      <button class="link" id="setBtn">⚙︎ Réglages (signature, partage)</button>
     </div>
   </aside>
 
@@ -498,6 +519,7 @@ textarea{resize:vertical;min-height:64px}
     <input class="ctitle" id="cTitle" title="Titre de la colonne A (nom de la campagne)">
     <label class="fees">Fees MAX <input id="cFees" inputmode="decimal" placeholder="€ HT"></label>
     <span class="status" id="cCount"></span>
+    <button class="btn sec" id="cShare" style="display:none" title="Choisir qui voit cette campagne">👥 Toute l’équipe</button>
     <button class="btn sec" id="cDelete" title="Supprimer la campagne de la liste">Supprimer</button>
     <button class="btn sec" id="cClose">Fermer</button>
     <button class="btn pri" id="cExcel">Télécharger en Excel</button>
@@ -505,6 +527,33 @@ textarea{resize:vertical;min-height:64px}
   <div class="cbody"><div id="cSheet"></div>
     <p class="chint">Chaque PDF généré ajoute (ou met à jour) l'influenceur dans sa campagne. Toutes les cases sont modifiables ici avant l'export.</p></div>
 </section>
+<div class="modal" id="shareM"><div class="box">
+  <h3 id="shTitle">Qui voit cette campagne ?</h3>
+  <label class="vetochk light" style="margin-top:12px"><input type="radio" name="shm" value="all"><span><b>Toute l’équipe</b></span></label>
+  <label class="vetochk light" style="margin-top:6px"><input type="radio" name="shm" value="sel"><span><b>Seulement les personnes cochées</b></span></label>
+  <div id="shList" class="shlist"></div>
+  <p class="hint" style="margin-top:10px">Toute personne qui a accès à la campagne peut modifier ce partage.</p>
+  <div style="display:flex;gap:8px;justify-content:flex-end;margin-top:12px"><button class="btn sec" id="shCancel">Annuler</button><button class="btn pri" id="shSave">Enregistrer</button></div>
+</div></div>
+<input type="file" id="factFile" accept="application/pdf,image/*" hidden>
+<div class="modal" id="notifM"><div class="box">
+  <h3 id="nfTitle">Facture ajoutée</h3>
+  <p class="hint" id="nfText" style="margin-top:8px"></p>
+  <label class="f" id="nfMailWrap" style="margin-top:10px;display:none"><span>E-mail de la comptable</span><input id="nfMail" type="email" placeholder="Ajouter son e-mail (gardé pour la prochaine fois)"></label>
+  <div style="display:flex;gap:8px;justify-content:flex-end;margin-top:14px;flex-wrap:wrap"><button class="btn sec" id="nfLater">Plus tard</button><button class="btn sec" id="nfGo">Notifier par e-mail</button><button class="btn pri" id="nfShare" style="display:none">Envoyer avec la facture jointe</button></div>
+</div></div>
+<input type="file" id="impFile" accept="application/pdf" multiple hidden>
+<div class="modal" id="impM"><div class="box ibox">
+  <div class="fhead"><div><h3>Importer des contrats existants</h3><small>Glissez un ou plusieurs contrats PDF : l’appli les lit, vous vérifiez, puis ils rejoignent leurs campagnes.</small></div>
+    <div class="fbtns"><button class="btn sec" id="impClose">Fermer</button><button class="btn pri" id="impGo" disabled>Ajouter au tableau</button></div></div>
+  <div id="impDrop" class="idrop">Glissez les contrats PDF ici<small>ou cliquez pour les choisir</small></div>
+  <div id="impList" class="ilist"></div>
+</div></div>
+<div class="modal" id="factM"><div class="box fbox">
+  <div class="fhead"><div><h3 id="fvTitle">Facture</h3><small id="fvName"></small></div>
+    <div class="fbtns"><button class="btn sec" id="fvDl">Télécharger</button><button class="btn sec" id="fvRep">Remplacer</button><button class="btn sec" id="fvDel">Supprimer</button><button class="btn pri" id="fvClose">Fermer</button></div></div>
+  <div id="fvBody" class="fbody"></div>
+</div></div>
 <div class="modal" id="settings"><div class="box">
   <h3>Réglages</h3>
   <label class="f" style="margin-top:10px"><span>Ton prénom (pour l’accueil)</span><input id="meName" placeholder="Ajouter ton prénom" autocomplete="given-name"></label>
@@ -512,16 +561,16 @@ textarea{resize:vertical;min-height:64px}
   <div class="drop" id="sigDrop"><div id="sigIn">Glissez l'image de signature ici<small>ou cliquez pour choisir</small></div></div>
   <input type="file" id="sigFile" accept="image/*" hidden>
   <div style="display:flex;gap:8px;justify-content:flex-end"><button class="btn sec" id="sigDel">Retirer la signature</button></div>
-  <div hidden><h3 style="margin-top:22px">Espace partagé (Supabase)</h3>
-  <p class="hint" style="margin-top:6px">Pour partager les campagnes avec l'équipe. Laissez vide pour travailler seule sur ce Mac.</p>
+  <div><h3 style="margin-top:22px">Espace partagé (Supabase)</h3>
+  <p class="hint" style="margin-top:6px" id="sbIntro">Pour partager les campagnes avec l'équipe. Laissez vide pour travailler seule sur ce Mac.</p>
   <div class="sbgrid">
-    <label class="f"><span>URL du projet</span><input id="sbUrl" placeholder="Ajouter l'URL (https://xxxx.supabase.co)" autocomplete="off"></label>
-    <label class="f"><span>Clé publique (anon / publishable)</span><input id="sbKey" placeholder="Ajouter la clé publique" autocomplete="off"></label>
+    <label class="f" id="sbUrlWrap"><span>URL du projet</span><input id="sbUrl" placeholder="Ajouter l'URL (https://xxxx.supabase.co)" autocomplete="off"></label>
+    <label class="f" id="sbKeyWrap"><span>Clé publique (anon / publishable)</span><input id="sbKey" placeholder="Ajouter la clé publique" autocomplete="off"></label>
     <label class="f"><span>Votre e-mail</span><input id="sbMail" type="email" placeholder="Ajouter votre e-mail" autocomplete="username"></label>
     <label class="f"><span>Mot de passe</span><input id="sbPass" type="password" placeholder="Ajouter votre mot de passe" autocomplete="current-password"></label>
   </div>
   <p class="hint" id="sbMsg" style="margin-top:8px"></p>
-  <button class="btn sec" id="sbOut">Se déconnecter</button><button class="btn sec" id="sbIn">Se connecter</button></div><div style="display:flex;gap:8px;justify-content:flex-end;margin-top:14px"><button class="btn pri" id="setClose">Fermer</button></div>
+  <div style="display:flex;gap:8px;justify-content:flex-end"><button class="btn sec" id="sbOut">Se déconnecter</button><button class="btn pri" id="sbIn">Se connecter</button></div></div><div style="display:flex;gap:8px;justify-content:flex-end;margin-top:14px"><button class="btn pri" id="setClose">Fermer</button></div>
 </div></div>
 <div class="toast" id="toast"></div>
 
@@ -529,6 +578,8 @@ textarea{resize:vertical;min-height:64px}
 <script src="pdfmake.min.js"></script>
 <script src="vfs_fonts.js"></script>
 <script src="exceljs.min.js"></script>
+<script src="config.js"></script>
+<script src="supabase.js"></script>
 <script src="pdfjs.min.js"></script>
 <script>
 'use strict';
@@ -1642,48 +1693,72 @@ const SB={client:null,user:null,snapC:{},snapL:{},ready:false,t:null,retry:null,
 const canon=o=>JSON.stringify(o,(k,v)=>v&&typeof v==='object'&&!Array.isArray(v)?Object.keys(v).sort().reduce((a,x)=>(a[x]=v[x],a),{}):v);
 const rowId=(c,r)=>c.key+'|'+String(r.handle||'').trim().toLowerCase();
 const campData=c=>{ const o=Object.assign({},c); delete o.rows; return o; };
-function sbCfg(){ try{ return JSON.parse(localStorage.getItem('ic_sb')||'null'); }catch(e){ return null; } }
+const FIXED=()=>{ const f=window.IC_CONFIG; return f&&f.url&&f.key?{url:String(f.url).trim().replace(/\/+$/,''),key:String(f.key).trim()}:null; };
+function sbCfg(){ let c=null; try{ c=JSON.parse(localStorage.getItem('ic_sb')||'null'); }catch(e){} const f=FIXED(); return f?Object.assign({},c||{},f):c; }
 function sbStatus(t,cls){ const el=document.getElementById('sbStatus'); if(el){ el.textContent=t; el.className='sbst '+cls; } const m=document.getElementById('sbMsg'); if(m) m.textContent=t; }
-function sbClient(){ return null; const c=sbCfg(); if(!c||!c.url||!c.key||!window.supabase) return null;
+function sbClient(){ const c=sbCfg(); if(!c||!c.url||!c.key||!window.supabase) return null;
   if(!SB.client||SB.client.__u!==c.url+c.key){ SB.client=window.supabase.createClient(c.url,c.key,{auth:{persistSession:true,storageKey:'ic_sb_auth',autoRefreshToken:true}}); SB.client.__u=c.url+c.key; }
   return SB.client; }
 async function sbInit(){
   const cl=sbClient(); if(!cl){ sbStatus('Local : campagnes gardées sur ce Mac','off'); return; }
   try{ const {data}=await cl.auth.getSession(); if(!data||!data.session){ sbStatus('Espace partagé : connectez-vous dans Réglages','warn'); return; }
-    SB.user=data.session.user; await sbPull(true); sbListen(); }catch(e){ sbStatus('Espace partagé injoignable : travail sur ce Mac','warn'); }
+    SB.user=data.session.user; helloUI(); await sbPull(true); sbListen(); }catch(e){ sbStatus('Espace partagé injoignable : travail sur ce Mac','warn'); }
 }
 function sbSnap(){ SB.snapC={}; SB.snapL={}; CAMPS.forEach(c=>{ SB.snapC[c.key]=canon(campData(c)); c.rows.forEach(r=>SB.snapL[rowId(c,r)]=canon(r)); }); }
 async function sbPull(first){
   const cl=SB.client; sbStatus('Synchronisation…','busy');
-  const [a,b]=await Promise.all([cl.from('campagnes').select('key,data'),cl.from('lignes').select('id,campagne_key,data')]);
+  const [a,b]=await Promise.all([cl.from('campagnes').select('key,data,membres'),cl.from('lignes').select('id,campagne_key,data')]);
   if(a.error||b.error){ sbStatus('Espace partagé : '+((a.error||b.error).message||'erreur'),'warn'); return; }
-  const remote=a.data.map(x=>Object.assign({},x.data,{key:x.key,rows:[]})), by=Object.fromEntries(remote.map(c=>[c.key,c]));
+  const remote=a.data.map(x=>Object.assign({},x.data,{key:x.key,membres:x.membres&&x.membres.length?x.membres:null,rows:[]})), by=Object.fromEntries(remote.map(c=>[c.key,c]));
   b.data.forEach(l=>{ if(by[l.campagne_key]) by[l.campagne_key].rows.push(l.data); });
   remote.forEach(c=>c.rows.sort((x,y)=>(x.created||x.updated||0)-(y.created||y.updated||0)));
   // ce qui n'existe que sur ce Mac (premier branchement)
   let extraC=0, extraL=0; const local=CAMPS;
-  local.forEach(c=>{ const rc=by[c.key]; if(!rc) extraC++; else c.rows.forEach(r=>{ if(!rc.rows.some(x=>rowId(rc,x)===rowId(c,r))) extraL++; }); });
+  const known=sbKnown(); local.forEach(c=>{ const rc=by[c.key]; if(!rc){ if(!known.has(c.key)) extraC++; } else c.rows.forEach(r=>{ if(!rc.rows.some(x=>rowId(rc,x)===rowId(c,r))) extraL++; }); });
   if(first&&local.length){ try{ localStorage.setItem('ic_camps_backup',JSON.stringify(local)); }catch(e){} } // copie de sécurité des campagnes de ce Mac
   const remoteSnapOnly=()=>{ CAMPS=remote; sbSnap(); };
   remoteSnapOnly();
   if(first&&(extraC||extraL)&&confirm(`Ce Mac contient ${extraC} campagne(s) et ${extraL} ligne(s) qui ne sont pas encore dans l'espace partagé.\n\nLes ajouter à l'espace partagé de l'équipe ?`)){
-    local.forEach(c=>{ const rc=by[c.key]; if(!rc){ CAMPS.push(c); return; } c.rows.forEach(r=>{ if(!rc.rows.some(x=>rowId(rc,x)===rowId(c,r))) rc.rows.push(r); }); });
+    local.forEach(c=>{ const rc=by[c.key]; if(!rc){ if(!known.has(c.key)) CAMPS.push(c); return; } c.rows.forEach(r=>{ if(!rc.rows.some(x=>rowId(rc,x)===rowId(c,r))) rc.rows.push(r); }); });
   }
   CAMPS.sort((x,y)=>(y.updated||0)-(x.updated||0));
-  SB.ready=true; localSaveCamps(); campList();
+  sbKnownAdd(remote.map(c=>c.key)); SB.ready=true; localSaveCamps(); campList(); sbMe(); shareUI();
   if(CUR){ CUR=CAMPS.find(c=>c.key===CUR.key)||null; if(CUR) drawSheet(); else document.getElementById('campView').classList.remove('on'); }
   await sbPush();
 }
+function sbKnownKey(){ return 'ic_sb_known_'+((SB.user&&SB.user.email)||'').toLowerCase(); }
+function sbKnown(){ try{ return new Set(JSON.parse(localStorage.getItem(sbKnownKey())||'[]')); }catch(e){ return new Set(); } }
+function sbKnownAdd(keys){ const k=sbKnown(); keys.forEach(x=>k.add(x)); try{ localStorage.setItem(sbKnownKey(),JSON.stringify([...k])); }catch(e){} }
+const myMail=()=>((SB.user&&SB.user.email)||'').toLowerCase();
+async function sbMe(){ if(!SB.client||!SB.user) return; try{ await SB.client.from('equipe').upsert([{email:myMail(),prenom:meName()||'',updated_at:new Date().toISOString()}]); }catch(e){} }
+function shareUI(){ const b=document.getElementById('cShare'); if(!b) return; const on=!!(SB.ready&&CUR); b.style.display=on?'':'none';
+  if(on) b.textContent=CUR.membres&&CUR.membres.length?`👥 Partagée avec ${CUR.membres.length} pers.`:'👥 Toute l’équipe'; }
+let SHARE_TEAM=[];
+async function shareOpen(){ if(!CUR||!SB.client) return;
+  const r=await SB.client.from('equipe').select('email,prenom'); SHARE_TEAM=(r&&r.data||[]).map(x=>({email:String(x.email||'').toLowerCase(),prenom:x.prenom||''}));
+  if(!SHARE_TEAM.some(x=>x.email===myMail())) SHARE_TEAM.push({email:myMail(),prenom:meName()||''});
+  (CUR.membres||[]).forEach(m=>{ m=String(m).toLowerCase(); if(!SHARE_TEAM.some(x=>x.email===m)) SHARE_TEAM.push({email:m,prenom:''}); });
+  SHARE_TEAM.sort((a,b)=>(a.prenom||a.email).localeCompare(b.prenom||b.email,'fr'));
+  const sel=!!(CUR.membres&&CUR.membres.length), mem=new Set((CUR.membres||[]).map(x=>String(x).toLowerCase()));
+  document.getElementById('shTitle').textContent=`Qui voit « ${CUR.name} » ?`;
+  document.querySelector(`#shareM input[name="shm"][value="${sel?'sel':'all'}"]`).checked=true;
+  document.getElementById('shList').innerHTML=SHARE_TEAM.map(x=>{ const me=x.email===myMail();
+    return `<label class="shp"><input type="checkbox" value="${esc(x.email)}"${me||mem.has(x.email)?' checked':''}${me?' disabled':''}><span><b>${esc(x.prenom||x.email.split('@')[0])}${me?' (vous)':''}</b><small>${esc(x.email)}</small></span></label>`; }).join('');
+  shareMode(); document.getElementById('shareM').classList.add('on'); }
+function shareMode(){ const all=document.querySelector('#shareM input[name="shm"][value="all"]').checked; document.getElementById('shList').classList.toggle('off',all); }
+// resynchronisation : nouvelle campagne partagée avec moi, ou retour sur l'appli (accès retirés)
+function sbResync(ms){ clearTimeout(SB.rs); SB.rs=setTimeout(async()=>{ if(!SB.ready||!SB.client) return; SB.pushOk=false; await sbPush(); if(SB.pushOk) await sbPull(false); },ms||0); }
+document.addEventListener('visibilitychange',()=>{ if(document.visibilityState==='visible'&&SB.ready&&Date.now()-(SB.lastRs||0)>30000){ SB.lastRs=Date.now(); sbResync(0); } });
 function sbQueue(){ if(!SB.ready) return; clearTimeout(SB.t); SB.t=setTimeout(sbPush,500); }
 async function sbPush(){
   if(!SB.ready||!SB.client) return;
   const now=new Date().toISOString(), who=SB.user&&SB.user.email||'';
   const curC={}, curL={}, owner={};
   CAMPS.forEach(c=>{ curC[c.key]=canon(campData(c)); c.rows.forEach(r=>{ const id=rowId(c,r); curL[id]=canon(r); owner[id]=c.key; }); });
-  const upC=Object.keys(curC).filter(k=>curC[k]!==SB.snapC[k]).map(k=>({key:k,data:JSON.parse(curC[k]),updated_at:now,updated_by:who}));
+  const upC=Object.keys(curC).filter(k=>curC[k]!==SB.snapC[k]).map(k=>{ const d=JSON.parse(curC[k]); return {key:k,data:d,membres:d.membres&&d.membres.length?d.membres:null,updated_at:now,updated_by:who}; });
   const upL=Object.keys(curL).filter(k=>curL[k]!==SB.snapL[k]).map(k=>({id:k,campagne_key:owner[k],data:JSON.parse(curL[k]),updated_at:now,updated_by:who}));
   const delC=Object.keys(SB.snapC).filter(k=>!(k in curC)), delL=Object.keys(SB.snapL).filter(k=>!(k in curL));
-  if(!upC.length&&!upL.length&&!delC.length&&!delL.length){ sbStatus('● Partagé · '+who,'ok'); return; }
+  if(!upC.length&&!upL.length&&!delC.length&&!delL.length){ SB.pushOk=true; sbStatus('● Partagé · '+who,'ok'); return; }
   sbStatus('Envoi…','busy');
   try{
     const ck=r=>{ if(r&&r.error) throw r.error; };
@@ -1691,10 +1766,11 @@ async function sbPush(){
     if(upL.length) ck(await SB.client.from('lignes').upsert(upL));
     if(delL.length) ck(await SB.client.from('lignes').delete().in('id',delL));
     if(delC.length) ck(await SB.client.from('campagnes').delete().in('key',delC));
-    upC.forEach(x=>SB.snapC[x.key]=curC[x.key]); upL.forEach(x=>SB.snapL[x.id]=curL[x.id]);
+    sbKnownAdd(upC.map(x=>x.key)); upC.forEach(x=>SB.snapC[x.key]=curC[x.key]); upL.forEach(x=>SB.snapL[x.id]=curL[x.id]);
     delC.forEach(k=>delete SB.snapC[k]); delL.forEach(k=>delete SB.snapL[k]);
-    sbStatus('● Partagé · '+who,'ok'); clearTimeout(SB.retry);
-  }catch(e){ sbStatus('Hors ligne : modifications gardées sur ce Mac, nouvel essai…','warn'); clearTimeout(SB.retry); SB.retry=setTimeout(sbPush,20000); }
+    sbStatus('● Partagé · '+who,'ok'); clearTimeout(SB.retry); SB.pushOk=true;
+  }catch(e){ if(e&&(e.code==='42501'||/row-level security/i.test(e.message||''))){ sbStatus('Une campagne du même nom existe déjà dans l’équipe sans vous être partagée : renommez la vôtre ou demandez à y être ajoutée.','warn'); return; }
+    SB.pushOk=false; sbStatus('Hors ligne : modifications gardées sur ce Mac, nouvel essai…','warn'); clearTimeout(SB.retry); SB.retry=setTimeout(sbPush,20000); }
 }
 function sbRefresh(key){
   localSaveCamps(); campList();
@@ -1708,8 +1784,9 @@ function sbListen(){
       if(p.eventType==='DELETE'){ const k=p.old&&p.old.key; if(!k) return; CAMPS=CAMPS.filter(c=>c.key!==k); delete SB.snapC[k]; Object.keys(SB.snapL).forEach(id=>{ if(id.startsWith(k+'|')) delete SB.snapL[id]; }); sbRefresh(k); return; }
       const d=p.new, cs=canon(Object.assign({},d.data,{key:d.key})); if(SB.snapC[d.key]===cs) return;
       let c=CAMPS.find(x=>x.key===d.key);
-      if(c){ const rows=c.rows; Object.keys(c).forEach(k=>delete c[k]); Object.assign(c,d.data,{key:d.key,rows}); } else { c=Object.assign({},d.data,{key:d.key,rows:[]}); CAMPS.unshift(c); }
-      SB.snapC[d.key]=canon(campData(c)); sbRefresh(d.key); })
+      const mb=d.membres&&d.membres.length?d.membres:null; const isNew=!c;
+      if(c){ const rows=c.rows; Object.keys(c).forEach(k=>delete c[k]); Object.assign(c,d.data,{key:d.key,membres:mb,rows}); } else { c=Object.assign({},d.data,{key:d.key,membres:mb,rows:[]}); CAMPS.unshift(c); }
+      SB.snapC[d.key]=canon(campData(c)); sbRefresh(d.key); if(isNew) sbResync(400); })
     .on('postgres_changes',{event:'*',schema:'public',table:'lignes'},p=>{
       if(p.eventType==='DELETE'){ const id=p.old&&p.old.id; if(!id) return; delete SB.snapL[id];
         let key=null; CAMPS.forEach(c=>{ const i=c.rows.findIndex(r=>rowId(c,r)===id); if(i>=0){ c.rows.splice(i,1); key=c.key; } }); sbRefresh(key); return; }
@@ -1720,19 +1797,20 @@ function sbListen(){
     .subscribe();
 }
 document.addEventListener('focusout',e=>{ if(SB.redraw&&CUR&&e.target.closest&&e.target.closest('#cSheet')){ setTimeout(()=>{ if(!document.getElementById('cSheet').contains(document.activeElement)){ SB.redraw=false; drawSheet(); } },50); } });
-function sbFillForm(){ const c=sbCfg()||{}; document.getElementById('sbUrl').value=c.url||''; document.getElementById('sbKey').value=c.key||''; document.getElementById('sbMail').value=(SB.user&&SB.user.email)||c.mail||''; document.getElementById('sbPass').value=''; }
+function sbFixedUI(){ const f=!!FIXED(); ['sbUrlWrap','sbKeyWrap'].forEach(id=>document.getElementById(id).style.display=f?'none':''); document.getElementById('sbIntro').textContent=f?'Connectez-vous avec l’e-mail et le mot de passe reçus de votre administratrice.':'Pour partager les campagnes avec l’équipe. Laissez vide pour travailler seule sur ce Mac.'; }
+function sbFillForm(){ sbFixedUI(); const c=sbCfg()||{}; document.getElementById('sbUrl').value=c.url||''; document.getElementById('sbKey').value=c.key||''; document.getElementById('sbMail').value=(SB.user&&SB.user.email)||c.mail||''; document.getElementById('sbPass').value=''; }
 document.getElementById('sbIn').onclick=async()=>{
-  const url=document.getElementById('sbUrl').value.trim().replace(/\/+$/,''), key=document.getElementById('sbKey').value.trim(), mail=document.getElementById('sbMail').value.trim(), pass=document.getElementById('sbPass').value;
-  if(!url||!key||!mail||!pass){ sbStatus('Remplissez l’URL, la clé, l’e-mail et le mot de passe','warn'); return; }
+  const F=FIXED(), url=F?F.url:document.getElementById('sbUrl').value.trim().replace(/\/+$/,''), key=F?F.key:document.getElementById('sbKey').value.trim(), mail=document.getElementById('sbMail').value.trim(), pass=document.getElementById('sbPass').value;
+  if(!url||!key||!mail||!pass){ sbStatus(F?'Remplissez votre e-mail et votre mot de passe':'Remplissez l’URL, la clé, l’e-mail et le mot de passe','warn'); return; }
   try{ localStorage.setItem('ic_sb',JSON.stringify({url,key,mail})); }catch(e){}
   const cl=sbClient(); if(!cl){ sbStatus('Bibliothèque Supabase non chargée','warn'); return; }
   sbStatus('Connexion…','busy');
   const {data,error}=await cl.auth.signInWithPassword({email:mail,password:pass});
   if(error){ sbStatus('Connexion refusée : '+error.message,'warn'); return; }
-  SB.user=data.user; document.getElementById('sbPass').value=''; await sbPull(true); sbListen(); toast('Espace partagé connecté');
+  SB.user=data.user; helloUI(); document.getElementById('sbPass').value=''; await sbPull(true); sbListen(); toast('Espace partagé connecté');
 };
 document.getElementById('sbOut').onclick=async()=>{ try{ if(SB.client) await SB.client.auth.signOut(); }catch(e){}
-  SB.ready=false; SB.user=null; try{ SB.client&&SB.client.removeAllChannels(); }catch(e){} sbStatus('Déconnecté : campagnes gardées sur ce Mac','off'); toast('Déconnecté'); };
+  SB.ready=false; SB.user=null; helloUI(); try{ SB.client&&SB.client.removeAllChannels(); }catch(e){} sbStatus('Déconnecté : campagnes gardées sur ce Mac','off'); toast('Déconnecté'); };
 const campKey=()=>(campagne()+' '+S.annee).trim().toLowerCase();
 // deal contenus en version courte pour le tableau
 function dealText(){
@@ -1810,7 +1888,7 @@ function campList(){
     const list=CAMPS.map((c,i)=>[c,i]).filter(([c])=>campYear(c)===y), open=OPEN_YEARS.includes(y);
     const tot=list.reduce((t,[c])=>t+c.rows.reduce((a,r)=>a+rPrix(r),0),0);
     return `<div class="year${open?' open':''}"><button class="yhead" data-y="${esc(y)}"><i>${open?'▾':'▸'}</i><b>${esc(y)}</b><span>${list.length} campagne${list.length>1?'s':''} · ${kEur(tot)}</span></button>
-      ${open?list.map(([c,i])=>`<button class="camp${CUR===c?' on':''}" data-i="${i}"><b>${esc(c.name)}</b><span>${c.rows.length}</span></button>`).join('')+
+      ${open?list.map(([c,i])=>`<button class="camp${CUR===c?' on':''}" data-i="${i}"><b>${esc(c.name)}${c.membres&&c.membres.length?'<i class="lock" title="Partagée avec certaines personnes seulement">🔒</i>':''}</b><span>${c.rows.length}</span></button>`).join('')+
         `<button class="link yexcel" data-yx="${esc(y)}">⤓ Excel ${esc(y)} (toutes les campagnes)</button>`:''}</div>`;
   }).join('');
 }
@@ -1826,16 +1904,85 @@ function openCamp(c){
 }
 const PAY_OPTS=['Paiement en attente','Payé'], FACT_OPTS=['En attente','Envoyé','Payé'];
 const rowSt=r=>r.cancelled?'':r.sophie==='Payé'?' st-paid':r.facture==='Envoyé'?' st-sent':'';
-function stSel(i,f,v,opts,def){ v=v||def||''; const all=v&&!opts.includes(v)?[v,...opts]:opts;
-  return `<div class="stw${v?'':' empty'}"><span>${esc(v||'à remplir')}</span><select class="stsel" data-r="${i}" data-f="${f}">${def?'':'<option value="">à remplir</option>'}${all.map(o=>`<option${o===v?' selected':''}>${esc(o)}</option>`).join('')}</select></div>`; }
+const factLab=r=>r.facture==='Envoyé'&&r.factureLe?'Envoyé le '+fmtDate(r.factureLe):'';
+function stSel(i,f,v,opts,def,label){ v=v||def||''; const all=v&&!opts.includes(v)?[v,...opts]:opts;
+  return `<div class="stw${v?'':' empty'}"><span>${esc(label||v||'à remplir')}</span><select class="stsel" data-r="${i}" data-f="${f}">${def?'':'<option value="">à remplir</option>'}${all.map(o=>`<option${o===v?' selected':''}>${esc(o)}</option>`).join('')}</select></div>`; }
+// ---------- factures : glisser-déposer + aperçu ----------
+const FDB={ db:null, open(){ return this.db||(this.db=new Promise((res,rej)=>{ const q=indexedDB.open('ic_factures',1); q.onupgradeneeded=()=>q.result.createObjectStore('f'); q.onsuccess=()=>res(q.result); q.onerror=()=>rej(q.error); })); },
+  async put(id,blob){ const d=await this.open(); return new Promise((res,rej)=>{ const t=d.transaction('f','readwrite'); t.objectStore('f').put(blob,id); t.oncomplete=()=>res(); t.onerror=()=>rej(t.error); }); },
+  async get(id){ const d=await this.open(); return new Promise((res,rej)=>{ const q=d.transaction('f').objectStore('f').get(id); q.onsuccess=()=>res(q.result||null); q.onerror=()=>rej(q.error); }); },
+  async del(id){ const d=await this.open(); return new Promise(res=>{ const t=d.transaction('f','readwrite'); t.objectStore('f').delete(id); t.oncomplete=()=>res(); t.onerror=()=>res(); }); } };
+const hexKey=k=>[...new TextEncoder().encode(k)].map(b=>b.toString(16).padStart(2,'0')).join('');
+const FACT_OK=f=>f&&(/pdf$/i.test(f.type)||/\.pdf$/i.test(f.name)||/^image\//.test(f.type));
+async function factPut(c,r,file){
+  const uid=Date.now().toString(36)+Math.random().toString(36).slice(2,7), safe=file.name.replace(/[^\w.\-]+/g,'_').slice(-60);
+  const meta={name:file.name,type:file.type||(/\.pdf$/i.test(file.name)?'application/pdf':''),size:file.size,at:Date.now()};
+  if(typeof SB!=='undefined'&&SB.ready&&SB.client&&SB.client.storage){
+    const path=hexKey(c.key)+'/'+uid+'-'+safe; const up=await SB.client.storage.from('factures').upload(path,file,{contentType:meta.type||undefined,upsert:true});
+    if(up&&up.error) throw up.error; Object.assign(meta,{where:'sb',path}); }
+  else { const id='f-'+uid; await FDB.put(id,file); Object.assign(meta,{where:'local',id}); }
+  return meta; }
+async function factGet(m){ if(!m) return null;
+  if(m.where==='sb'){ if(typeof SB==='undefined'||!SB.client) return null; const r=await SB.client.storage.from('factures').download(m.path); return r&&r.data||null; }
+  return FDB.get(m.id); }
+async function factDel(m){ if(!m) return; try{ if(m.where==='sb'){ if(SB.client) await SB.client.storage.from('factures').remove([m.path]); } else await FDB.del(m.id); }catch(e){} }
+async function factDrop(i,file){ const c=CUR, r=c&&c.rows[i]; if(!r) return;
+  if(!FACT_OK(file)){ toast('Glissez une facture en PDF ou en image'); return; }
+  toast('Facture en cours d’ajout…');
+  try{ const old=r.factureDoc; const m=await factPut(c,r,file); r.factureDoc=m; if(old) factDel(old);
+    r.factureLe=TODAY(); if(r.sophie!=='Payé'&&r.facture!=='Payé') r.facture='Envoyé';
+    saveCamps(); drawSheet(); toast('Facture de @'+r.handle+' ajoutée'); }
+  catch(e){ toast('Impossible d’ajouter la facture'+(e&&e.message?' : '+e.message:'')); } }
+let FV={i:-1,url:''};
+const cpGet=()=>{ try{ return {name:(localStorage.getItem('ic_cp_name')||'').trim()||'Sophie',mail:(localStorage.getItem('ic_cp_mail')||'').trim()}; }catch(e){ return {name:'Sophie',mail:''}; } };
+const isTeam=()=>typeof SB!=='undefined'&&!!SB.ready;
+let NF={i:-1};
+function notifAsk(i){ const r=CUR&&CUR.rows[i]; if(!r||!r.factureDoc) return; NF.i=i; NF.file=null; const cp=cpGet();
+  document.getElementById('nfTitle').textContent='Facture de @'+r.handle+' ajoutée';
+  document.getElementById('nfMailWrap').style.display=cp.mail?'none':''; document.getElementById('nfMail').value='';
+  const sh=document.getElementById('nfShare'); sh.style.display='none';
+  document.getElementById('nfText').textContent=`Prévenir ${cp.name} (comptabilité) ?`;
+  document.getElementById('notifM').classList.add('on');
+  factGet(r.factureDoc).then(b=>{ if(!b||NF.i!==i) return; const m=r.factureDoc; NF.file=new File([b],m.name,{type:m.type||b.type||'application/pdf'});
+    const can=!!(navigator.canShare&&navigator.share&&navigator.canShare({files:[NF.file]}));
+    sh.style.display=can?'':'none';
+    const win=/Windows/i.test(navigator.userAgent);
+    document.getElementById('nfText').textContent=can?`Prévenir ${cp.name} (comptabilité) ? « Envoyer avec la facture jointe » ouvre la fenêtre Partager ${win?'de Windows : choisissez Outlook ou Courrier':'du Mac : choisissez Mail'}, la facture est déjà jointe, il reste à mettre ${cp.name} en destinataire. « Notifier par e-mail » ouvre un e-mail adressé à ${cp.name} et télécharge la facture pour la glisser dedans.`:`Prévenir ${cp.name} (comptabilité) ? Un e-mail adressé à ${cp.name} s’ouvre, et la facture est téléchargée pour la glisser dans le message.`; }); }
+function notifMsg(r){ const cp=cpGet(), camp=CUR.name, dep=r.factureLe?fmtDate(r.factureLe):fmtDate(TODAY());
+  return {subject:`Facture @${r.handle} · ${camp}`, body:[`Bonjour ${cp.name}, j’espère que tu vas bien ?`,'',`La facture de @${r.handle}${r.nom?' ('+r.nom+')':''} pour la campagne ${camp} a été déposée le ${dep}.`,'','Tu trouveras la facture en pièce jointe.','','Merci !',meName()||''].join('\n')}; }
+async function notifShare(){ const r=CUR&&CUR.rows[NF.i]; if(!r||!NF.file) return; const m=notifMsg(r);
+  try{ await navigator.share({files:[NF.file],title:m.subject,text:m.body}); r.notifLe=TODAY(); saveCamps(); drawSheet(); document.getElementById('notifM').classList.remove('on'); toast(cpGet().name+' : facture partagée'); }
+  catch(e){ if(e&&e.name==='AbortError') return; toast('Partage impossible : utilisez « Notifier par e-mail »'); } }
+function notifSend(){ const r=CUR&&CUR.rows[NF.i]; if(!r) return; const cp=cpGet();
+  let mail=cp.mail; if(!mail){ mail=document.getElementById('nfMail').value.trim(); if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(mail)){ toast('Ajoutez l’e-mail de la comptable'); return; } try{ localStorage.setItem('ic_cp_mail',mail); }catch(e){} }
+  const msg=notifMsg(r);
+  const url='mailto:'+encodeURIComponent(mail)+'?subject='+encodeURIComponent(msg.subject)+'&body='+encodeURIComponent(msg.body);
+  const dlf=async()=>{ const f=NF.file||(r.factureDoc&&await factGet(r.factureDoc)); if(!f) return; const u=URL.createObjectURL(f), a=document.createElement('a'); a.href=u; a.download=r.factureDoc.name; document.body.appendChild(a); a.click(); a.remove(); setTimeout(()=>URL.revokeObjectURL(u),3000); };
+  dlf();
+  r.notifLe=TODAY(); saveCamps(); drawSheet(); document.getElementById('notifM').classList.remove('on');
+  const a=document.createElement('a'); a.href=url; document.body.appendChild(a); a.click(); a.remove(); toast(cp.name+' : e-mail prêt, la facture est dans vos Téléchargements'); }
+async function factView(i){ const r=CUR&&CUR.rows[i]; if(!r||!r.factureDoc) return; FV.i=i;
+  const m=r.factureDoc, box=document.getElementById('fvBody');
+  document.getElementById('fvTitle').textContent='Facture · @'+r.handle; document.getElementById('fvName').textContent=m.name+(m.size?' · '+Math.max(1,Math.round(m.size/1024))+' Ko':'');
+  box.innerHTML='<p class="hint">Chargement…</p>'; document.getElementById('factM').classList.add('on');
+  const blob=await factGet(m); if(!blob){ box.innerHTML='<p class="hint">Fichier introuvable sur ce Mac (ajouté depuis un autre appareil ?).</p>'; return; }
+  if(FV.url) URL.revokeObjectURL(FV.url); FV.url=URL.createObjectURL(blob); box.innerHTML='';
+  if(/pdf/i.test(m.type)||/\.pdf$/i.test(m.name)){
+    try{ pdfjsLib.GlobalWorkerOptions.workerSrc='pdfjs.worker.min.js'; const pdf=await pdfjsLib.getDocument({data:await blob.arrayBuffer()}).promise; const W=Math.min(720,box.clientWidth-20);
+      for(let k=1;k<=Math.min(pdf.numPages,10);k++){ const pg=await pdf.getPage(k), v0=pg.getViewport({scale:1}), vp=pg.getViewport({scale:W/v0.width*2});
+        const cv=document.createElement('canvas'); cv.width=vp.width; cv.height=vp.height; cv.style.cssText=`width:${W}px;background:#fff;box-shadow:0 1px 4px rgba(0,0,0,.15);margin:0 auto 12px;display:block`; box.appendChild(cv);
+        await pg.render({canvasContext:cv.getContext('2d'),viewport:vp}).promise; } }
+    catch(e){ box.innerHTML='<p class="hint">Aperçu impossible : utilisez Télécharger.</p>'; } }
+  else box.innerHTML=`<img src="${FV.url}" style="max-width:100%;display:block;margin:0 auto">`; }
 function fitLivr(){ document.querySelectorAll('#cSheet textarea.cell').forEach(t=>{ t.style.height='auto'; t.style.height=t.scrollHeight+'px'; }); }
 function drawSheet(){
+  shareUI();
   const c=CUR, n=c.rows.length, total=c.rows.reduce((a,r)=>a+rPrix(r),0);
   const cc=document.getElementById('cCount'), fm=Number(c.feesMax)||0;
   cc.textContent=`${n} influenceur${n>1?'s':''} · ${eur(total)} HT`+(fm?(total>fm?` · dépasse le fees MAX de ${eur(total-fm)}`:` · reste ${eur(fm-total)} sur ${eur(fm)}`):'');
   cc.classList.toggle('miss',fm>0&&total>fm); cc.title=fm>0&&total>fm?'La somme dépasse le fees MAX':'';
   document.getElementById('cFees').value=fm?fm:'';
-  const rows=c.rows.map((r,i)=>`<tr class="${r.cancelled?'cancel':''}${r.free?' free':''}${rowSt(r)}">${i===0?`<td class="notea" rowspan="${n}"><textarea data-note rows="${Math.max(2,n)}" placeholder="Texte libre">${esc(c.note||'')}</textarea><div class="feesline">${feesLines(c).map(esc).join('<br>')}</div></td>`:''}
+  const rows=c.rows.map((r,i)=>`<tr data-ri="${i}" class="${r.cancelled?'cancel':''}${r.free?' free':''}${rowSt(r)}">${i===0?`<td class="notea" rowspan="${n}"><textarea data-note rows="${Math.max(2,n)}" placeholder="Texte libre">${esc(c.note||'')}</textarea><div class="feesline">${feesLines(c).map(esc).join('<br>')}</div></td>`:''}
     <td>${stSel(i,'sophie',r.sophie,PAY_OPTS,r.free?'':PAY_OPTS[0])}</td>
     <td><textarea class="cell" data-r="${i}" data-f="colC" rows="1">${esc(r.colC||'')}</textarea></td>
     <td><textarea class="cell" data-r="${i}" data-f="ninf" rows="1">${esc(r.ninf??(r.free?'-':'Contrat envoyé'))}</textarea></td>
@@ -1844,8 +1991,8 @@ function drawSheet(){
     <td>${r.cancelled?'<span class="tag">ANNULÉ</span>':r.free?'<span class="tag zero">€0.00</span>':`<input data-r="${i}" data-f="prix" value="${eur(r.prix)}" inputmode="decimal">`}</td>
     <td>${r.cancelled||r.free?'':`<input data-r="${i}" data-f="ttc" value="${r.ttc!==''&&r.ttc!=null?eur(r.ttc):''}" placeholder="—" inputmode="decimal">`}</td>
     <td class="livr"><textarea class="cell" data-r="${i}" data-f="deal" rows="1">${esc(r.deal||'')}</textarea></td>
-    <td>${stSel(i,'facture',r.facture,FACT_OPTS,r.free?'':FACT_OPTS[0])}</td>
-    <td class="acts">${r.snap&&!r.external?`<button data-pdf="${i}" title="Retélécharger le contrat (PDF), sans quitter le tableau">⤓</button>`:''}<button data-edit="${i}" title="${r.snap?'Rouvrir ce contrat dans le formulaire pour le modifier':'Contrat enregistré avant cette version : à ressaisir'}" ${r.snap?'':'disabled'}>✎</button>${r.snap?`<button class="av" data-av="${i}" title="Faire un avenant à ce contrat${(r.avenants||[]).length?' (déjà '+r.avenants.length+' avenant'+(r.avenants.length>1?'s':'')+')':''}">A+</button>`:''}<button data-cancel="${i}" title="${r.cancelled?'Rétablir cet influenceur':'Annulation : la ligne reste visible, barrée, et sort de la somme'}">${r.cancelled?'↺':'⊘'}</button><button class="del" data-del="${i}" title="Retirer complètement la ligne">✕</button></td></tr>`).join('');
+    <td class="fcell">${stSel(i,'facture',r.facture,FACT_OPTS,r.free?'':FACT_OPTS[0],factLab(r))}${r.factureDoc?`<button class="fdoc" data-fv="${i}" title="Voir la facture">📎 ${esc(r.factureDoc.name.length>16?r.factureDoc.name.slice(0,14)+'…':r.factureDoc.name)}</button>`:`<button class="fadd" data-fa="${i}" title="Glissez la facture sur la ligne, ou cliquez pour la choisir">＋ facture</button>`}</td>
+    <td class="acts">${(r.snap&&!r.external)||r.contratDoc?`<button data-pdf="${i}" title="Retélécharger le contrat (PDF), sans quitter le tableau">⤓</button>`:''}<button data-edit="${i}" title="${r.snap?'Rouvrir ce contrat dans le formulaire pour le modifier':'Contrat enregistré avant cette version : à ressaisir'}" ${r.snap?'':'disabled'}>✎</button>${r.snap?`<button class="av" data-av="${i}" title="Faire un avenant à ce contrat${(r.avenants||[]).length?' (déjà '+r.avenants.length+' avenant'+(r.avenants.length>1?'s':'')+')':''}">A+</button>`:''}<button data-cancel="${i}" title="${r.cancelled?'Rétablir cet influenceur':'Annulation : la ligne reste visible, barrée, et sort de la somme'}">${r.cancelled?'↺':'⊘'}</button><button class="del" data-del="${i}" title="Retirer complètement la ligne">✕</button></td></tr>`).join('');
   document.getElementById('cSheet').innerHTML=`<table class="sheet"><colgroup><col style="width:12%"><col style="width:7%"><col style="width:3%"><col style="width:9%"><col style="width:9%"><col style="width:8%"><col style="width:8%"><col style="width:7%"><col style="width:15%"><col style="width:8%"><col style="width:14%"></colgroup><thead><tr><th>${esc(c.title)}</th><th>Note Sophie</th><th></th><th>Note<br>influence</th><th>Créateur<br>contenus</th><th>Période<br>activation</th><th>Prix HT</th><th>Prix TTC</th><th>Livrable</th><th>Facture</th><th style="background:none"></th></tr></thead>
     <tbody>${rows||`<tr><td class="notea"><textarea data-note rows="3" placeholder="Texte libre">${esc(c.note||'')}</textarea><div class="feesline">${feesLines(c).map(esc).join('<br>')}</div></td><td colspan="9" style="color:#999">Aucun influenceur pour l’instant : ils s’ajoutent à chaque PDF généré avec ce nom de campagne</td></tr>`}</tbody>
     <tfoot><tr><td colspan="5"></td><td class="sum">Somme :</td><td class="sum">${Math.round(total).toLocaleString('en-US')}€</td><td class="sum">${ttcTot(c)?Math.round(ttcTot(c)).toLocaleString('en-US')+'€':''}</td><td colspan="2"></td><td></td></tr></tfoot></table>`;
@@ -1859,10 +2006,16 @@ document.getElementById('cSheet').addEventListener('change',e=>{
   const r=CUR.rows[+el.dataset.r]; let v=el.value;
   if(el.dataset.f==='prix'){ v=num(String(v).replace(/[€\s,]/g,''))||0; if(r.tva) r.ttc=Math.round(v*1.2*100)/100; }
   if(el.dataset.f==='ttc'){ v=String(v).trim()?(num(String(v).replace(/[€\s,]/g,''))||0):''; }
+  if(el.dataset.f==='facture'&&v==='Envoyé'&&r.facture!=='Envoyé') r.factureLe=TODAY();
   r[el.dataset.f]=v;
   if(el.dataset.f==='sophie'){ if(v==='Payé') r.facture='Payé'; else if(r.facture==='Payé') r.facture='Envoyé'; }
   saveCamps(); drawSheet(); campList();
 });
+document.getElementById('cSheet').addEventListener('dragover',e=>{ const tr=e.target.closest('tr[data-ri]'); if(!tr||!e.dataTransfer||![...e.dataTransfer.types].includes('Files')) return; e.preventDefault();
+  document.querySelectorAll('#cSheet tr.fover').forEach(x=>{ if(x!==tr) x.classList.remove('fover'); }); tr.classList.add('fover'); });
+document.getElementById('cSheet').addEventListener('dragleave',e=>{ const tr=e.target.closest('tr[data-ri]'); if(tr&&!tr.contains(e.relatedTarget)) tr.classList.remove('fover'); });
+document.getElementById('cSheet').addEventListener('drop',e=>{ const tr=e.target.closest('tr[data-ri]'); if(!tr) return; e.preventDefault(); tr.classList.remove('fover');
+  const f=e.dataTransfer.files&&e.dataTransfer.files[0]; if(f) factDrop(+tr.dataset.ri,f); });
 document.getElementById('cSheet').addEventListener('click',e=>{
   const ed=e.target.closest('[data-edit]'), ca=e.target.closest('[data-cancel]');
   if(ca){ const r=CUR.rows[+ca.dataset.cancel]; r.cancelled=!r.cancelled; saveCamps(); drawSheet(); campList(); toast(r.cancelled?'@'+r.handle+' annulé : sorti de la somme':'@'+r.handle+' rétabli'); return; }
@@ -1874,7 +2027,9 @@ document.getElementById('cSheet').addEventListener('click',e=>{
     if(r.external){ S.ext_file=''; EXT_URL=''; EXT_PDF=null; }
     save(); syncUI(); render(); document.getElementById('cClose').onclick(); retSet(rk);
     toast(`Avenant n°${n} pour @${r.handle} : modifiez ce qui change, puis « Générer l’avenant »`); return; }
-  const pd=e.target.closest('[data-pdf]'); if(pd){ rowPdf(CUR.rows[+pd.dataset.pdf]); return; }
+  const fv=e.target.closest('[data-fv]'); if(fv){ factView(+fv.dataset.fv); return; }
+  const fa=e.target.closest('[data-fa]'); if(fa){ FV.add=+fa.dataset.fa; document.getElementById('factFile').click(); return; }
+  const pd=e.target.closest('[data-pdf]'); if(pd){ const rr=CUR.rows[+pd.dataset.pdf]; if(rr&&!rr.snap&&rr.contratDoc){ factGet(rr.contratDoc).then(b=>{ if(!b){ toast('Contrat introuvable sur ce Mac'); return; } const u=URL.createObjectURL(b), a=document.createElement('a'); a.href=u; a.download=rr.contratDoc.name; document.body.appendChild(a); a.click(); a.remove(); setTimeout(()=>URL.revokeObjectURL(u),3000); }); return; } rowPdf(rr); return; }
   if(ed){ const r=CUR.rows[+ed.dataset.edit]; if(!r.snap) return; const rk=CUR.key;
     S=Object.assign({},DEF,r.snap,{logo:CUR.logo||S.logo||'',date_sign:TODAY()}); save(); syncUI(); render();
     document.getElementById('cClose').onclick(); retSet(rk); toast('Contrat de @'+r.handle+' rouvert : modifiez puis regénérez le PDF, la ligne sera mise à jour'); return; }
@@ -1894,6 +2049,24 @@ function createCamp(nm,yr){
   if(!OPEN_YEARS) OPEN_YEARS=[]; if(!OPEN_YEARS.includes(yr)) OPEN_YEARS.push(yr);
   openCamp(c); toast('Campagne créée : remplissez la colonne A et les fees MAX');
 }
+document.getElementById('cShare').onclick=()=>shareOpen();
+document.querySelectorAll('#shareM input[name="shm"]').forEach(x=>x.addEventListener('change',shareMode));
+document.getElementById('shCancel').onclick=()=>document.getElementById('shareM').classList.remove('on');
+document.getElementById('shSave').onclick=()=>{ if(!CUR) return; const all=document.querySelector('#shareM input[name="shm"][value="all"]').checked;
+  if(all) CUR.membres=null; else { const m=new Set([myMail()]); document.querySelectorAll('#shList input:checked').forEach(x=>m.add(x.value)); CUR.membres=[...m]; }
+  document.getElementById('shareM').classList.remove('on'); CUR.updated=Date.now(); saveCamps(); drawSheet(); campList();
+  toast(CUR.membres?`Campagne partagée avec ${CUR.membres.length} personne${CUR.membres.length>1?'s':''}`:'Campagne visible par toute l’équipe'); };
+document.getElementById('factFile').addEventListener('change',e=>{ const f=e.target.files[0]; e.target.value=''; if(!f) return; const i=FV.add; FV.add=-1; if(i>=0) factDrop(i,f); });
+document.getElementById('nfLater').onclick=()=>document.getElementById('notifM').classList.remove('on');
+document.getElementById('nfGo').onclick=()=>notifSend();
+document.getElementById('nfShare').onclick=()=>notifShare();
+(function(){ const n=document.getElementById('cpName'), m=document.getElementById('cpMail'); if(!n||!m) return; try{ n.value=localStorage.getItem('ic_cp_name')||''; m.value=localStorage.getItem('ic_cp_mail')||''; }catch(e){}
+  n.addEventListener('input',()=>{ try{ localStorage.setItem('ic_cp_name',n.value.trim()); }catch(e){} }); m.addEventListener('input',()=>{ try{ localStorage.setItem('ic_cp_mail',m.value.trim()); }catch(e){} }); })();
+document.getElementById('fvClose').onclick=()=>{ document.getElementById('factM').classList.remove('on'); if(FV.url){ URL.revokeObjectURL(FV.url); FV.url=''; } };
+document.getElementById('fvDl').onclick=()=>{ const r=CUR&&CUR.rows[FV.i]; if(!r||!FV.url) return; const a=document.createElement('a'); a.href=FV.url; a.download=r.factureDoc.name; document.body.appendChild(a); a.click(); a.remove(); };
+document.getElementById('fvRep').onclick=()=>{ FV.add=FV.i; document.getElementById('fvClose').onclick(); document.getElementById('factFile').click(); };
+document.getElementById('fvDel').onclick=async()=>{ const r=CUR&&CUR.rows[FV.i]; if(!r||!r.factureDoc) return; if(!confirm('Supprimer la facture de @'+r.handle+' ?')) return;
+  const m=r.factureDoc; delete r.factureDoc; if(r.facture==='Envoyé') r.facture=''; saveCamps(); document.getElementById('fvClose').onclick(); drawSheet(); factDel(m); toast('Facture supprimée'); };
 document.getElementById('cClose').onclick=()=>{ document.getElementById('campView').classList.remove('on'); CUR=null; campList(); };
 document.getElementById('cDelete').onclick=()=>{ if(!confirm(`Supprimer la campagne « ${CUR.name} » de la liste ? (les PDF déjà générés ne sont pas touchés)`)) return;
   CAMPS.splice(CAMPS.indexOf(CUR),1); saveCamps(); document.getElementById('cClose').onclick(); };
@@ -1920,13 +2093,15 @@ function xlBlock(ws,c,r0){
   }
   for(let i=0;i<n;i++){ const row=ws.getRow(r0+1+i);
     row.getCell(2).dataValidation={type:'list',allowBlank:true,formulae:['"'+PAY_OPTS.join(',')+'"']};
-    row.getCell(10).dataValidation={type:'list',allowBlank:true,formulae:['"'+FACT_OPTS.join(',')+'"']}; }
+    row.getCell(10).dataValidation={type:'list',allowBlank:true,formulae:['"'+FACT_OPTS.join(',')+'"']};
+    const fr=c.rows[i]; if(fr&&fr.factureDoc) row.getCell(10).note='Facture : '+fr.factureDoc.name; }
   for(let i=0;i<n;i++){ const r=c.rows[i]; if(!r||r.free||r.cancelled) continue; const k=r0+1+i, cl=ws.getRow(k).getCell(10);
     const base=r.facture&&r.facture!=='Payé'?r.facture:(r.facture==='Payé'?'Envoyé':FACT_OPTS[0]);
-    cl.value={formula:`IF($B${k}="Payé","Payé","${base}")`,result:r.sophie==='Payé'?'Payé':base}; }
+    const lab=base==='Envoyé'&&r.factureLe?'Envoyé le '+fmtDate(r.factureLe):base;
+    cl.value={formula:`IF($B${k}="Payé","Payé","${lab}")`,result:r.sophie==='Payé'?'Payé':lab}; }
   ws.addConditionalFormatting({ref:`B${r0+1}:J${r0+n}`,rules:[
     {type:'expression',priority:1,formulae:[`$B${r0+1}="Payé"`],style:{fill:{type:'pattern',pattern:'solid',bgColor:{argb:'FFDCF2D8'}}}},
-    {type:'expression',priority:2,formulae:[`$J${r0+1}="Envoyé"`],style:{fill:{type:'pattern',pattern:'solid',bgColor:{argb:'FFF9DADA'}}}} ]});
+    {type:'expression',priority:2,formulae:[`LEFT($J${r0+1},6)="Envoyé"`],style:{fill:{type:'pattern',pattern:'solid',bgColor:{argb:'FFF9DADA'}}}} ]});
   if(n>1) ws.mergeCells(r0+1,1,r0+n,1);
   const a=ws.getCell(r0+1,1); a.value=aText||null; a.font=XL_FONT; a.alignment={horizontal:'center',vertical:'middle',wrapText:true};
   a.fill={type:'pattern',pattern:'solid',fgColor:{argb:'FFF3F3F3'}}; a.border=XL_B;
@@ -1939,7 +2114,7 @@ function xlBlock(ws,c,r0){
 }
 function xlColumns(ws,camps){
   const tl=Math.max(...camps.map(c=>(c.title||'').length)), dl=Math.max(0,...camps.flatMap(c=>c.rows.map(r=>(r.deal||'').length)));
-  ws.columns=[{width:Math.max(26,Math.ceil(tl*1.2)+4)},{width:22},{width:16},{width:22},{width:26},{width:24},{width:18},{width:18},{width:Math.max(40,Math.min(70,dl+4))},{width:18}];
+  ws.columns=[{width:Math.max(26,Math.ceil(tl*1.2)+4)},{width:22},{width:16},{width:22},{width:26},{width:24},{width:18},{width:18},{width:Math.max(40,Math.min(70,dl+4))},{width:24}];
   ws.pageSetup={orientation:'landscape',fitToPage:true,fitToWidth:1,fitToHeight:0,paperSize:9};
 }
 async function xlDownload(wb,name){
@@ -2104,12 +2279,86 @@ async function rowPdf(r){
   catch(e){ toast('PDF impossible à recréer pour cette ligne'); }
   finally{ S=s0; render(); }
 }
+// ---------- import de contrats existants (PDF) ----------
+let IMP=[];
+async function impText(file){ pdfjsLib.GlobalWorkerOptions.workerSrc='pdfjs.worker.min.js';
+  const pdf=await pdfjsLib.getDocument({data:await file.arrayBuffer()}).promise; let out='';
+  for(let k=1;k<=pdf.numPages;k++){ const pg=await pdf.getPage(k), tc=await pg.getTextContent(); let lastY=null, line='';
+    const items=tc.items.filter(i=>i.str!==undefined).map(i=>({s:i.str,x:i.transform[4],w:i.width||0,y:Math.round(i.transform[5])}));
+    items.sort((a,b)=>b.y-a.y||a.x-b.x); const lines=[]; let pe=null;
+    items.forEach(i=>{ if(lastY!==null&&Math.abs(i.y-lastY)>3){ lines.push(line); line=''; pe=null; }
+      if(line&&pe!==null&&i.x-pe>1.5&&!/\s$/.test(line)&&!/^\s/.test(i.s)) line+=' '; line+=i.s; pe=i.x+i.w; lastY=i.y; });
+    lines.push(line); out+=lines.join('\n')+'\n\n'; }
+  return out.replace(/[ \u00a0]{2,}/g,'   '); }
+const impNum=t=>{ if(!t) return null; t=String(t).trim(); if(/,\d{2}$/.test(t)) t=t.replace(/[\s\u00a0.]/g,'').replace(',','.'); else t=t.replace(/[\s\u00a0,]/g,''); const n=parseFloat(t); return isNaN(n)?null:n; };
+function impParse(T,name){ const o={file:name,campagne:'',annee:'',handle:'',nom:'',periode:'',prix:null,deal:'',free:false,ugc:false,origDate:''};
+  const one=T.replace(/\n/g,' \n ');
+  o.ugc=/CONTENUS UGC|CESSION DE DROITS|IMAGE ET CESSION/i.test(T);
+  o.free=/PARTICIPATION GRATUITE|FREE PARTICIPATION|à titre gratuit\s*:\s*aucune rémunération|free of charge\s*:\s*no fee/i.test(T);
+  let m=T.match(/Proje(?:t|ct)\s*:\s*([^\n·]+)/); if(m){ const pj=m[1].trim(); const y=pj.match(/(20\d\d)\s*$/); o.annee=y?y[1]:''; o.campagne=pj.replace(/\s*20\d\d\s*$/,'').trim(); }
+  m=T.match(/Influen(?:ceur|cer)\s*:\s*@?([A-Za-z0-9._\-]+)/); if(m) o.handle=m[1].replace(/\.$/,'');
+  m=T.match(/(?:Date|Période|Period)\s*:\s*([^\n·]+)/); if(m) o.periode=m[1].trim();
+  m=T.match(/\n\s*(?:ET|AND)\s*:?\s*\n+\s*([^,\n]{2,60}),/); if(m) o.nom=m[1].trim();
+  if(!o.nom&&o.handle){ const re=new RegExp('([A-ZÀ-Ý][\\wÀ-ÿ\'’.-]*(?:\\s+[A-ZÀ-Ý][\\wÀ-ÿ\'’.-]*){0,3})\\s*\\(@'+o.handle.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')+'\\)'); const k=T.match(re); if(k) o.nom=k[1].trim(); }
+  m=T.match(/fixée à\s*:?\s*(?:\([^)]*\))?\s*([\d\s\u00a0.]+,\d{2})\s*€/)||T.match(/([\d\s\u00a0.]+,\d{2})\s*€\s*HT\s*\(/)||T.match(/fixed at:?[^(]*\(\s*[£€$]\s*([\d,]+\.\d{2})\s*\)/);
+  if(m) o.prix=impNum(m[1]);
+  if(o.free) o.prix=0;
+  let liv=''; m=T.match(/(?:Total livrables attendus|TOTAL EXPECTED DELIVERABLES)\s*:?\s*\n([\s\S]*?)(?:\n\s*\*|\n\s*\n\s*\n|$)/i);
+  if(m) liv=m[1].split('\n').map(x=>x.replace(/^[\s●•·\-]+/,'').trim()).filter(Boolean).join(' + ');
+  if(!liv&&o.ugc){ const u=T.match(/(\d+\s+contenus?\s+vidéo\s+UGC)/i); if(u) liv=u[1]; }
+  if(!liv){ const f=T.match(/(?:les Contenus suivants|the following Content)[^:]*:\s*([\s\S]*?)\.\s/i); if(f) liv=f[1].replace(/\s+/g,' ').trim(); }
+  const cross=/avec crosspost|with crosspost|en crosspost|in crosspost/i.test(liv)||/co-publiés \(crosspost\)/i.test(T);
+  let med=''; if(/Médiatisation \(Ads \/ Sponsoring\)\s*:\s*AUTORISÉE[^\n]*\n?[^\n]*rétribution/i.test(T)||/Paid Media Amplification[^:]*:\s*AUTHORI[SZ]ED[^\n]*\n?[^\n]*(?:remuneration|payment)/i.test(T)) med='médiatisation payante';
+  else if(/Médiatisation \(Ads \/ Sponsoring\)\s*:\s*AUTORISÉE/i.test(T)||/Paid Media Amplification[^:]*:\s*AUTHORI[SZ]ED/i.test(T)||(o.free&&/autorise, à titre gratuit|authorises[^.]*free of charge, to sponsor/i.test(T))) med='médiatisation offerte';
+  o.deal=(o.free?'FREE · ':'')+liv+(cross&&!/crosspost/i.test(liv)?' · crosspost':'')+(med?' · '+med:'');
+  m=T.match(/(?:Fait à [^,\n]+, le|Executed in [^,\n]+, on)\s*(\d{2})\/(\d{2})\/(\d{4})/); if(m) o.origDate=`${m[3]}-${m[2]}-${m[1]}`;
+  return o; }
+function impKey(o){ return ((o.campagne||'')+' '+(o.annee||'')).trim().toLowerCase(); }
+function impDup(o){ const c=CAMPS.find(x=>x.key===impKey(o)); return !!(c&&o.handle&&c.rows.some(r=>String(r.handle||'').toLowerCase()===o.handle.toLowerCase())); }
+function impTwin(i){ const o=IMP[i]; return !!o.handle&&IMP.some((x,j)=>j<i&&x.on&&impKey(x)===impKey(o)&&String(x.handle||'').toLowerCase()===String(o.handle).toLowerCase()); }
+function impDraw(){ const L=document.getElementById('impList');
+  if(!IMP.length){ L.innerHTML=''; document.getElementById('impGo').disabled=true; return; }
+  const F=(i,k,ph,w)=>`<input data-ii="${i}" data-ik="${k}" value="${esc(IMP[i][k]==null?'':String(IMP[i][k]))}" placeholder="${ph}"${w?` style="width:${w}"`:''}>`;
+  L.innerHTML=`<table><thead><tr><th></th><th>Fichier</th><th>Campagne</th><th>Année</th><th>Pseudo</th><th>Nom</th><th>Période</th><th>Prix HT (€)</th><th>Livrable</th><th>État</th></tr></thead><tbody>`+IMP.map((o,i)=>{
+    const dup=impDup(o), twin=impTwin(i), miss=!o.campagne||!o.annee||!o.handle;
+    return `<tr><td><input type="checkbox" data-ic="${i}"${o.on?' checked':''}></td><td class="ifile">${esc(o.file)}</td><td>${F(i,'campagne','Campagne')}</td><td>${F(i,'annee','Année','64px')}</td><td>${F(i,'handle','pseudo')}</td><td>${F(i,'nom','Nom')}</td><td>${F(i,'periode','Période')}</td><td>${F(i,'prix','0','80px')}</td>
+      <td><textarea data-ii="${i}" data-ik="deal" placeholder="Contenus">${esc(o.deal||'')}</textarea></td>
+      <td class="ist ${dup||twin?'dup':miss?'warn':'ok'}">${dup?'Déjà dans le tableau':twin?'En double dans cet import':miss?'À compléter':o.free?'Free · prêt':'Prêt'}</td></tr>`; }).join('')+'</tbody></table>';
+  const n=IMP.filter(o=>o.on).length; const g=document.getElementById('impGo'); g.disabled=!n; g.textContent=n?`Ajouter ${n} contrat${n>1?'s':''} au tableau`:'Ajouter au tableau'; }
+async function impFiles(files){ files=[...files].filter(f=>/pdf/i.test(f.type)||/\.pdf$/i.test(f.name)); if(!files.length){ toast('Glissez des contrats en PDF'); return; }
+  document.getElementById('impDrop').firstChild.textContent=`Lecture de ${files.length} contrat${files.length>1?'s':''}…`;
+  for(const f of files){ try{ const o=impParse(await impText(f),f.name); o._f=f; IMP.push(o); o.on=!impDup(o)&&!impTwin(IMP.length-1)&&!!(o.campagne&&o.annee&&o.handle); }catch(e){ IMP.push({file:f.name,_f:f,on:false,campagne:'',annee:'',handle:'',nom:'',periode:'',prix:null,deal:'',err:true}); } }
+  document.getElementById('impDrop').firstChild.textContent='Glissez les contrats PDF ici'; impDraw(); }
+async function impGo(){ const todo=IMP.filter(o=>o.on); if(!todo.length) return;
+  const bad=todo.filter(o=>!o.campagne||!o.annee||!o.handle); if(bad.length){ toast('Complétez campagne, année et pseudo des lignes cochées'); return; }
+  const g=document.getElementById('impGo'); g.disabled=true; g.textContent='Ajout en cours…';
+  todo.forEach(o=>{ const key=impKey(o); if(!CAMPS.find(x=>x.key===key)){ const name=(o.campagne+' '+o.annee).trim(); CAMPS.unshift({key,name,base:o.campagne,year:String(o.annee),brand:{campagne:o.campagne,annee:String(o.annee)},title:name.toUpperCase(),note:'',rows:[],created:Date.now()}); } });
+  saveCamps(); if(typeof sbPush==='function'&&typeof SB!=='undefined'&&SB.ready) await sbPush();
+  let n=0;
+  for(const o of todo){ const c=CAMPS.find(x=>x.key===impKey(o)); if(!c) continue; const handle=o.handle.replace(/^@/,'').trim();
+    if(c.rows.some(r=>String(r.handle||'').toLowerCase()===handle.toLowerCase())) continue;
+    const prix=o.free?0:(impNum(o.prix)||0);
+    const r={handle,nom:o.nom||'',ninf:o.free?'-':'Contrat envoyé',deal:o.deal||'',periode:o.periode||'',prix,free:!!o.free,tva:false,ttc:'',created:Date.now(),origDate:o.origDate||'',imported:true};
+    try{ const m=await factPut(c,r,o._f); r.contratDoc=m; }catch(e){}
+    c.rows.push(r); c.updated=Date.now(); n++; }
+  saveCamps(); campList(); IMP=IMP.filter(o=>!o.on); impDraw(); toast(`${n} contrat${n>1?'s':''} ajouté${n>1?'s':''} au tableau`);
+  if(!IMP.length) document.getElementById('impM').classList.remove('on'); }
+document.getElementById('impBtn').onclick=()=>{ IMP=[]; impDraw(); document.getElementById('impM').classList.add('on'); };
+document.getElementById('impClose').onclick=()=>document.getElementById('impM').classList.remove('on');
+document.getElementById('impGo').onclick=()=>impGo();
+(function(){ const z=document.getElementById('impDrop'), inp=document.getElementById('impFile');
+  z.addEventListener('click',()=>inp.click()); inp.addEventListener('change',()=>{ impFiles(inp.files); inp.value=''; });
+  z.addEventListener('dragover',e=>{ e.preventDefault(); z.classList.add('over'); }); z.addEventListener('dragleave',()=>z.classList.remove('over'));
+  z.addEventListener('drop',e=>{ e.preventDefault(); z.classList.remove('over'); impFiles(e.dataTransfer.files); });
+  const L=document.getElementById('impList');
+  L.addEventListener('input',e=>{ const t=e.target; if(t.dataset.ii===undefined) return; IMP[+t.dataset.ii][t.dataset.ik]=t.value; });
+  L.addEventListener('change',e=>{ const t=e.target; if(t.dataset.ic!==undefined){ IMP[+t.dataset.ic].on=t.checked; impDraw(); } else if(t.dataset.ii!==undefined) impDraw(); }); })();
 // ---------- page d'accueil ----------
 function meName(){ let n=''; try{ n=(localStorage.getItem('ic_name')||'').trim(); }catch(e){}
   if(!n&&typeof SB!=='undefined'&&SB.user&&SB.user.email){ const p=SB.user.email.split('@')[0].replace(/[._-]+/g,' ').trim(); n=p.replace(/\b\w/g,c=>c.toUpperCase()); }
   return n; }
 function helloUI(){ const n=meName(); document.getElementById('homeHello').textContent=n?`Bonjour ${n} !`:'Bonjour !'; document.getElementById('brandWho').textContent='Agence YLG'+(n?' · '+n:''); const f=document.getElementById('meName'); if(f&&document.activeElement!==f) f.value=(()=>{ try{ return localStorage.getItem('ic_name')||''; }catch(e){ return ''; } })(); }
-document.getElementById('meName').addEventListener('input',e=>{ try{ localStorage.setItem('ic_name',e.target.value.trim()); }catch(_){} helloUI(); });
+document.getElementById('meName').addEventListener('input',e=>{ try{ localStorage.setItem('ic_name',e.target.value.trim()); }catch(_){} helloUI(); clearTimeout(window.__meT); window.__meT=setTimeout(()=>{ if(typeof sbMe==='function') sbMe(); },800); });
 let HOME_MODE='', HOME_YEAR='';
 function homeSee(){ const p=document.getElementById('homePanel');
   const years=[...new Set(CAMPS.map(campYear))].sort((a,b)=>b.localeCompare(a));
