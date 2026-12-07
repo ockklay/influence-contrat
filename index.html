@@ -402,8 +402,9 @@ textarea{resize:vertical;min-height:64px}
         <div class="sect">Réseaux sociaux et contenus attendus</div>
         <div class="plat" data-pl="pl_ig"><label class="chk"><input type="checkbox" data-k="pl_ig"><b>Instagram</b></label>
           <div class="pcnt"><span>Reels</span><div class="stepper"><button data-s="reels" data-d="-1">−</button><input data-k="reels" inputmode="numeric"><button data-s="reels" data-d="1">+</button></div></div>
+          <div class="pcnt"><span>Carrousels</span><div class="stepper"><button data-s="carr" data-d="-1">−</button><input data-k="carr" inputmode="numeric"><button data-s="carr" data-d="1">+</button></div></div>
+          <div></div>
           <div class="pcnt"><span>Sets de Stories</span><div class="stepper"><button data-s="stories" data-d="-1">−</button><input data-k="stories" inputmode="numeric"><button data-s="stories" data-d="1">+</button></div></div>
-          <div class="clipsp"></div><div class="clipsp"></div>
           <div class="pcnt" id="clipsBox"><span>Clips par set</span><div class="stepper"><button data-s="clips" data-d="-1">−</button><input data-k="clips" inputmode="numeric"><button data-s="clips" data-d="1">+</button></div></div></div>
         <div class="plat" data-pl="pl_tt"><label class="chk"><input type="checkbox" data-k="pl_tt"><b>TikTok</b></label>
           <div class="pcnt"><span>Publications</span><div class="stepper"><button data-s="tiktok" data-d="-1">−</button><input data-k="tiktok" inputmode="numeric"><button data-s="tiktok" data-d="1">+</button></div></div></div>
@@ -623,7 +624,7 @@ const TODAY=()=>new Date().toISOString().slice(0,10);
 const DEF={type:'infl',pays:'FR',profil:'classic',opt:'nocp',
   marque:'',entreprise:'',marque_desc_txt:'',campagne:'',annee:'',periode:'',
   nom:'',handle:'',adresse:'',id_type:'',id_num:'',
-  reels:1,stories:1,clips:3,tiktok:1,youtube:1,facebook:1,pl_ig:true,pl_tt:true,pl_yt:false,pl_fb:false,paid:'paid',ugc:1,date_ugc:'',id_pending:false,tva:false,tva_rate:'20',adr_rue:'',adr_cp:'',adr_ville:'',adr_reg:'',adr_pays:'',ag_rue:'',ag_cp:'',ag_ville:'',ag_reg:'',ag_pays:'',agent:false,agent_nom:'',agent_court:'',agent_id_type:'',agent_id_num:'',agent_adresse:'',agent_civ:'M',agent_rep:'',agent_rep_id:'',produits:'',dot:false,prods:[],
+  reels:1,carr:0,stories:1,clips:3,tiktok:1,youtube:1,facebook:1,pl_ig:true,pl_tt:true,pl_yt:false,pl_fb:false,paid:'paid',ugc:1,date_ugc:'',id_pending:false,tva:false,tva_rate:'20',adr_rue:'',adr_cp:'',adr_ville:'',adr_reg:'',adr_pays:'',ag_rue:'',ag_cp:'',ag_ville:'',ag_reg:'',ag_pays:'',agent:false,agent_nom:'',agent_court:'',agent_id_type:'',agent_id_num:'',agent_adresse:'',agent_civ:'M',agent_rep:'',agent_rep_id:'',produits:'',dot:false,prods:[],
   total:'',med_prix:'',med_mois:'3',ext_prix:'',ext_ttc:'',ext_livrable:'',ext_file:'',av:null,av_prix:'',mp:null,med_brand:false,med_unit:'mois',med_terr:'monde',med_terr_txt:'',med_p1:'',med_p2:'',med_p3:'',med_start:'pub',med_where:'infl',u_mois:'2',u_unit:'ans',u_terr:'monde',u_terr_txt:'',u_p1:'',u_p2:'',u_p3:'',u_start:'sign',u_mp:null,nb_inv:'1',inv:[],date_debut:'',date_fin:'',date_sign:TODAY(),logo:''};
 let S=load();
 ['id_type','agent_id_type'].forEach(k=>{ if(S[k]==='CIF') S[k]='NIFS'; });
@@ -659,7 +660,7 @@ function docItems(){
 }
 function withS(st,fn){ const s0=S; S=Object.assign({},DEF,st); try{ return fn(); } finally{ S=s0; } }
 const MED_KEYS=['opt','mp','med_mois','med_unit','med_start','med_terr','med_p1','med_p2','med_p3'];
-const contentsTxt=()=>{ const P=[]; ['reels','stories','tiktok','youtube','facebook'].forEach(k=>P.push(k+':'+cnt(k))); return P.join(',')+'|'+clips(); };
+const contentsTxt=()=>{ const P=[]; ['reels','carr','stories','tiktok','youtube','facebook'].forEach(k=>P.push(k+':'+cnt(k))); return P.join(',')+'|'+clips(); };
 const UGC_KEYS=['u_mp','u_mois','u_unit','u_start','u_terr','u_terr_txt','u_p1','u_p2','u_p3'];
 const avFact=()=>S.av&&S.av.fact?S.av.fact:'2';
 function avChangesUgc(){
@@ -676,7 +677,7 @@ function avChanges(fr){
   if(bC!==cC) out.push(fr?"Les Contenus attendus de l'Influenceur sont désormais les suivants : {{enum:fr:"+(cross?'en':'sans')+"}}.":"The Content expected from the Influencer is now as follows: {{enum:en:"+(cross?'with':'without')+"}}.");
   if(B.paid==='free'&&!freeOn()) out.push(fr?"La participation de l'Influenceur, prévue au Contrat à titre gratuit, devient rémunérée dans les conditions de l'article 3.":"The Influencer's participation, provided for free of charge in the Agreement, becomes paid under the terms of Article 3.");
   if(B.paid!=='free'&&freeOn()) out.push(fr?"La participation de l'Influenceur devient gratuite : aucune rémunération ne lui sera versée.":"The Influencer's participation becomes free of charge: no fee will be paid.");
-  if(B.opt==='nocp'&&cross) out.push(fr?"L'Influenceur s'engage à co-publier (crosspost) les Reels Instagram avec le compte officiel du Client.":"The Influencer undertakes to co-publish (crosspost) the Instagram Reels with the Client's official account.");
+  if(B.opt==='nocp'&&cross) out.push(carrTxt(fr?"L'Influenceur s'engage à co-publier (crosspost) les Reels Instagram avec le compte officiel du Client.":"The Influencer undertakes to co-publish (crosspost) the Instagram Reels with the Client's official account."));
   if(B.opt!=='nocp'&&!cross) out.push(fr?"Le crosspost prévu au Contrat est supprimé.":"The crossposting provided for in the Agreement is removed.");
   const medChanged=MED_KEYS.some(k=>JSON.stringify(B[k]??DEF[k])!==JSON.stringify(S[k]??DEF[k]));
   if(isMed(S.opt)&&(!isMed(B.opt)||medChanged)){
@@ -792,13 +793,13 @@ function freeTpl(){
 const lang=()=>S.type==='ugc'?'fr':(S.pays==='FR'?'fr':'en');
 const num=v=>{ const n=parseFloat(String(v).replace(/\s/g,'').replace(',','.')); return isNaN(n)?null:n; };
 const clips=()=>Math.max(1,parseInt(S.clips,10)||3);
-const PL={reels:'pl_ig',stories:'pl_ig',tiktok:'pl_tt',youtube:'pl_yt',facebook:'pl_fb'};
+const PL={reels:'pl_ig',carr:'pl_ig',stories:'pl_ig',tiktok:'pl_tt',youtube:'pl_yt',facebook:'pl_fb'};
 const cnt=k=>(PL[k]&&!S[PL[k]])?0:Math.max(0,parseInt(S[k],10)||0);
 // réseaux cochés, dans l'ordre Instagram, TikTok, YouTube, Facebook
 const MP=['ig','tt','fb','yt'];
 const mpKey=()=>S.type==='ugc'?'u_mp':'mp';
 const mpOn=k=>{ const o=S[mpKey()]; if(o) return !!o[k]; return S.type==='ugc'?true:!!S['pl_'+k]; };
-function plats(fr,reel,med){ const f=k=>med?mpOn(k):!!S['pl_'+k]; const L=[]; if(f('ig')) L.push(reel?(fr?'Instagram (Reel)':'Instagram (Reels)'):'Instagram'); if(med&&S.type==='ugc'&&f('fb')) L.push('Facebook'); if(f('tt')) L.push('TikTok'); if(f('yt')) L.push(med&&S.type==='ugc'?'YouTube Shorts':'YouTube'); if(f('fb')&&!(med&&S.type==='ugc')) L.push('Facebook'); return L.length?L:['Instagram']; }
+function plats(fr,reel,med){ const f=k=>med?mpOn(k):!!S['pl_'+k]; const L=[]; if(f('ig')) L.push(reel?(cnt('carr')&&!cnt('reels')?(fr?'Instagram (carrousel)':'Instagram (carousels)'):cnt('carr')?(fr?'Instagram (Reel et carrousel)':'Instagram (Reels and carousels)'):(fr?'Instagram (Reel)':'Instagram (Reels)')):'Instagram'); if(med&&S.type==='ugc'&&f('fb')) L.push('Facebook'); if(f('tt')) L.push('TikTok'); if(f('yt')) L.push(med&&S.type==='ugc'?'YouTube Shorts':'YouTube'); if(f('fb')&&!(med&&S.type==='ugc')) L.push('Facebook'); return L.length?L:['Instagram']; }
 const medBoxOn=()=>S.type!=='ugc'&&(S.opt==='cp_paid'||S.opt==='cp_free');
 const joinOr=(L,sep)=>L.length<2?L[0]:L.slice(0,-1).join(', ')+sep+L[L.length-1];
 const dotOn=()=>S.type!=='ugc'&&!!S.dot;
@@ -858,9 +859,13 @@ const T=s=>[[String(s),'']];
 const need=(v,label)=>{ if(v===''||v==null){ missing.add(label); return [['['+label+']','m']]; } return V(v); };
 
 function pl(k,s,p){ return cnt(k)===1?s:p; }
+// quand le contrat prévoit des carrousels, les clauses qui parlent des « Reels Instagram » les incluent
+function carrTxt(t){ if(!t||!cnt('carr')) return t; const r=cnt('reels')>0; if(!r) t=t.replace(/Contenus vidéo/g,'Contenus').replace(/video Content/g,'Content'); if(!/Reels/.test(t)) return t;
+  return t.replace(/Instagram Reels posts/g,r?'Instagram Reels and carousel posts':'Instagram carousel posts').replace(/Reels Instagram/g,r?'Reels et carrousels Instagram':'carrousels Instagram').replace(/Instagram Reels/g,r?'Instagram Reels and carousels':'Instagram carousels'); }
 function enumFR(mod){
   const it=[]; const r=cnt('reels'),s=cnt('stories'),t=cnt('tiktok');
   if(r) it.push(`${r} ${pl('reels','Reel','Reels')} Instagram ${mod} crosspost`);
+  if(cnt('carr')) it.push(`${cnt('carr')} ${pl('carr','carrousel','carrousels')} Instagram ${mod} crosspost`);
   if(s) it.push(`${s} ${pl('stories','set','sets')} de ${clips()} Stories`);
   if(t) it.push(`${t} ${pl('tiktok','publication','publications')} TikTok (${pl('tiktok','repost Instagram accepté','reposts Instagram acceptés')})`);
   const y=cnt('youtube'),f=cnt('facebook');
@@ -872,6 +877,7 @@ function enumEN(spec){
   const plus=spec.endsWith('+'), mod=spec.replace('+','');
   const it=[]; const r=cnt('reels'),s=cnt('stories'),t=cnt('tiktok');
   if(r) it.push(`${r} Instagram ${pl('reels','Reel','Reels')} ${mod} crosspost`);
+  if(cnt('carr')) it.push(`${cnt('carr')} Instagram ${pl('carr','carousel','carousels')} ${mod} crosspost`);
   if(s) it.push(`${s} ${pl('stories','set','sets')} of ${clips()} Stories`);
   if(t) it.push(`${t} TikTok ${pl('tiktok','post','posts')}`+(plus?` with Instagram ${pl('tiktok','repost','reposts')} accepted`:''));
   const y=cnt('youtube'),f=cnt('facebook');
@@ -1219,6 +1225,12 @@ function build(blocks,top){
       extra.forEach(segs=>out.push({k:'p',st:b.st,mk:ST(b.mk),li:b.li,runs:[{segs,s:rs}]}));
       continue;
     }
+    if(lm&&lm[1]==='reels'){
+      if(cnt('reels')>0) out.push(itemFrom(b,txt));
+      if(cnt('carr')>0){ const en=lang()!=='fr', sw=x=>typeof x!=='string'?x:x.replace(/\{\{(li|n|w|W|de|pl):reels/g,'{{$1:carr').replace(/REELS? posts?/g,m=>(en?'CAROUSEL':'CARROUSEL')+' post'+(/posts$/.test(m)?'s':'')).replace(/REELS/g,en?'CAROUSELS':'CARROUSELS').replace(/REEL/g,en?'CAROUSEL':'CARROUSEL');
+        const b2=Object.assign({},b,{st:cnt('reels')>0?Object.assign({},b.st,{sb:0}):b.st,runs:b.runs.map(r=>r[0]===null?r:[sw(r[0])].concat(r.slice(1)))}); out.push(itemFrom(b2,sw(txt))); }
+      continue;
+    }
     if(lm&&cnt(lm[1])===0) continue;
     out.push(itemFrom(b,txt)); continue;
   }
@@ -1232,7 +1244,7 @@ function itemFrom(b,txt){
         // signature : même taille que sur vos contrats édités (61 pt de haut max)
         if(TPL.images[img.img]==='SIG'&&img.h>61){ img.w=img.w*61/img.h; img.h=61; }
         continue; }
-      let tx=r[0];
+      let tx=carrTxt(r[0]);
       if(agentOn()&&b.ag==='tax') tx=tx.replace('Where the Influencer is tax resident','Where {{ag_name}} is tax resident').replace('The Influencer shall issue invoices','{{ag_name}} shall issue all invoices');
       if(agentOn()&&b.ag==='invintro') tx=tx.replace("que l'influenceur procédera","que {{ag_name}} procédera");
       runs.push({segs:expand(tx),s:ST(r[1])});
@@ -1397,12 +1409,12 @@ function extParse(t){
   const yr=T.match(/\b(20\d{2})\b/); if(yr) out.annee=yr[1];
   const W={un:1,une:1,one:1,deux:2,two:2,trois:3,three:3,quatre:4,four:4,cinq:5,five:5,six:6,sept:7,seven:7,huit:8,eight:8,dix:10,ten:10};
   const num=s=>/^\d+$/.test(s)?+s:(W[s.toLowerCase()]||null), parts=[], seen=new Set();
-  const kinds=[[/reels?/i,n=>`${n} Reel${n>1?'s':''}`,'r'],[/sets? (?:de|of) (?:\d+ )?stories|stories sets?/i,n=>`${n} set${n>1?'s':''} de Stories`,'s'],[/(?:publications?|posts?|vid[ée]os?) tiktok|tiktoks?/i,n=>`${n} TikTok`,'t'],[/(?:vid[ée]os?|shorts?) youtube|youtube (?:shorts?|vid[ée]os?)/i,n=>`${n} vidéo${n>1?'s':''} YouTube`,'y'],[/contenus? (?:vid[ée]o )?ugc|ugc (?:videos?|contents?)/i,n=>`${n} contenu${n>1?'s':''} UGC`,'u']];
+  const kinds=[[/reels?/i,n=>`${n} Reel${n>1?'s':''}`,'r'],[/car?rousels?/i,n=>`${n} carrousel${n>1?'s':''}`,'c'],[/sets? (?:de|of) (?:\d+ )?stories|stories sets?/i,n=>`${n} set${n>1?'s':''} de Stories`,'s'],[/(?:publications?|posts?|vid[ée]os?) tiktok|tiktoks?/i,n=>`${n} TikTok`,'t'],[/(?:vid[ée]os?|shorts?) youtube|youtube (?:shorts?|vid[ée]os?)/i,n=>`${n} vidéo${n>1?'s':''} YouTube`,'y'],[/contenus? (?:vid[ée]o )?ugc|ugc (?:videos?|contents?)/i,n=>`${n} contenu${n>1?'s':''} UGC`,'u']];
   const rx=/\b(\d{1,2}|un|une|one|deux|two|trois|three|quatre|four|cinq|five|six|sept|seven|huit|eight|dix|ten)\b(?:\s*\(\d+\))?\s+((?:[a-zéèêûô0-9]+\s+){0,3}[a-zéèêûô]+)/gi;
   while((m=rx.exec(T))){ const n=num(m[1]); if(!n||n>50) continue; const tail=m[2];
     for(const [k,f,id] of kinds) if(k.test(tail)&&!seen.has(id)){ seen.add(id); parts.push(f(n)); break; } }
   if(parts.length) out.livrable=parts.join(' + ');
-  const C={}; const kk={r:'reels',s:'stories',t:'tiktok',y:'youtube'};
+  const C={}; const kk={r:'reels',c:'carr',s:'stories',t:'tiktok',y:'youtube'};
   rx.lastIndex=0; while((m=rx.exec(T))){ const n=num(m[1]); if(!n||n>50) continue; for(const [k,,id] of kinds) if(k.test(m[2])&&kk[id]&&C[kk[id]]==null){ C[kk[id]]=n; break; } }
   const cl=T.match(/minimum\s+(\d{1,2})\s+clips|(\d{1,2})\s+clips\s+(?:chacun|each)|\((\d{1,2})\s+clips/i); if(cl) C.clips=+(cl[1]||cl[2]||cl[3]);
   if(Object.keys(C).length) out.counts=C;
@@ -1817,6 +1829,7 @@ function dealText(){
   if(S.type==='ugc'){ const n=Math.max(1,parseInt(S.ugc,10)||1); return `${n} ${n>1?'contenus vidéo UGC':'contenu vidéo UGC'}`; }
   const P=[]; const r=cnt('reels'),st=cnt('stories'),t=cnt('tiktok'),y=cnt('youtube'),f=cnt('facebook');
   if(r) P.push(`${r} Reel${r>1?'s':''}`);
+  const ca=cnt('carr'); if(ca) P.push(`${ca} carrousel${ca>1?'s':''}`);
   if(st) P.push(`${st} set${st>1?'s':''} de ${clips()} Stories`);
   if(t) P.push(`${t} TikTok`);
   if(y) P.push(`${y} vidéo${y>1?'s':''} YouTube`);
