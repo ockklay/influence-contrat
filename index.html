@@ -191,6 +191,9 @@ textarea{resize:vertical;min-height:64px}
 .yhead span{margin-left:auto;color:#8d8b90;font-size:11px}
 .year .yexcel{margin:2px 0 8px 2px}
 .camplist{max-height:300px}
+/* accueil et tableaux : la liste des campagnes prend toute la hauteur libre de la colonne */
+body.v-home #g-camp,body.v-camp #g-camp{flex:1 1 auto;min-height:120px;display:flex;flex-direction:column}
+body.v-home .camplist,body.v-camp .camplist{flex:1 1 auto;max-height:none;min-height:0}
 .camplist .empty{color:#77757a;font-size:11.5px;line-height:1.4}
 .campview{position:fixed;left:260px;right:0;top:0;bottom:0;background:var(--bg);display:none;flex-direction:column;z-index:5}
 .campview.on{display:flex}
