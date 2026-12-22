@@ -172,9 +172,19 @@ textarea{resize:vertical;min-height:64px}
 .camp b{flex:1;font-weight:600;color:#fff;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .camp span{color:#8d8b90;font-size:11px}
 .year{display:flex;flex-direction:column;gap:4px}
+.year .camp{margin-left:14px}.camp.call{background:transparent;border-style:dashed}.camp.call b{font-weight:500;color:#f3b083}.year .yexcel{margin-left:16px!important}
+.yhead{border-radius:8px!important;padding:8px 6px!important}.yhead:hover{background:#232329!important}
 .camp[draggable]{cursor:grab}.camp.dragging{opacity:.4}.camp.dropb{box-shadow:0 -2px 0 var(--acc)}.camp.dropa{box-shadow:0 2px 0 var(--acc)}
 .year .ydel{color:#c9786f!important;margin-top:-6px}.ydel:hover{color:#ff9b8f!important}
 .hbar .seg button{white-space:nowrap}
+.soch{font-size:13px;margin:14px 0 4px}.soch small{font-weight:400;color:var(--mute)}
+#settings .box{width:min(640px,94vw);max-height:92vh;overflow:auto}
+.cmgr{border:1px solid var(--line);border-radius:10px;overflow:hidden}.cmgr .empty{padding:12px;color:var(--mute);font-size:13px}
+.cmy{display:flex;align-items:center;gap:8px;padding:9px 12px;background:#f4f2f5;border-top:1px solid var(--line);cursor:pointer;font-size:13px}.cmy:first-child{border-top:0}
+.cmy i{font-style:normal;width:12px;color:var(--mute)}.cmy span{color:var(--mute);font-size:12px}.cmy .btn{margin-left:auto;padding:5px 10px;font-size:12px}
+.cmc{display:flex;align-items:center;gap:8px;padding:7px 12px 7px 32px;border-top:1px solid var(--line);font-size:13px}.cmc span{color:var(--mute);font-size:12px}
+.cmc button{margin-left:auto;border:0;background:none;color:#b3261e;cursor:pointer;font:inherit;font-size:12px}.cmc button:hover{text-decoration:underline}
+.btn.dang{background:#fbe9e7;color:#b3261e}.btn.dang:hover{background:#f6d4cf}
 .yhead{display:flex;align-items:center;gap:6px;border:0;background:none;color:#cfcdd0;font:inherit;font-size:12px;padding:6px 2px;cursor:pointer;text-align:left}
 .yhead i{font-style:normal;width:12px;color:#8d8b90}
 .yhead b{color:#fff;font-size:13px}
@@ -184,6 +194,10 @@ textarea{resize:vertical;min-height:64px}
 .camplist .empty{color:#77757a;font-size:11.5px;line-height:1.4}
 .campview{position:fixed;left:260px;right:0;top:0;bottom:0;background:var(--bg);display:none;flex-direction:column;z-index:5}
 .campview.on{display:flex}
+.campview.allmode .fees,.campview.allmode #cShare,.campview.allmode #cDelete,.campview.allmode .chint{display:none!important}
+.allblk{margin:0 0 26px;cursor:pointer}.allsh td.acts>*{visibility:hidden}.allblk .allsh{pointer-events:none}.allblk:hover .allsh{outline:2px solid var(--acc);outline-offset:3px;border-radius:2px}
+.allh{display:flex;align-items:baseline;gap:10px;margin:0 0 6px;font-size:13px}.allh span{color:var(--mute);font-size:12px}.allh em{margin-left:auto;font-style:normal;color:var(--acc-ink);font-size:12px}.allblk:hover .allh em{text-decoration:underline}
+.allyr{font-size:12px;letter-spacing:.8px;text-transform:uppercase;color:var(--mute);margin:4px 0 10px;font-weight:600}
 .campview .bar{gap:10px}
 .fees{display:flex;align-items:center;gap:6px;font-size:12px;color:var(--mute);font-weight:600;white-space:nowrap}
 .fees input{width:110px;padding:7px 9px}
@@ -302,7 +316,7 @@ textarea{resize:vertical;min-height:64px}
       </div></div>
     </div>
 
-    <div class="grp" id="g-camp"><h4>Campagnes</h4><div class="sbst off" id="sbStatus">Local (non partagé)</div><div id="campList" class="camplist"></div><button class="link" id="campNew">＋ Créer une campagne à l'avance</button><datalist id="campNames"></datalist>
+    <div class="grp" id="g-camp"><h4>Campagnes</h4><div class="sbst off" id="sbStatus">Local (non partagé)</div><div id="campList" class="camplist"></div><button class="link" id="campNew" style="display:none">＋ Créer une campagne à l'avance</button><datalist id="campNames"></datalist>
 </div>
 
     <div class="used"><span class="usedline">Modèle utilisé : <b id="used">Contrat 9</b></span>
@@ -582,7 +596,9 @@ textarea{resize:vertical;min-height:64px}
     <label class="f"><span>Mot de passe</span><input id="sbPass" type="password" placeholder="Ajouter votre mot de passe" autocomplete="current-password"></label>
   </div>
   <p class="hint" id="sbMsg" style="margin-top:8px"></p>
-  <div style="display:flex;gap:8px;justify-content:flex-end"><button class="btn sec" id="sbOut">Se déconnecter</button><button class="btn pri" id="sbIn">Se connecter</button></div></div><div style="display:flex;gap:8px;justify-content:flex-end;margin-top:14px"><button class="btn pri" id="setClose">Fermer</button></div>
+  <div style="display:flex;gap:8px;justify-content:flex-end"><button class="btn sec" id="sbOut">Se déconnecter</button><button class="btn pri" id="sbIn">Se connecter</button></div></div><h4 class="soch" style="margin-top:22px">Gérer les campagnes <small>(supprimer les campagnes terminées)</small></h4>
+  <div id="campMgr" class="cmgr"></div>
+  <div style="display:flex;gap:8px;justify-content:flex-end;margin-top:14px"><button class="btn pri" id="setClose">Fermer</button></div>
 </div></div>
 <div class="toast" id="toast"></div>
 
@@ -1908,22 +1924,23 @@ function campList(){
   campPickUI();
   const el=document.getElementById('campList');
   document.getElementById('campNames').innerHTML=[...new Set(CAMPS.map(c=>c.base||c.name.replace(/\s+20\d\d$/,'')))].map(n=>`<option value="${esc(n)}">`).join('');
-  if(!CAMPS.length){ el.innerHTML='<div class="empty">Les campagnes apparaissent ici dès le premier PDF généré, ou créez-en une à l’avance.</div>'; return; }
+  if(!CAMPS.length){ el.innerHTML='<div class="empty">Les campagnes apparaissent ici dès le premier PDF généré, ou depuis l’accueil (« Créer une nouvelle campagne »).</div>'; return; }
   const years=[...new Set(CAMPS.map(campYear))].sort((a,b)=>b.localeCompare(a));
-  if(!OPEN_YEARS) OPEN_YEARS=[years[0]];
+  if(!OPEN_YEARS) OPEN_YEARS=[];
   el.innerHTML=years.map(y=>{
     const list=campsOf(y), open=OPEN_YEARS.includes(y);
     const tot=list.reduce((t,[c])=>t+c.rows.reduce((a,r)=>a+rPrix(r),0),0);
     return `<div class="year${open?' open':''}"><button class="yhead" data-y="${esc(y)}"><i>${open?'▾':'▸'}</i><b>${esc(y)}</b><span>${list.length} campagne${list.length>1?'s':''} · ${kEur(tot)}</span></button>
-      ${open?list.map(([c,i])=>`<button class="camp${CUR===c?' on':''}" data-i="${i}" data-cy="${esc(y)}" draggable="true" title="Glisser pour changer l’ordre"><b>${esc(c.name)}${c.membres&&c.membres.length?'<i class="lock" title="Partagée avec certaines personnes seulement">🔒</i>':''}</b><span>${c.rows.length}</span></button>`).join('')+
-        `<button class="link yexcel" data-yx="${esc(y)}">⤓ Excel ${esc(y)} (toutes les campagnes)</button><button class="link yexcel ydel" data-yd="${esc(y)}">✕ Supprimer les campagnes ${esc(y)}</button>`:''}</div>`;
+      ${open?`<button class="camp call${ALLY===y?' on':''}" data-all="${esc(y)}"><b>Toutes les campagnes ${esc(y)}</b><span>${list.length}</span></button>`+list.map(([c,i])=>`<button class="camp${CUR===c?' on':''}" data-i="${i}" data-cy="${esc(y)}" draggable="true" title="Glisser pour changer l’ordre"><b>${esc(c.name)}${c.membres&&c.membres.length?'<i class="lock" title="Partagée avec certaines personnes seulement">🔒</i>':''}</b><span>${c.rows.length}</span></button>`).join('')+
+        `<button class="link yexcel" data-yx="${esc(y)}">⤓ Excel de toutes les campagnes ${esc(y)}</button>`:''}</div>`;
   }).join('');
 }
 document.getElementById('campList').addEventListener('click',e=>{
-  const h=e.target.closest('.yhead'); if(h){ const y=h.dataset.y; OPEN_YEARS=OPEN_YEARS.includes(y)?OPEN_YEARS.filter(x=>x!==y):[...OPEN_YEARS,y];
+  const h=e.target.closest('.yhead'); if(h){ e.stopPropagation(); const y=h.dataset.y; OPEN_YEARS=OPEN_YEARS.includes(y)?OPEN_YEARS.filter(x=>x!==y):[...OPEN_YEARS,y];
     try{ localStorage.setItem('ic_years',JSON.stringify(OPEN_YEARS)); }catch(_){} campList(); return; }
   const yd=e.target.closest('.ydel'); if(yd){ delYear(yd.dataset.yd); return; }
   const x=e.target.closest('.yexcel'); if(x){ exportYear(x.dataset.yx); return; }
+  const al=e.target.closest('.camp.call'); if(al){ e.stopPropagation(); openAll(al.dataset.all); return; }
   const b=e.target.closest('.camp'); if(!b) return; openCamp(CAMPS[+b.dataset.i]); });
 // glisser-déposer pour changer l'ordre des campagnes (dans une même année)
 (function(){ const L=document.getElementById('campList'); let drag=null;
@@ -1937,6 +1954,23 @@ document.getElementById('campList').addEventListener('click',e=>{
     const list=campsOf(y).map(([c])=>c).filter(c=>c!==mv); let k=list.indexOf(tg); if(!before) k++; list.splice(k,0,mv);
     list.forEach((c,n)=>{ c.ord=n; }); clr(); saveCamps(); campList(); if(HOME_MODE) homeRefresh(); });
 })();
+let MGR_OPEN=[];
+function campMgrUI(){ const el=document.getElementById('campMgr'); if(!el) return;
+  if(!CAMPS.length){ el.innerHTML='<div class="empty">Aucune campagne.</div>'; return; }
+  const years=[...new Set(CAMPS.map(campYear))].sort((a,b)=>b.localeCompare(a));
+  el.innerHTML=years.map(y=>{ const list=campsOf(y), open=MGR_OPEN.includes(y);
+    return `<div class="cmy" data-my="${esc(y)}"><i>${open?'▾':'▸'}</i><b>${esc(y)}</b><span>${list.length} campagne${list.length>1?'s':''}</span><button class="btn dang" data-mdy="${esc(y)}">Supprimer les campagnes ${esc(y)}</button></div>`+
+      (open?list.map(([c,i])=>`<div class="cmc"><b>${esc(c.name)}</b><span>${c.rows.length} influenceur${c.rows.length>1?'s':''}</span><button data-mdc="${i}">Supprimer</button></div>`).join(''):''); }).join(''); }
+document.getElementById('campMgr').addEventListener('click',e=>{
+  const dy=e.target.closest('[data-mdy]'); if(dy){ e.stopPropagation(); delYear(dy.dataset.mdy); return; }
+  const dc=e.target.closest('[data-mdc]'); if(dc){ const c=CAMPS[+dc.dataset.mdc]; if(c) delCamp(c); return; }
+  const h=e.target.closest('.cmy'); if(h){ const y=h.dataset.my; MGR_OPEN=MGR_OPEN.includes(y)?MGR_OPEN.filter(x=>x!==y):[...MGR_OPEN,y]; campMgrUI(); } });
+document.getElementById('setBtn').addEventListener('click',()=>{ MGR_OPEN=[]; campMgrUI(); });
+async function delCamp(c){ const n=c.rows.length;
+  if(!confirm(`Supprimer la campagne « ${c.name} » (${n} influenceur${n>1?'s':''}) ?\n\nLes factures et contrats déposés dans cette campagne seront aussi supprimés. Cette suppression est définitive.`)) return;
+  for(const r of c.rows){ await factDel(r.factureDoc); await factDel(r.contratDoc); }
+  CAMPS=CAMPS.filter(x=>x!==c); if(CUR===c){ CUR=null; document.getElementById('campView').classList.remove('on'); }
+  saveCamps(); campList(); campMgrUI(); if(HOME_MODE) homeRefresh(); toast(`Campagne « ${c.name} » supprimée`); }
 async function delYear(y){ const list=campsOf(y).map(([c])=>c); if(!list.length) return;
   const n=list.reduce((a,c)=>a+c.rows.length,0);
   if(!confirm(`Supprimer les ${list.length} campagne${list.length>1?'s':''} de ${y} (${n} influenceur${n>1?'s':''}) ?\n\nLes factures et contrats déposés dans ces campagnes seront aussi supprimés. Pensez à télécharger l’Excel ${y} avant, si vous voulez en garder une trace.\n\nCette suppression est définitive.`)) return;
@@ -1944,10 +1978,10 @@ async function delYear(y){ const list=campsOf(y).map(([c])=>c); if(!list.length)
   for(const c of list){ for(const r of c.rows){ await factDel(r.factureDoc); await factDel(r.contratDoc); } }
   CAMPS=CAMPS.filter(c=>!list.includes(c)); if(CUR&&list.includes(CUR)){ CUR=null; document.getElementById('campView').classList.remove('on'); }
   if(OPEN_YEARS) OPEN_YEARS=OPEN_YEARS.filter(x=>x!==y); if(HOME_YEAR===y) HOME_YEAR='';
-  saveCamps(); campList(); if(HOME_MODE) homeRefresh(); toast(`Campagnes ${y} supprimées`); }
+  saveCamps(); campList(); campMgrUI(); if(HOME_MODE) homeRefresh(); toast(`Campagnes ${y} supprimées`); }
 const eur=n=>'€'+(Number(n)||0).toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2});
 function openCamp(c){
-  clearTimeout(RET_T); homeHide(); CUR=c; document.getElementById('campView').classList.add('on'); campList(); navNote();
+  clearTimeout(RET_T); homeHide(); allOff(); CUR=c; document.getElementById('campView').classList.add('on'); campList(); navNote();
   document.getElementById('cTitle').value=c.title; drawSheet();
 }
 const PAY_OPTS=['Paiement en attente','Payé'], FACT_OPTS=['En attente','Envoyé','Payé'];
@@ -2116,7 +2150,23 @@ document.getElementById('fvDl').onclick=()=>{ const r=CUR&&CUR.rows[FV.i]; if(!r
 document.getElementById('fvRep').onclick=()=>{ FV.add=FV.i; document.getElementById('fvClose').onclick(); document.getElementById('factFile').click(); };
 document.getElementById('fvDel').onclick=async()=>{ const r=CUR&&CUR.rows[FV.i]; if(!r||!r.factureDoc) return; if(!confirm('Supprimer la facture de @'+r.handle+' ?')) return;
   const m=r.factureDoc; delete r.factureDoc; if(r.facture==='Envoyé') r.facture=''; if(/^Facture envoyée le/.test(r.sophie||'')) r.sophie=''; saveCamps(); document.getElementById('fvClose').onclick(); drawSheet(); factDel(m); toast('Facture supprimée'); };
-document.getElementById('cClose').onclick=()=>{ document.getElementById('campView').classList.remove('on'); CUR=null; campList(); };
+document.getElementById('cClose').onclick=()=>{ allOff(); document.getElementById('campView').classList.remove('on'); CUR=null; campList(); };
+let ALLY=null;
+function allOff(){ ALLY=null; document.getElementById('campView').classList.remove('allmode'); document.getElementById('cTitle').readOnly=false; }
+function openAll(y){ clearTimeout(RET_T); homeHide(); CUR=null; ALLY=y||'';
+  const v=document.getElementById('campView'); v.classList.add('on','allmode');
+  const t=document.getElementById('cTitle'); t.readOnly=true; t.value='TOUTES LES CAMPAGNES'+(y?' '+y:'');
+  const years=[...new Set(CAMPS.map(campYear))].sort((a,b)=>b.localeCompare(a)).filter(x=>!y||x===y);
+  let html='', nb=0, tot=0;
+  years.forEach(yy=>{ if(!y) html+=`<div class="allyr">${esc(yy)}</div>`;
+    campsOf(yy).forEach(([c,i])=>{ CUR=c; drawSheet(); const sh=document.getElementById('cSheet').innerHTML; CUR=null;
+      const ok=c.rows.filter(r=>!r.cancelled); nb+=ok.length; tot+=ok.reduce((a,r)=>a+rPrix(r),0);
+      html+=`<div class="allblk" data-ci="${i}" title="Ouvrir le tableau ${esc(c.name)}"><div class="allh"><b>${esc(c.name)}</b><span>${ok.length} influenceur${ok.length>1?'s':''} · ${eur(ok.reduce((a,r)=>a+rPrix(r),0))} HT</span><em>Ouvrir ce tableau →</em></div><div class="allsh">${sh}</div></div>`; }); });
+  document.getElementById('cSheet').innerHTML=html||'<div class="empty">Aucune campagne.</div>';
+  document.getElementById('cCount').textContent=`${nb} influenceur${nb>1?'s':''} · ${eur(tot)} HT`; document.getElementById('cCount').classList.remove('miss');
+  document.getElementById('cSheet').querySelectorAll('textarea.cell').forEach(t=>{ t.style.height='auto'; t.style.height=t.scrollHeight+'px'; });
+  if(typeof shareUI==='function') shareUI(); campList(); navNote(); document.querySelector('#campView .cbody').scrollTop=0; }
+document.getElementById('cSheet').addEventListener('click',e=>{ if(!ALLY&&ALLY!=='') return; const b=e.target.closest('.allblk'); if(!b) return; e.stopPropagation(); const c=CAMPS[+b.dataset.ci]; if(c) openCamp(c); },true);
 document.getElementById('cDelete').onclick=()=>{ if(!confirm(`Supprimer la campagne « ${CUR.name} » de la liste ? (les PDF déjà générés ne sont pas touchés)`)) return;
   CAMPS.splice(CAMPS.indexOf(CUR),1); saveCamps(); document.getElementById('cClose').onclick(); };
 // export Excel, même mise en forme que votre tableau
@@ -2173,7 +2223,7 @@ async function xlDownload(wb,name){
   link.href=url; link.download=name.replace(/[\/\\:*?"<>|]/g,'-')+'.xlsx'; document.body.appendChild(link); link.click(); link.remove(); setTimeout(()=>URL.revokeObjectURL(url),2000);
 }
 // une campagne
-document.getElementById('cExcel').onclick=async()=>{
+document.getElementById('cExcel').onclick=async()=>{ if(ALLY!==null){ if(ALLY) exportYear(ALLY); else { for(const y of [...new Set(CAMPS.map(campYear))]) await exportYear(y); } return; }
   const c=CUR, wb=new ExcelJS.Workbook(), ws=wb.addWorksheet(c.name.slice(0,31).replace(/[\\\/?*\[\]:]/g,'-'));
   xlColumns(ws,[c]); xlBlock(ws,c,1); await xlDownload(wb,c.name); toast('Tableau Excel téléchargé');
 };
@@ -2298,15 +2348,16 @@ document.getElementById('pdfBtn').onclick=()=>{
 // ---------- retour au tableau ----------
 let RET_CAMP='', RET_T=0;
 let NAV=[], NAV_LAST=null, NAV_BACK=false;
-const navCur=()=>{ const h=document.getElementById('homeView').classList.contains('on'), c=document.getElementById('campView').classList.contains('on'); return h?{v:'home'}:c?{v:'camp',key:CUR&&CUR.key}:{v:'form'}; };
+const navCur=()=>{ const h=document.getElementById('homeView').classList.contains('on'), c=document.getElementById('campView').classList.contains('on'); return h?{v:'home'}:c?(ALLY!==null?{v:'all',key:ALLY}:{v:'camp',key:CUR&&CUR.key}):{v:'form'}; };
 function navNote(){ const cur=navCur(); const same=a=>a&&a.v===cur.v&&(a.key||'')===(cur.key||'');
   if(NAV_LAST&&!same(NAV_LAST)&&!NAV_BACK){ NAV.push(NAV_LAST); if(NAV.length>30) NAV.shift(); }
   if(cur.v==='home') NAV=[];
   NAV_LAST=cur; retUI(); }
-const navLabel=x=>x.v==='home'?'à l’accueil':x.v==='form'?'au formulaire':'au tableau '+(((CAMPS.find(c=>c.key===x.key)||{}).name)||'');
+const navLabel=x=>x.v==='home'?'à l’accueil':x.v==='form'?'au formulaire':x.v==='all'?'à toutes les campagnes':'au tableau '+(((CAMPS.find(c=>c.key===x.key)||{}).name)||'');
 function navBack(){ let t=NAV.pop(); while(t&&t.v==='camp'&&!CAMPS.find(c=>c.key===t.key)) t=NAV.pop(); if(!t) t={v:'home'};
   NAV_BACK=true; try{
-    if(t.v==='home'){ document.getElementById('campView').classList.remove('on'); CUR=null; campList(); homeShow(); }
+    if(t.v==='home'){ allOff(); document.getElementById('campView').classList.remove('on'); CUR=null; campList(); homeShow(); }
+    else if(t.v==='all'){ openAll(t.key); }
     else if(t.v==='camp'){ openCamp(CAMPS.find(c=>c.key===t.key)); }
     else { document.getElementById('campView').classList.remove('on'); CUR=null; campList(); homeHide(); }
   } finally { NAV_BACK=false; } NAV_LAST=navCur(); retUI(); }
@@ -2411,9 +2462,14 @@ document.getElementById('meName').addEventListener('input',e=>{ try{ localStorag
 let HOME_MODE='', HOME_YEAR='';
 function homeSee(){ const p=document.getElementById('homePanel');
   const years=[...new Set(CAMPS.map(campYear))].sort((a,b)=>b.localeCompare(a));
-  p.innerHTML=`<h3>Quelle campagne veux-tu voir ?</h3>`+(CAMPS.length?`<div class="hbar"><div class="seg light hyears" id="hYears"><button data-hy="" class="${HOME_YEAR?'':'on'}">Toutes les campagnes</button>${years.map(y=>`<button data-hy="${esc(y)}" class="${HOME_YEAR===y?'on':''}">${esc(y)}</button>`).join('')}</div>
-    <div class="seg light hview" id="hView"><button data-hv="" class="${HOME_VIEW?'':'on'}">Par campagne</button><button data-hv="all" class="${HOME_VIEW?'on':''}">Tableau de tout</button></div></div>`:'')+(HOME_VIEW&&CAMPS.length?homeAll(HOME_YEAR):homeCampChips(HOME_YEAR)); }
+  p.innerHTML=`<h3>Quel tableau veux-tu ouvrir ?</h3>`+(CAMPS.length?`<div class="hbar"><div class="seg light hyears" id="hYears"><button data-hy="" class="${HOME_YEAR?'':'on'}">Toutes les campagnes</button>${years.map(y=>`<button data-hy="${esc(y)}" class="${HOME_YEAR===y?'on':''}">${esc(y)}</button>`).join('')}</div>
+    <div class="seg light hview" id="hView"><button data-hv="" class="${HOME_VIEW?'':'on'}">Par campagne</button><button data-hv="all">Tableau de toutes les campagnes</button></div></div>`:'')+(HOME_VIEW&&CAMPS.length?homeAll(HOME_YEAR):homeCampChips(HOME_YEAR)); }
 let HOME_VIEW='';
+// ouvre l'accueil sur le tableau de toutes les campagnes (d'une année), d'où l'on choisit le tableau à ouvrir
+function homeAllOpen(y){ if(CUR){ document.getElementById('campView').classList.remove('on'); CUR=null; }
+  homeShow(); HOME_MODE='see'; HOME_YEAR=y||''; HOME_VIEW='all';
+  document.querySelectorAll('.hcard').forEach(x=>x.classList.toggle('on',x.dataset.h==='see'));
+  const p=document.getElementById('homePanel'); p.classList.add('on'); homeSee(); campList(); setTimeout(()=>p.scrollIntoView({behavior:'smooth',block:'start'}),30); }
 function homeRefresh(){ if(HOME_MODE==='see') homeSee(); else if(HOME_MODE&&HOME_MODE!=='new'){ const p=document.getElementById('homePanel'); const h=p.querySelector('h3'); p.innerHTML=(h?h.outerHTML:'')+homeCampChips(); } }
 // tous les influenceurs de toutes les campagnes (ou d'une année) dans un seul tableau
 function homeAll(fy){ const years=[...new Set(CAMPS.map(campYear))].sort((a,b)=>b.localeCompare(a)).filter(y=>!fy||y===fy);
@@ -2435,7 +2491,7 @@ document.querySelector('.hgrid').addEventListener('click',e=>{ const b=e.target.
   HOME_MODE=b.dataset.h; document.querySelectorAll('.hcard').forEach(x=>x.classList.toggle('on',x===b));
   const p=document.getElementById('homePanel'); p.classList.add('on');
   if(HOME_MODE==='new') p.innerHTML=`<h3>Nouvelle campagne</h3><div class="newrow"><label class="f"><span>Nom de la campagne</span><input id="hName" placeholder="Ajouter le nom (comme dans les contrats)" list="campNames"></label><label class="f" style="flex:0 0 110px"><span>Année</span><input id="hYear" inputmode="numeric" value="${new Date().getFullYear()}"></label><button class="btn pri" id="hCreate">Créer</button></div>`;
-  else if(HOME_MODE==='see'){ HOME_YEAR=''; homeSee(); }
+  else if(HOME_MODE==='see'){ HOME_YEAR=''; HOME_VIEW=''; homeSee(); }
   else p.innerHTML=`<h3>${{add:'À quelle campagne ajouter l’influenceur ?',av:'Dans quelle campagne est l’influenceur ?',see:'Quelle campagne veux-tu voir ?'}[HOME_MODE]}</h3>`+homeCampChips();
   if(HOME_MODE==='new') setTimeout(()=>document.getElementById('hName').focus(),30);
   p.scrollIntoView({behavior:'smooth',block:'nearest'}); });
@@ -2443,7 +2499,7 @@ document.getElementById('homePanel').addEventListener('click',e=>{
   if(e.target.id==='hCreate'){ const nm=document.getElementById('hName').value.trim(), yr=document.getElementById('hYear').value.trim();
     if(!nm||!yr){ toast('Ajoute le nom et l’année'); return; } createCamp(nm,yr); return; }
   const hy=e.target.closest('#hYears button'); if(hy){ HOME_YEAR=hy.dataset.hy; homeSee(); return; }
-  const hv=e.target.closest('#hView button'); if(hv){ HOME_VIEW=hv.dataset.hv; homeSee(); return; }
+  const hv=e.target.closest('#hView button'); if(hv){ if(hv.dataset.hv==='all'){ openAll(HOME_YEAR); return; } HOME_VIEW=hv.dataset.hv; homeSee(); return; }
   const ha=e.target.closest('.hall tr[data-ci]'); if(ha){ const c=CAMPS[+ha.dataset.ci]; if(c) openCamp(c); return; }
   const hx=e.target.closest('.hxl'); if(hx){ exportYear(hx.dataset.hy); return; }
   const ch=e.target.closest('.chip'); if(!ch) return; const c=CAMPS[+ch.dataset.ci]; if(!c) return;
