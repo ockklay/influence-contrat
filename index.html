@@ -288,17 +288,16 @@ body.v-home .camplist,body.v-camp .camplist{flex:1 1 auto;max-height:none;min-he
 .toast{position:fixed;bottom:22px;left:50%;transform:translateX(-50%);background:#1c1c1f;color:#fff;padding:10px 16px;border-radius:10px;font-size:12.5px;opacity:0;transition:.2s;pointer-events:none}
 .toast.on{opacity:1}
 /* Influence Mail intégré */
-.apps{display:grid;gap:6px;padding-bottom:16px;border-bottom:1px solid #34343a}.appb{display:flex;align-items:center;gap:10px;width:100%;min-height:42px;padding:8px 12px;border:1px solid #34343a;border-radius:10px;background:#1d1d22;color:#e9e8e6;font:600 14px/1.2 -apple-system,BlinkMacSystemFont,"SF Pro Text","Helvetica Neue",Arial,sans-serif;text-align:left;cursor:pointer}.appb svg{width:18px;height:18px;flex:none}.appb:hover{border-color:#f7b27c}.appb i{margin-left:auto;font-style:normal;background:#f7b27c;color:#111;border-radius:999px;font-size:12px;padding:2px 8px}.appb i[hidden]{display:none}.appb.on{background:#f7b27c;border-color:#f7b27c;color:#111}
 #mailFrame{position:fixed;inset:0;width:100%;height:100%;border:0;z-index:50;background:#f4f3f1;display:none}#mailFrame.on{display:block}
 </style>
+<link rel="stylesheet" href="commun.css">
 </head>
 <body>
 <div class="app">
   <!-- ===== Colonne 1 : choix du modèle ===== -->
   <aside class="side">
     <div class="brand" id="homeBtn" title="Accueil"><img src="icon-512.png" alt=""><div><b>Influence</b><small id="brandWho">Agence YLG</small></div></div>
-    <div class="apps" role="group" aria-label="Applications"><button type="button" class="appb on" data-app="contrat" aria-pressed="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8zM14 2v6h6M8 13h8M8 17h5"/></svg>Influence Contrat</button><button type="button" class="appb" data-app="mail" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m4 7 8 6 8-6"/></svg>Influence Mail</button></div>
-    <button class="homebox on" id="homeBox"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"><path d="M3 11 12 4l9 7v9h-6v-6H9v6H3z"/></svg>Accueil</button>
+    <div class="apps" role="group" aria-label="Menu principal"><button type="button" class="appb on" data-app="home" id="homeBox"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11 12 4l9 7v9h-6v-6H9v6H3z"/></svg>Accueil</button><button type="button" class="appb" data-app="contrat"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8zM14 2v6h6M8 13h8M8 17h5"/></svg>Influence Contrat</button><button type="button" class="appb" data-app="mail"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m4 7 8 6 8-6"/></svg>Influence Mail</button></div>
 
     <div id="sideForm">
     <div class="grp"><h4>Type de contrat</h4>
@@ -537,12 +536,14 @@ body.v-home .camplist,body.v-camp .camplist{flex:1 1 auto;max-height:none;min-he
 
 <section class="home on" id="homeView"><div class="hin">
   <h1 id="homeHello">Bonjour !</h1>
-  <div class="q">Que veux-tu faire aujourd’hui ?</div>
+  <div class="q" id="homeQ">Que veux-tu faire aujourd’hui ?</div>
   <div class="hgrid">
-    <button class="hcard" data-h="new"><i>＋</i><div><b>Créer une nouvelle campagne</b><small>Nom et année, puis le tableau de suivi s’ouvre</small></div></button>
-    <button class="hcard" data-h="add"><i>@</i><div><b>Ajouter un influenceur à une campagne existante</b><small>Les infos de la marque sont reprises, il reste l’influenceur</small></div></button>
-    <button class="hcard" data-h="av"><i>A+</i><div><b>Générer un avenant</b><small>Choisis la campagne, puis A+ sur la ligne de l’influenceur</small></div></button>
+    <button class="hcard" data-h="new"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></i><div><b>Créer une nouvelle campagne</b><small>Nom et année, puis le tableau de suivi s’ouvre</small></div></button>
+    <button class="hcard" data-h="add"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M16 8v5a3 3 0 0 0 6 0v-1a10 10 0 1 0-4 8"/></svg></i><div><b>Ajouter un influenceur à une campagne existante</b><small>Les infos de la marque sont reprises, il reste l’influenceur</small></div></button>
+    <button class="hcard" data-h="av"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8zM14 2v6h6M12 12v6M9 15h6"/></svg></i><div><b>Générer un avenant</b><small>Choisis la campagne, puis A+ sur la ligne de l’influenceur</small></div></button>
     <button class="hcard" data-h="see"><i><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5 21 21"/></svg></i><div><b>Voir tes campagnes en cours</b><small>Le tableau de suivi de chaque campagne</small></div></button>
+    <button class="hcard" data-h="prop" data-gen><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 2 11 13M22 2l-7 20-4-9-9-4z"/></svg></i><div><b>Envoyer un message proposition</b><small>Proposer une collaboration à tes influenceurs</small></div></button>
+    <button class="hcard" data-h="contacts" data-gen><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="4"/><path d="M2 21a7 7 0 0 1 14 0M19 8v6M16 11h6"/></svg></i><div><b>Mettre à jour mes contacts</b><small>Ton carnet d’adresses d’influenceurs</small></div></button>
   </div>
   <div class="hpanel" id="homePanel"></div>
 </div></section>
@@ -2470,7 +2471,7 @@ document.getElementById('impGo').onclick=()=>impGo();
 function meName(){ let n=''; try{ n=(localStorage.getItem('ic_name')||'').trim(); }catch(e){}
   if(!n&&typeof SB!=='undefined'&&SB.user&&SB.user.email){ const p=SB.user.email.split('@')[0].replace(/[._-]+/g,' ').trim(); n=p.replace(/\b\w/g,c=>c.toUpperCase()); }
   return n; }
-function helloUI(){ const n=meName(); document.getElementById('homeHello').textContent=n?`Bonjour ${n} !`:'Bonjour !'; document.getElementById('brandWho').textContent='Agence YLG'+(n?' · '+n:''); const f=document.getElementById('meName'); if(f&&document.activeElement!==f) f.value=(()=>{ try{ return localStorage.getItem('ic_name')||''; }catch(e){ return ''; } })(); }
+function helloUI(){ const n=meName(); document.getElementById('homeHello').textContent=document.body.classList.contains('hm-ctr')?'Influence Contrat':n?`Bonjour ${n} !`:'Bonjour !'; document.getElementById('brandWho').textContent='Agence YLG'+(n?' · '+n:''); const f=document.getElementById('meName'); if(f&&document.activeElement!==f) f.value=(()=>{ try{ return localStorage.getItem('ic_name')||''; }catch(e){ return ''; } })(); }
 document.getElementById('meName').addEventListener('input',e=>{ try{ localStorage.setItem('ic_name',e.target.value.trim()); }catch(_){} helloUI(); clearTimeout(window.__meT); window.__meT=setTimeout(()=>{ if(typeof sbMe==='function') sbMe(); },800); });
 let HOME_MODE='', HOME_YEAR='';
 function homeSee(){ const p=document.getElementById('homePanel');
@@ -2527,7 +2528,7 @@ document.getElementById('homePanel').addEventListener('click',e=>{
 document.getElementById('homePanel').addEventListener('keydown',e=>{ if(e.key==='Enter'&&(e.target.id==='hName'||e.target.id==='hYear')) document.getElementById('hCreate').click(); });
 document.getElementById('homeBox').onclick=()=>document.getElementById('homeBtn').onclick();
 document.getElementById('homeBtn').onclick=()=>{ retSet(''); document.getElementById('campView').classList.remove('on'); CUR=null; campList(); homeShow(); };
-document.querySelector('.side').addEventListener('click',e=>{ if(!e.target.closest('#homeBtn')&&!e.target.closest('#homeBox')&&!e.target.closest('#campList')&&!e.target.closest('#campNew')) homeHide(); });
+document.querySelector('.side').addEventListener('click',e=>{ if(!e.target.closest('#setBtn')&&!e.target.closest('#impBtn')&&!e.target.closest('#homeBtn')&&!e.target.closest('#homeBox')&&!e.target.closest('#campList')&&!e.target.closest('#campNew')) homeHide(); });
 function syncView(){ const h=document.getElementById('homeView').classList.contains('on'), c=document.getElementById('campView').classList.contains('on');
   document.body.classList.toggle('v-home',h); document.body.classList.toggle('v-camp',!h&&c); document.body.classList.toggle('v-form',!h&&!c); if(typeof navNote==='function') navNote(); }
 { const mo=new MutationObserver(syncView); ['homeView','campView'].forEach(id=>mo.observe(document.getElementById(id),{attributes:true,attributeFilter:['class']})); syncView(); }
@@ -2537,6 +2538,16 @@ S.date_sign=TODAY(); // toujours la date du jour à l’ouverture
 syncUI();
 if('serviceWorker' in navigator&&location.protocol==='https:') navigator.serviceWorker.register('sw.js').catch(()=>{});
 /* ---------- Influence Mail : ouvert par-dessus, les contrats restent en place derrière ---------- */
+/* Accueil général (4 raccourcis) ou accueil d'Influence Contrat */
+const homeOn=()=>document.getElementById('homeView').classList.contains('on'), homeGen=()=>homeOn()&&!document.body.classList.contains('hm-ctr');
+function appsUI(){ const g=homeGen(); document.querySelectorAll('.appb').forEach(b=>b.classList.toggle('on',b.dataset.app===(g?'home':'contrat'))); }
+function homeGo(ctr){ document.body.classList.toggle('hm-ctr',!!ctr); document.getElementById('homeQ').textContent=ctr?'Que veux-tu faire ?':'Que veux-tu faire aujourd’hui ?'; allOff(); retSet(''); document.getElementById('campView').classList.remove('on'); CUR=null; campList(); homeShow(); appsUI(); }
+document.getElementById('homeBtn').onclick=()=>homeGo(false);
+new MutationObserver(appsUI).observe(document.getElementById('homeView'),{attributes:true,attributeFilter:['class']}); appsUI();
+/* Influence Mail est chargé en avance, puis affiché par-dessus */
+function mailFrame(){ let f=document.getElementById('mailFrame'); if(!f){ f=document.createElement('iframe'); f.id='mailFrame'; f.title='Influence Mail'; f.allow='clipboard-write'; f.src='mail.html'; document.body.appendChild(f); } return f; }
+const mailReady=()=>new Promise(res=>{ const f=mailFrame(); let n=0; const t=setInterval(()=>{ let a=null; try{ a=f.contentWindow.IM_API; }catch(e){} if(a||++n>160){ clearInterval(t); res(a||null); } },50); });
+setTimeout(mailFrame,1500);
 /* ---------- pont vers Influence Mail : contrats édités à envoyer, PDF joint, statut ---------- */
 const IC_FIND=id=>{ for(const c of CAMPS) for(const r of c.rows) if(rowId(c,r)===id) return [c,r]; return []; };
 const IC_PREV=new Map(), IC_AV=r=>!!(r.avTodo&&r.avTodo.length&&/avenant n°\d+ édité$/i.test(r.ninf||''));
@@ -2561,12 +2572,17 @@ window.IC_API={
       r.updated=Date.now(); c.updated=Date.now(); n++; }); if(n){ saveCamps(); campList(); if(CUR) drawSheet(); } } };
 { const badge=()=>{ const b=document.querySelector('.appb[data-app=mail]'), k=IC_API.pending().length, f=IC_API.invoices().length, n=k+f; let i=b.querySelector('i'); if(!i){ i=document.createElement('i'); b.appendChild(i); } i.textContent=n||''; i.hidden=!n; b.title=[k?k+' contrat'+(k>1?'s':'')+' à envoyer':'',f?f+' facture'+(f>1?'s':'')+' à envoyer':''].filter(Boolean).join(', '); };
   new MutationObserver(badge).observe(document.getElementById('campList'),{childList:true}); badge(); }
-window.openInfluence=what=>{ let f=document.getElementById('mailFrame');
-  if(what==='mail'){ if(!f){ f=document.createElement('iframe'); f.id='mailFrame'; f.title='Influence Mail'; f.allow='clipboard-write'; f.src='mail.html'; document.body.appendChild(f); }
-    f.classList.add('on'); document.title='Influence Mail'; try{ f.contentWindow.dispatchEvent(new f.contentWindow.Event('influence-show')); f.contentWindow.focus(); }catch(e){} return; }
+window.openInfluence=(what,to,type)=>{ const f=document.getElementById('mailFrame');
+  if(what==='mail'){ const m=mailFrame(); m.classList.add('on'); document.title='Influence Mail'; if(to) mailReady().then(a=>{ if(a) a.go(to,type); }); try{ m.contentWindow.dispatchEvent(new m.contentWindow.Event('influence-show')); m.contentWindow.focus(); }catch(e){} return; }
   if(f) f.classList.remove('on'); document.title='Influence Contrat'; window.focus();
-  if(what==='settings') document.getElementById('setBtn').click(); };
-document.querySelectorAll('.appb').forEach(b=>b.addEventListener('click',e=>{ e.stopPropagation(); if(b.dataset.app==='mail') openInfluence('mail'); else document.getElementById('homeBtn').onclick(); }));
+  if(what==='home') homeGo(false); else if(what==='contrat'&&homeGen()) homeGo(true); else if(what==='settings') document.getElementById('setBtn').click(); };
+document.querySelectorAll('.appb').forEach(b=>b.addEventListener('click',e=>{ e.stopPropagation(); if(b.dataset.app==='mail') openInfluence('mail'); else homeGo(b.dataset.app==='contrat'); }));
+document.getElementById('homeView').addEventListener('click',e=>{ const c=e.target.closest('.hchip'); if(c){ openInfluence('mail',c.dataset.id,''); homeShow(); appsUI(); return; }
+  const b=e.target.closest('.hcard[data-gen]'); if(!b) return; e.stopPropagation();
+  if(b.dataset.h==='contacts'){ openInfluence('mail','carnet'); return; }
+  HOME_MODE=''; document.querySelectorAll('.hcard').forEach(x=>x.classList.toggle('on',x===b)); const p=document.getElementById('homePanel'); p.innerHTML='<h3>Pour quel client ?</h3><div class="hchips">Chargement…</div>'; p.classList.add('on');
+  mailReady().then(a=>{ const d=p.querySelector('.hchips'); if(d) d.innerHTML=a?a.clients().map(x=>`<button class="hchip" data-id="${esc(x.id)}">${esc(x.name)}</button>`).join(''):'Influence Mail ne répond pas. Vérifie ta connexion.'; });
+  p.scrollIntoView({behavior:'smooth',block:'nearest'}); },true);
 </script>
 </body>
 </html>
