@@ -1,0 +1,736 @@
+<!DOCTYPE html>
+<html lang="fr" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Influence Mail</title>
+<meta name="robots" content="noindex">
+<script>if (window.parent === window) location.replace("./");</script>
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#f4f3f1,#121214);--panel:light-dark(#fff,#1d1d22);--field:light-dark(#fbfbfa,#16161a);--ink:light-dark(#1c1c1f,#efeeec);--mute:light-dark(#69676c,#a3a1a8);--line:light-dark(#e4e2df,#34343a);
+--acc:#f7b27c;--soft:light-dark(#fff4ea,#2a2019);--accink:light-dark(#a9510f,#f7b27c);--side:#16161a;--bad:light-dark(#b3261e,#ff9b8f)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 -apple-system,BlinkMacSystemFont,"SF Pro Text","Helvetica Neue",Arial,sans-serif;overflow-x:clip}
+button,input,textarea,select{font:inherit;color:inherit}button{cursor:pointer}
+:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+.shell{display:grid;grid-template-columns:236px minmax(0,1fr);min-height:100vh}
+.side{background:var(--side);color:#e9e8e6;padding:20px 14px;display:flex;flex-direction:column;gap:4px}
+.brand{display:flex;align-items:center;gap:10px;padding:0 6px 16px;font-weight:700;font-size:17px}.brand svg{width:36px;height:36px;flex:none}
+.side p{margin:12px 8px 4px;color:#a3a1a8;font-size:13px}
+.side a,.side .new{display:flex;align-items:center;min-height:44px;padding:8px 12px;border-radius:10px;color:#e9e8e6;text-decoration:none;font-size:15px;border:1px solid transparent;background:none;text-align:left}
+.side .grp{display:flex;align-items:center;min-height:44px;padding:8px 12px;border-radius:10px;border:1px solid transparent;background:none;font-size:15px;text-align:left}.side .grp i{margin-left:auto;font-style:normal;font-size:20px;line-height:1;color:#a3a1a8;transition:transform .15s}.side .grp[aria-expanded=true] i{transform:rotate(90deg)}.side .grp.in{color:var(--acc);font-weight:700}.side .grp:hover{background:#25252a}
+.subs{display:flex;flex-direction:column;gap:4px;margin-left:12px;padding-left:8px;border-left:1px solid #34343a}
+.home{max-width:860px;display:grid;gap:12px}.hc{display:flex;align-items:center;gap:16px;width:100%;min-height:92px;padding:18px 20px;border:1px solid var(--line);border-radius:14px;background:var(--panel);text-align:left;text-decoration:none;color:var(--ink)}.hc:hover,.hc[aria-expanded=true]{border-color:var(--acc)}.hc[aria-expanded=true]{background:var(--soft)}.hc svg{flex:none;width:48px;height:48px;padding:12px;border-radius:12px;background:var(--acc);color:#111}.hc b{display:block;font-size:19px;line-height:1.25}.hc span span{color:var(--mute);font-size:15px}.hl{padding:4px 0 10px}.hl p{margin:0 0 10px;color:var(--mute);font-size:15px}.hl .b{font-size:16px;min-height:50px;padding:10px 18px}.side a:hover,.side .new:hover{background:#25252a}.side a[aria-current]{background:var(--acc);color:#111;font-weight:700}
+.side .new{color:var(--acc);border:1px dashed #55535a}
+.side a small{margin-left:auto;font-size:13px;opacity:.75;padding-left:8px}
+#sync{margin-top:0}
+main{padding:20px clamp(16px,2.4vw,30px) 40px}
+.strip{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin-bottom:16px}h1{font-size:30px;line-height:1.1;margin:0 auto 0 0;letter-spacing:-.01em}
+.desk{display:grid;grid-template-columns:minmax(300px,5fr) minmax(0,7fr);gap:18px;align-items:start}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:14px}
+section{padding:16px 18px;border-top:1px solid var(--line)}section:first-child{border-top:0}
+h2{font-size:17px;margin:0 0 10px;display:flex;gap:8px;align-items:baseline}h2 small{margin-left:auto;color:var(--mute);font-size:13px;font-weight:400}
+label.l{display:block;font-size:14px;color:var(--mute);margin:0 0 4px}.hint{color:var(--mute);font-size:14px;margin:0 0 10px}
+input:not([type=checkbox]),textarea,select{width:100%;min-height:44px;padding:9px 12px;border:1px solid var(--line);border-radius:10px;background:var(--field);font-size:16px}
+textarea{line-height:1.5;resize:vertical}
+.b{min-height:44px;padding:9px 14px;border:1px solid var(--line);border-radius:10px;background:var(--panel);font-weight:600;font-size:15px;text-decoration:none;color:var(--ink);display:inline-flex;align-items:center;justify-content:center}
+.b:hover{border-color:var(--acc)}.b.main{background:var(--acc);border-color:var(--acc);color:#111}.b:disabled{opacity:.45;cursor:default}
+.chips{display:flex;flex-wrap:wrap;gap:8px}.chip{display:inline-flex;align-items:center;border:1px solid var(--line);border-radius:10px;background:var(--field);overflow:hidden}
+.chip.on{background:var(--acc);border-color:var(--acc);color:#111}.chip button{border:0;background:none;min-height:44px;padding:8px 12px;font-size:15px}.chip button.x{padding:8px 10px;opacity:.65}.chip.on b{min-width:1ch;text-align:center}.chip :focus-visible{outline-offset:-3px;outline-color:var(--ink)}
+.add{display:flex;gap:8px;margin-top:10px}.add .b{flex:none}
+.inf{display:grid;grid-template-columns:minmax(0,1fr) 44px;gap:6px;padding:10px;border:1px solid var(--line);border-radius:12px;margin-bottom:8px}
+.inf.cur{border-color:var(--acc);background:var(--soft)}.inf .em{grid-column:1/3}.bk{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.4fr) 170px auto;gap:8px}.bk.row{grid-template-columns:minmax(0,1fr) minmax(0,1.4fr) 170px 44px;margin-bottom:8px}
+.pick{border:1px solid var(--line);border-radius:12px;padding:12px;margin:0 0 10px;background:var(--field)}.pick .rows{max-height:260px;overflow:auto;margin:8px 0}.pick .ck span{overflow-wrap:anywhere}.pick .ck small{margin-left:auto;color:var(--mute);font-size:13px;flex:none}
+.inf .foot{grid-column:1/3;display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px;font-size:14px}
+.inf .foot button{border:0;background:none;color:var(--accink);font-weight:600;min-height:44px;padding:4px}.x1{border:0;background:none;color:var(--mute);font-size:20px;min-height:44px}
+.ck{display:flex;align-items:center;gap:8px;min-height:44px;cursor:pointer}.ck input{width:20px;height:20px;accent-color:var(--accink)}
+details summary{cursor:pointer;color:var(--accink);font-weight:600;font-size:15px;min-height:44px;display:flex;align-items:center}
+.mail{position:sticky;top:16px;overflow:hidden}
+.hd{display:grid;grid-template-columns:56px minmax(0,1fr);align-items:center;padding:0 18px;border-bottom:1px solid var(--line);font-size:15px;min-height:46px}.hd span:first-child{color:var(--mute);font-size:14px}.hd span+*{overflow-wrap:anywhere;padding:8px 0}
+#pv,#cpv{padding:20px 18px;white-space:pre-wrap;overflow-wrap:anywhere;line-height:1.65;min-height:320px}mark{background:light-dark(#ffe3cb,#4a3320);color:inherit;border-radius:4px;padding:0 2px}mark.ph{background:none;color:var(--bad);font-weight:600;outline:1px dashed currentColor}
+.acts{display:flex;flex-wrap:wrap;gap:8px;align-items:center;padding:12px 18px;border-top:1px solid var(--line)}#miss{flex:1 0 100%;font-size:14px;color:var(--bad)}#miss.ok{color:var(--mute)}
+.edit{padding:16px 18px}.edit textarea{min-height:360px;margin:10px 0}.vars{display:flex;flex-wrap:wrap;gap:6px}.vars button{border:1px solid var(--line);background:var(--soft);color:var(--accink);border-radius:8px;min-height:38px;padding:4px 10px;font-size:14px;font-weight:600}
+.one{max-width:820px}.acct{margin-top:auto!important}.cr{display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 10px;padding:12px 0;border-top:1px solid var(--line)}.cr:first-of-type{border-top:0}.cr>input[type=checkbox]{width:20px;height:20px;margin-top:3px;accent-color:var(--accink)}.cr label{overflow-wrap:anywhere}.cr small{display:block;color:var(--mute);font-size:14px}.cr .em,.cr .see{grid-column:2}.cr .see{justify-self:start;border:0;background:none;color:var(--accink);font-weight:600;font-size:14px;min-height:40px;padding:4px 0}.cr.cur .see{color:var(--mute)}.cbadge{margin-left:auto;background:var(--acc);color:#111;border-radius:999px;font-size:13px;font-weight:700;padding:0 8px}.back{padding-left:10px}.acct i{width:9px;height:9px;border-radius:50%;background:#8d8b90;margin-right:10px;flex:none}.acct.ok i{background:#7ee0a6}.acct[aria-current] i{background:#111}.err{color:var(--bad);font-weight:600}
+body.gate .side>*:not(.brand):not(#sync){display:none}
+.drop{margin:0 18px 14px;padding:16px;border:2px dashed var(--line);border-radius:14px;text-align:center;color:var(--mute);font-size:14px;cursor:pointer}.drop b{display:block;color:var(--ink);font-size:16px}.drop.over,.drop:hover{border-color:var(--acc);background:var(--soft)}.files{padding:0 18px 14px}
+.how{flex:1 0 100%;margin:0;font-size:14px;color:var(--mute)}
+#toast{position:fixed;left:50%;bottom:18px;transform:translate(-50%,140%);visibility:hidden;transition:transform .2s;background:#1c1c1f;color:#fff;border:1px solid #55535a;border-radius:12px;padding:10px 14px;display:flex;gap:12px;align-items:center;width:max-content;max-width:calc(100vw - 32px);z-index:9;font-size:15px}#toast.on{transform:translate(-50%,0);visibility:visible}#toast button{border:0;background:var(--acc);color:#111;border-radius:8px;min-height:40px;padding:4px 12px;font-weight:700}
+.apps{display:grid;gap:6px;padding-bottom:16px;border-bottom:1px solid #34343a}.appb{display:flex;align-items:center;gap:10px;width:100%;min-height:42px;padding:8px 12px;border:1px solid #34343a;border-radius:10px;background:#1d1d22;color:#e9e8e6;font:600 14px/1.2 -apple-system,BlinkMacSystemFont,"SF Pro Text","Helvetica Neue",Arial,sans-serif;text-align:left;cursor:pointer}.appb svg{width:18px;height:18px;flex:none}.appb:hover{border-color:#f7b27c}.appb i{margin-left:auto;font-style:normal;background:#f7b27c;color:#111;border-radius:999px;font-size:12px;padding:2px 8px}.appb i[hidden]{display:none}.appb.on{background:#f7b27c;border-color:#f7b27c;color:#111}
+.shell{grid-template-columns:260px minmax(0,1fr)}.side{padding:22px 18px}.brand{padding:0 0 14px;font-size:15px;line-height:1.45}.brand img{width:34px;height:34px;border-radius:8px}.brand small{display:block;color:#a3a1a8;font-size:11px;font-weight:400}.apps{margin-bottom:12px}.side a[aria-current]{background:#2a2018;border-color:#f7b27c;color:#f7b27c}.acct.ok[aria-current] i{background:#7ee0a6}body.gate .side>.apps{display:grid!important}
+@media(max-width:999px){.apps{flex:1 0 100%;grid-template-columns:1fr 1fr;margin:0;padding-bottom:10px}}
+@media(min-width:1000px){.side{position:sticky;top:0;height:100vh;overflow:auto}}
+@media(max-width:999px){.shell{grid-template-columns:minmax(0,1fr);grid-template-rows:auto 1fr}.side{flex-direction:row;flex-wrap:wrap;padding:12px 16px;gap:6px}.brand{flex:1 0 100%;padding:0}.side p{display:none}#sync{display:block;margin:0;padding:0;flex:1 0 100%}.side a,.side .grp{background:#25252a}.side .grp i{margin-left:8px}.subs{flex:1 0 100%;flex-direction:row;flex-wrap:wrap;gap:6px;margin:0;padding:6px 0;border:0;order:1}#sync{order:2}}
+@media(max-width:600px){.bk{grid-template-columns:minmax(0,1fr)}.bk.row{grid-template-columns:minmax(0,1fr) 44px;padding-bottom:10px;border-bottom:1px solid var(--line)}.bk.row [type=email]{grid-column:1/3;grid-row:2}.bk.row select{grid-column:1/3}}
+@media(max-width:760px){.desk{grid-template-columns:minmax(0,1fr)}.mail{position:static}h1{font-size:26px}}
+</style>
+</head>
+<body>
+<div class="shell">
+<nav class="side" aria-label="Menu">
+  <div class="brand"><img src="icon-512.png" alt=""><div>Influence<small id="who">Agence YLG</small></div></div>
+  <div class="apps" role="group" aria-label="Applications"><button type="button" class="appb" data-a="app" data-v="contrat" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8zM14 2v6h6M8 13h8M8 17h5"/></svg>Influence Contrat</button><button type="button" class="appb on" data-a="app" data-v="mail" aria-pressed="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m4 7 8 6 8-6"/></svg>Influence Mail</button></div>
+  <a href="#accueil" data-n="accueil">Accueil</a>
+  <button class="grp" id="g-clients" data-a="grp" data-v="clients" aria-controls="s-clients">Clients<i aria-hidden="true">›</i></button>
+  <div class="subs" id="s-clients" hidden><div id="nav" style="display:contents"></div><a class="new" href="#nouveau" data-n="nouveau">+ Ajouter un client</a></div>
+  <button class="grp" id="g-messages" data-a="grp" data-v="messages" aria-controls="s-messages">Messages<i aria-hidden="true">›</i></button>
+  <div class="subs" id="s-messages" hidden><a href="#proposition" data-n="proposition">Proposition</a><a href="#brief" data-n="brief">Brief</a><a href="#contrat" data-n="contrat" hidden>Contrat</a><a href="#avenant" data-n="avenant" hidden>Avenant</a><a href="#facture" data-n="facture" hidden>Facture</a></div>
+  <a href="#contrats" data-n="contrats" id="navc" hidden>Contrats à envoyer</a>
+  <a href="#factures" data-n="factures" id="navf" hidden>Factures à envoyer</a>
+  <a href="#carnet" data-n="carnet">Carnet d’adresses</a>
+  <a class="acct" id="acct" href="#compte" data-n="compte"><i></i><span>Compte</span></a>
+  <p id="sync" role="status">Enregistré sur cet appareil</p>
+</nav>
+<main id="app"></main>
+</div>
+<datalist id="dl"></datalist>
+<div id="toast" role="status"><span></span><button hidden>Annuler</button></div>
+<script src="config.js"></script>
+<script src="supabase.js"></script>
+<script>
+{
+const EMBED = !!(window.IC_CONFIG?.url && window.supabase);
+/* Messages de départ par client : objet et texte. La clé '' sert de modèle aux clients ajoutés. */
+const START = {
+'catit': {
+ subj:`Collaboration avec {marque} : votre chat en vedette ?`,
+ tpl:`Bonjour {influenceur},
+
+J'espère que vous allez bien ?
+
+Je me permets de vous écrire afin de vous proposer une collaboration avec la marque {marque}, dédiée aux chats et à leur quotidien, pour qui je gère les collaborations avec les influenceurs.
+
+En effet, nous lançons pour le mois à venir une campagne sur {produits}.
+
+L'idée serait de montrer votre chat en situation, à la maison, et de publier {contenus} avant le {date}.
+
+Seriez-vous intéressé(e) pour prendre part à cette campagne avec votre chat et collaborer avec nous ?
+
+Merci de votre retour.
+
+{signature}`,
+ subj2:`Votre brief {marque} : {produits}`,
+ tpl2:`Bonjour {influenceur},
+
+J'espère que vous allez bien ?
+
+Merci d'avoir accepté de participer à la campagne {marque}, nous avons hâte de voir votre chat à l'image !
+
+Vous trouverez en pièce jointe le brief complet sur {produits}.
+
+Pour rappel, nous attendons {contenus}, à publier avant le {date}.
+
+Prenez le temps de le lire avant de tourner, et laissez à votre chat le temps de découvrir le produit. Je reste disponible si vous avez la moindre question.
+
+Merci et à très vite.
+
+{signature}`},
+'douxo-always-on': {
+ subj:`{marque} : une collaboration dans la durée ?`,
+ tpl:`Bonjour {influenceur},
+
+J'espère que vous allez bien ?
+
+Je me permets de vous écrire afin de vous proposer une collaboration avec la marque {marque}, dédiée au soin de la peau et du pelage des chiens et des chats, pour qui je gère les collaborations avec les influenceurs.
+
+Nous mettons en place un programme de collaborations tout au long de l'année, avec des influenceurs qui partagent le quotidien de leur animal. Pour le mois à venir, nous mettons en avant {produits}.
+
+L'idée serait de publier {contenus} avant le {date}.
+
+Seriez-vous intéressé(e) pour rejoindre ce programme et collaborer avec nous ?
+
+Merci de votre retour.
+
+{signature}`,
+ subj2:`Votre brief {marque} du mois`,
+ tpl2:`Bonjour {influenceur},
+
+J'espère que vous allez bien ?
+
+Nous sommes ravis de vous compter parmi les influenceurs partenaires de {marque}.
+
+Vous trouverez en pièce jointe le brief du mois, consacré à {produits}.
+
+Pour rappel, nous attendons {contenus}, à publier avant le {date}.
+
+L'idée est d'intégrer le produit naturellement à votre quotidien avec votre animal. Je reste disponible si vous avez la moindre question.
+
+Merci et à très vite.
+
+{signature}`},
+'douxo-spa': {
+ subj:`Un moment spa pour votre animal avec {marque} ?`,
+ tpl:`Bonjour {influenceur},
+
+J'espère que vous allez bien ?
+
+Je me permets de vous écrire afin de vous proposer une collaboration avec {marque}, la gamme qui fait du soin du pelage un moment de bien-être, pour qui je gère les collaborations avec les influenceurs.
+
+En effet, nous lançons pour le mois à venir une campagne sur {produits}.
+
+L'idée serait de partager votre moment spa avec votre animal et de publier {contenus} avant le {date}.
+
+Seriez-vous intéressé(e) pour prendre part à cette campagne et collaborer avec nous ?
+
+Merci de votre retour.
+
+{signature}`,
+ subj2:`Votre brief {marque} : place au moment spa`,
+ tpl2:`Bonjour {influenceur},
+
+J'espère que vous allez bien ?
+
+Merci d'avoir accepté de participer à la campagne {marque} !
+
+Vous trouverez en pièce jointe le brief complet sur {produits}.
+
+Pour rappel, nous attendons {contenus}, à publier avant le {date}.
+
+Nous aimerions retrouver dans vos contenus une ambiance douce et complice avec votre animal. Je reste disponible si vous avez la moindre question.
+
+Merci et à très vite.
+
+{signature}`},
+'douxo-s3': {
+ subj:`Collaboration avec {marque} : le soin de la peau de votre animal`,
+ tpl:`Bonjour {influenceur},
+
+J'espère que vous allez bien ?
+
+Je me permets de vous écrire afin de vous proposer une collaboration avec {marque}, la gamme de soins pour la peau et le pelage des chiens et des chats, pour qui je gère les collaborations avec les influenceurs.
+
+En effet, nous lançons pour le mois à venir une campagne sur {produits}.
+
+L'idée serait de présenter votre routine de soin avec votre animal et de publier {contenus} avant le {date}.
+
+Seriez-vous intéressé(e) pour prendre part à cette campagne et collaborer avec nous ?
+
+Merci de votre retour.
+
+{signature}`,
+ subj2:`Votre brief {marque} : {produits}`,
+ tpl2:`Bonjour {influenceur},
+
+J'espère que vous allez bien ?
+
+Merci d'avoir accepté de participer à la campagne {marque} !
+
+Vous trouverez en pièce jointe le brief complet sur {produits}, avec les étapes d'utilisation et les messages à respecter.
+
+Pour rappel, nous attendons {contenus}, à publier avant le {date}.
+
+S'agissant d'un produit de soin, merci de bien suivre les formulations du brief. Je reste disponible si vous avez la moindre question.
+
+Merci et à très vite.
+
+{signature}`},
+'anju-hamiform': {
+ subj:`Collaboration avec {marque} et votre compagnon`,
+ tpl:`Bonjour {influenceur},
+
+J'espère que vous allez bien ?
+
+Je me permets de vous écrire afin de vous proposer une collaboration avec la marque {marque}, pour qui je gère les collaborations avec les influenceurs.
+
+En effet, nous lançons pour le mois à venir une campagne sur {produits}.
+
+L'idée serait de mettre en scène votre compagnon et de publier {contenus} avant le {date}.
+
+Seriez-vous intéressé(e) pour prendre part à cette campagne et collaborer avec nous ?
+
+Merci de votre retour.
+
+{signature}`,
+ subj2:`Votre brief {marque} : {produits}`,
+ tpl2:`Bonjour {influenceur},
+
+J'espère que vous allez bien ?
+
+Merci d'avoir accepté de participer à la campagne {marque}, nous avons hâte de découvrir votre compagnon à l'image !
+
+Vous trouverez en pièce jointe le brief complet sur {produits}.
+
+Pour rappel, nous attendons {contenus}, à publier avant le {date}.
+
+Je reste disponible si vous avez la moindre question.
+
+Merci et à très vite.
+
+{signature}`},
+'': {
+ subj:`Proposition de collaboration avec {marque}`,
+ tpl:`Bonjour {influenceur},
+
+J'espère que vous allez bien ?
+
+Je me permets de vous écrire afin de vous proposer une collaboration avec la marque {marque}, pour qui je gère les collaborations avec les influenceurs.
+
+En effet, nous lançons pour le mois à venir une campagne sur {produits}.
+
+L'idée serait de publier {contenus} avant le {date}.
+
+Seriez-vous intéressé(e) pour prendre part à cette campagne et collaborer avec nous ?
+
+Merci de votre retour.
+
+{signature}`,
+ subj2:`Votre brief {marque}`,
+ tpl2:`Bonjour {influenceur},
+
+J'espère que vous allez bien ?
+
+Merci d'avoir accepté de participer à la campagne {marque} !
+
+Vous trouverez en pièce jointe le brief complet sur {produits}.
+
+Pour rappel, nous attendons {contenus}, à publier avant le {date}.
+
+Je reste disponible si vous avez la moindre question.
+
+Merci et à très vite.
+
+{signature}`},
+};
+/* Message Contrat (contrat à signer + brief), par client */
+const SUBJ3 = 'Contrat collaboration {marque} à signer + Brief campagne - YLG';
+const tpl3 = extra => `Bonjour {influenceur},
+
+J'espère que vous allez bien ?
+
+Nous sommes ravis de collaborer avec vous sur la campagne {marque} !
+
+Vous trouverez en pièces jointes :
+- votre contrat de collaboration, à relire et à me renvoyer signé ;
+- le brief complet de la campagne.
+
+Pour rappel, nous attendons {contenus}.
+Période de la campagne : {periode}.
+
+${extra ? extra + '\n\n' : ''}Je reste disponible si vous avez la moindre question sur le contrat ou sur le brief.
+
+Merci et à très vite.
+
+{signature}`;
+const EXTRA3 = {
+ "catit": "Prenez le temps de lire le brief avant de tourner, et laissez à votre chat le temps de découvrir le produit.",
+ "douxo-always-on": "L'idée est d'intégrer le produit naturellement à votre quotidien avec votre animal.",
+ "douxo-spa": "Nous aimerions retrouver dans vos contenus une ambiance douce et complice avec votre animal.",
+ "douxo-s3": "S'agissant d'un produit de soin, merci de bien suivre les formulations du brief.",
+ "anju-hamiform": "Nous avons hâte de découvrir votre compagnon à l'image !",
+ "": ""
+};
+const SUBJ4 = 'Avenant {avenant} au contrat {marque} à signer - YLG';
+const TPL4 = `Bonjour {influenceur},
+
+J'espère que vous allez bien ?
+
+Suite à nos échanges, vous trouverez en pièce jointe l'avenant {avenant} à votre contrat de collaboration {marque}, à relire et à me renvoyer signé.
+
+Contenus prévus : {contenus}.
+Période de la campagne : {periode}.
+
+Je reste disponible si vous avez la moindre question.
+
+Merci et à très vite.
+
+{signature}`;
+/* Message Facture : un seul texte, toujours au même destinataire */
+START.facture = {subj5:'Facture campagne {campagne} - {influenceur}', tpl5:`Bonjour Sophie,
+
+J'espère que tu vas bien ?
+
+Je te joins ici la facture de {influenceur} pour la campagne {campagne}.
+
+{signature}`};
+/* Versions anglaises : utilisées quand le contrat est en anglais */
+const EXTRA3EN = {
+ "catit": "Please take the time to read the brief before filming, and give your cat time to discover the product.",
+ "douxo-always-on": "The idea is to include the product naturally in your daily life with your pet.",
+ "douxo-spa": "We would love your content to show a gentle, close moment with your pet.",
+ "douxo-s3": "As this is a skincare product, please follow the wording given in the brief.",
+ "anju-hamiform": "We look forward to seeing your companion on screen!",
+ "": ""
+};
+const EN3 = {subj:'{marque} collaboration agreement to sign + Campaign brief - YLG', tpl:x => `Hi {influenceur},
+
+I hope you are doing well.
+
+We are delighted to be working with you on the {marque} campaign!
+
+Please find attached:
+- your collaboration agreement, to review and return to me signed;
+- the full campaign brief.
+
+As a reminder, we are expecting {contenus}.
+Campaign period: {periode}.
+
+${x ? x + '\n\n' : ''}Please let me know if you have any questions about the agreement or the brief.
+
+Thank you and speak soon.
+
+{signature}`};
+const EN4 = {subj:'Amendment {avenant} to your {marque} agreement to sign - YLG', tpl:`Hi {influenceur},
+
+I hope you are doing well.
+
+Following our exchange, please find attached amendment {avenant} to your {marque} collaboration agreement, to review and return to me signed.
+
+Planned content: {contenus}.
+Campaign period: {periode}.
+
+Please let me know if you have any questions.
+
+Thank you and speak soon.
+
+{signature}`};
+for (const k in START) Object.assign(START[k], {subj3en:EN3.subj, tpl3en:EN3.tpl(EXTRA3EN[k]), subj4en:EN4.subj, tpl4en:EN4.tpl});
+const MOIS = {janvier:'January','février':'February',fevrier:'February',mars:'March',avril:'April',mai:'May',juin:'June',juillet:'July','août':'August',aout:'August',septembre:'September',octobre:'October',novembre:'November','décembre':'December',decembre:'December'};
+const enPer = t => t.replace(/[a-zàâéèêîôûç]+/gi, w => MOIS[w.toLowerCase()] || ({au:'to', 'à':'to', et:'and', du:'from', de:'from'})[w.toLowerCase()] || w);
+const enDeal = t => t.replace(/carrousel/gi, 'carousel').replace(/sets? de (\d+) Stories/i, (m, n) => (/^sets/i.test(m) ? 'sets' : 'set') + ' of ' + n + ' Stories').replace(/vidéo(s?) YouTube/i, 'YouTube video$1').replace(/contenus? vidéo UGC/i, m => /^contenus/i.test(m) ? 'UGC videos' : 'UGC video');
+for (const k in START) Object.assign(START[k], {subj3:SUBJ3, tpl3:tpl3(EXTRA3[k]), subj4:SUBJ4, tpl4:TPL4});
+/* Deux messages par client : '' = proposition, '2' = brief avec fichier */
+const TYPES = [['','Proposition'],['2','Brief']], PAGES = {'#proposition':'', '#brief':'2'};
+if (EMBED) Object.assign(PAGES, {'#contrat':'3', '#avenant':'4', '#facture':'5'});
+let gcli = '', group = '', pickFor = null;
+const page = () => { const h = location.hash.slice(1); return ['proposition','brief','carnet','nouveau','compte', ...(EMBED ? ['contrat','avenant','facture','contrats','factures'] : [])].includes(h) || st.clients.some(c => c.id === h) ? h : 'accueil'; };
+const groupOf = p => ['proposition','brief','contrat','avenant','facture'].includes(p) ? 'messages' : ['accueil','carnet','compte','contrats','factures'].includes(p) ? '' : 'clients';
+const ico = d => `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${d}</svg>`;
+const homePage = () => { const card = (y, t, d, i) => `<div><button class="hc" id="h${y}" data-a="home" data-v="${y}" aria-expanded="${pickFor === y}">${ico(i)}<span><b>${t}</b><span>${d}</span></span></button>${pickFor === y ? `<div class="hl" style="padding-top:14px"><p>Pour quel client ?</p><div class="chips">${st.clients.map(c => `<a class="b" href="#${c.id}" data-a="go" data-v="${c.id}">${esc(c.name)}</a>`).join('')}</div></div>` : ''}</div>`;
+  return `<div class="strip"><h1>Que veux-tu faire ?</h1></div><div class="home">${card('', 'Envoyer un message proposition', 'Proposer une collaboration à tes influenceurs', '<path d="M22 2 11 13M22 2l-7 20-4-9-9-4z"/>')}${card('2', 'Envoyer un message brief', 'Envoyer le brief avec son fichier joint', '<path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8zM14 2v6h6M8 13h8M8 17h5"/>')}
+    ${EMBED ? `<a class="hc" href="#contrats">${ico('<path d="M4 20c3-6 5-9 6-9s0 6 2 6 2-3 4-3 1 3 4 3M4 4h16"/>')}<span><b>Envoyer un contrat ou un avenant</b><span>${todoText()}</span></span></a>
+    <a class="hc" href="#factures">${ico('<path d="M5 2h14v20l-3-2-2 2-2-2-2 2-2-2-3 2zM9 7h6M9 11h6M9 15h3"/>')}<span><b>Envoyer une facture</b><span>${bills().length ? bills().length + (bills().length > 1 ? ' factures reçues à transmettre' : ' facture reçue à transmettre') : 'Aucune facture en attente'}</span></span></a>` : ''}
+    <a class="hc" href="#carnet">${ico('<circle cx="9" cy="8" r="4"/><path d="M2 21a7 7 0 0 1 14 0M19 8v6M16 11h6"/>')}<span><b>Mettre à jour mes contacts</b><span>${st.book.length ? st.book.length + ' contact' + (st.book.length > 1 ? 's' : '') + ' dans ton carnet d’adresses' : 'Ton carnet d’adresses est vide pour l’instant'}</span></span></a></div>`; };
+const todo = () => { try { return EMBED ? parent.IC_API.pending().map(d => ({...d, grp:d.key + '|' + d.kind})) : []; } catch(e) { return []; } };
+const bills = () => { try { return EMBED ? parent.IC_API.invoices() : []; } catch(e) { return []; } };
+const todoText = () => { const n = todo().length; return n ? n + (n > 1 ? ' documents édités attendent' : ' document édité attend') + ' d’être envoyé' + (n > 1 ? 's' : '') : 'Aucun contrat ni avenant en attente'; };
+const inMsg = () => location.hash in PAGES;
+let mlang = '';
+const typ = () => inMsg() ? PAGES[location.hash] + (/[34]/.test(PAGES[location.hash]) ? mlang : '') : cur()?.type || '';
+const start = (c, k) => (START[c.id] || START[''])[k];
+const get = (c, k, y = c.type || '') => c[k + y] ?? start(c, k + y);
+const own = (c, y = c.type || '') => c['tpl' + y] != null || c['subj' + y] != null;
+const isSent = (c, p) => !!p['sent' + (c.type || '')];
+const typeChips = v => `<div class="chips">${TYPES.map(([k,n]) => `<span class="chip${k === v ? ' on' : ''}"><button id="ty${k}" data-a="type" data-v="${k}" aria-pressed="${k === v}">${n}</button></span>`).join('')}</div>`;
+const VARS = {influenceur:'nom de l’influenceur', marque:'marque', produits:'produits', contenus:'contenus demandés', date:'date limite', signature:'signature', campagne:'campagne', periode:'période', avenant:'numéro d’avenant', nom:'nom de l’influenceur'};
+const varsOf = y => y === '5' ? ['influenceur','nom','campagne','signature'] : y[0] === '4' ? ['influenceur','marque','campagne','avenant','contenus','periode','signature'] : y[0] === '3' ? ['influenceur','marque','campagne','contenus','periode','signature'] : ['influenceur','marque','produits','contenus','date','signature'];
+const KINDS = [['reel','Reel','un Reel','Reels'],['story','Story','une story','stories'],['post','Post','un post','posts'],['carrousel','Carrousel','un carrousel','carrousels'],['tiktok','TikTok','une vidéo TikTok','vidéos TikTok'],['youtube','YouTube','une vidéo YouTube','vidéos YouTube']];
+const uid = () => Math.random().toString(36).slice(2,9);
+const person = (name='', email='') => ({id:uid(), name, email, sent:false});
+const client = (id, name, brands) => ({id, name, brands, brand:0, products:[], kinds:{}, other:'', date:'', people:[person()], cur:0, tpl:null, subj:null});
+const blank = () => ({v:2, t:0, sign:'', book:[], clients:[client('catit','Catit',['Catit']),client('douxo-always-on','Douxo Always on',['Douxo']),client('douxo-spa','Douxo SPA',['Douxo SPA']),client('douxo-s3','Douxo S3',['Douxo S3']),client('anju-hamiform','Anju Beauté / Hamiform',['Anju Beauté','Hamiform'])]});
+let st = blank();
+const KEY = 'influence-mail.v1';
+try { const s = JSON.parse(localStorage.getItem(KEY)); if (s && s.clients) st = s; } catch(e) {}
+const norm = () => { st.book ||= []; st.f = {...st.f, id:'facture', name:'Facture', people:[], brands:[], products:[], kinds:{}}; if (!(st.v >= 2)) { st.v = 2; st.clients.forEach(c => { if ((c.tpl2 || '').includes('{date}{date}{influenceur}')) c.tpl2 = null; }); } ['general','general2','subject','subject2'].forEach(k => delete st[k]); };
+norm();
+const $ = s => document.querySelector(s), app = $('#app');
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => '&#' + c.charCodeAt(0) + ';');
+const clone = x => JSON.parse(JSON.stringify(x));
+let picking = false, cat = '', picked = new Set();
+const CATS = ['Chien','Chat','Rongeur','Chat Chien','Chat Rongeur','Chien Rongeur'];
+const opts = v => `<option value="">Catégorie</option>` + CATS.map(k => `<option${k === v ? ' selected' : ''}>${k}</option>`).join('');
+const shown = () => st.book.filter(x => !cat || (x.cat || '').split(' ').includes(cat)).sort((a,b) => a.at.localeCompare(b.at,'fr'));
+const filters = () => `<div class="chips">${['','Chien','Chat','Rongeur'].map(k => `<span class="chip${k === cat ? ' on' : ''}"><button id="cat-${k}" data-a="cat" data-v="${k}" aria-pressed="${k === cat}">${k || 'Tous'}</button></span>`).join('')}</div>`;
+
+/* Sauvegarde : appareil, puis espace privé synchronisé */
+let ref = null, ready = false, busy = false, again = false, timer;
+const sync = t => { $('#sync').textContent = t; };
+function save(){ st.t = Date.now(); try { localStorage.setItem(KEY, JSON.stringify(st)); } catch(e) {} clearTimeout(timer); timer = setTimeout(push, 700); }
+async function push(){ if (!ref || !ready) return; if (busy) { again = true; return; } busy = true;
+  try { await ref.set(clone(st)); sync('Synchronisé entre tes appareils'); } catch(e) { sync('Synchronisation en échec, gardé sur cet appareil'); }
+  busy = false; if (again) { again = false; push(); } }
+
+/* Texte */
+const list = (L, and = ' et ') => L.length < 2 ? L.join('') : L.slice(0,-1).join(', ') + and + L[L.length-1];
+const cur = () => location.hash === '#facture' && EMBED ? st.f : st.clients.find(c => c.id === (inMsg() ? gcli : location.hash.slice(1))) || st.clients[0];
+const who = c => c.people[c.cur] || c.people[0];
+const dateFR = d => { if (!d) return ''; const [y,m,j] = d.split('-').map(Number); return (j === 1 ? '1er' : j) + ' ' + new Date(y,m-1,j).toLocaleDateString('fr-FR',{month:'long',year:'numeric'}); };
+const values = (c, p) => ({influenceur:p.name.trim(), marque:(c.brands[c.brand] || c.brands[0] || '').trim(), produits:list(c.products.filter(x => x.on).map(x => x.name)),
+  contenus:list([...KINDS.filter(k => c.kinds[k[0]]).map(k => c.kinds[k[0]] === 1 ? k[2] : c.kinds[k[0]] + ' ' + k[3]), ...(c.other.trim() ? [c.other.trim()] : [])]), date:dateFR(c.date), signature:st.sign.trim()});
+function tokens(src, v){ if (v.periode === '') src = src.split('\n').filter(l => !l.includes('{periode}')).join('\n'); if (!v.signature) src = src.replace(/\n*\{signature\}/g, '');
+  return src.split(/(\{[a-z]+\})/).filter(Boolean).map(x => { const k = x.slice(1,-1); return x[0] === '{' && k in VARS ? (v[k] ? {v:v[k]} : {p:VARS[k]}) : x; }); }
+const text = T => T.map(x => x.v ?? (x.p ? '[' + x.p + ']' : x)).join('');
+const html = T => T.map(x => x.v ? `<mark>${esc(x.v)}</mark>` : x.p ? `<mark class="ph">${esc(x.p)}</mark>` : esc(x)).join('');
+function mail(c, p = who(c)){ const v = values(c,p); return {p, S:tokens(get(c,'subj'), v), T:tokens(get(c,'tpl'), v)}; }
+
+/* Carnet : @mention + adresse */
+const at = v => { v = v.trim(); return v && v[0] !== '@' && !/\s/.test(v) ? '@' + v : v; };
+const same = (a, b) => at(a).toLowerCase() === at(b).toLowerCase();
+const inBook = n => n.trim() ? st.book.find(x => same(x.at, n)) : null;
+const canKeep = p => { const x = inBook(p.name); return !!(p.name.trim() && p.email.trim() && (!x || x.email.trim() !== p.email.trim())); };
+const keepIn = (n, m, k = '') => { const x = inBook(n); if (x) { if (m.trim()) x.email = m.trim(); if (k) x.cat = k; } else st.book.push({id:uid(), at:at(n), email:m.trim(), cat:k}); };
+const pickBox = c => { const L = shown().filter(x => x.at && !c.people.some(p => p.name.trim() && same(p.name, x.at))); return `<div class="pick">${filters()}<div class="rows">${L.map(x => `<label class="ck"><input type="checkbox" id="pk-${x.id}" data-k="pk" data-v="${x.id}" ${picked.has(x.id) ? 'checked' : ''}><span>${esc(x.at)}</span><small>${esc(x.cat || 'Sans catégorie')}</small></label>`).join('') || `<p class="hint">${st.book.length ? 'Personne à ajouter ici.' : 'Ton carnet est vide.'}</p>`}</div><div class="chips"><button class="b main" data-a="pickadd">Ajouter à la campagne</button><button class="b" data-a="pickall">Tout cocher</button></div></div>`; };
+const parse = s => s.split('\n').map(l => { const m = (l.match(/[^\s,;<>]+@[^\s,;<>]+\.[^\s,;<>]+/) || [''])[0]; return {name:l.replace(m,'').replace(/[<>,;\t]+/g,' ').trim(), email:m}; }).filter(p => p.name || p.email);
+const bookPage = () => `<div class="strip"><h1>Carnet d’adresses</h1></div><div class="one"><p class="hint">Dans un client, tape une @mention du carnet : son adresse se remplit toute seule.</p><div class="card">
+  <section><form class="bk" data-f="book"><input id="bat" placeholder="@pseudo" aria-label="Mention" autocomplete="off"><input id="bmail" type="email" placeholder="Adresse e-mail" aria-label="Adresse e-mail" autocomplete="off"><select id="bcat" aria-label="Catégorie">${opts('')}</select><button class="b main">Ajouter</button></form>
+    <details><summary>Coller une liste</summary><label class="l" for="bbulk">Une personne par ligne : @pseudo, puis adresse. Toutes prennent la catégorie choisie juste au-dessus.</label><textarea id="bbulk" rows="4" placeholder="@pseudo adresse@exemple.fr"></textarea><button class="b" data-a="bbulk" style="margin-top:8px">Ajouter la liste</button></details></section>
+  <section><h2>Contacts <small>${shown().length} sur ${st.book.length}</small></h2>${filters()}<p class="hint" style="margin:8px 0 12px">Un profil Chat Chien apparaît dans Chat et dans Chien.</p>${st.book.length > 5 ? '<input id="find" placeholder="Rechercher" aria-label="Rechercher dans le carnet" style="margin-bottom:12px" autocomplete="off">' : ''}${shown().map(x => `<div class="bk row" data-s="${esc((x.at + ' ' + x.email).toLowerCase())}"><input id="ba-${x.id}" data-k="bat" data-id="${x.id}" value="${esc(x.at)}" aria-label="Mention"><input type="email" id="bm-${x.id}" data-k="bmail" data-id="${x.id}" value="${esc(x.email)}" placeholder="Adresse e-mail" aria-label="Adresse de ${esc(x.at)}"><select id="bc-${x.id}" data-k="bcat" data-id="${x.id}" aria-label="Catégorie de ${esc(x.at)}">${opts(x.cat)}</select><button class="x1" data-a="bdel" data-id="${x.id}" aria-label="Retirer ${esc(x.at)} du carnet">×</button></div>`).join('') || (st.book.length ? '<p class="hint" style="margin:0">Personne dans cette catégorie.</p>' : '<p class="hint" style="margin:0">Le carnet est vide. Ajoute un influenceur ci-dessus, ou depuis un client avec « Garder dans le carnet ».</p>')}</section></div></div>`;
+
+/* Compte : Claude (dans l'artifact) ou Supabase (version en ligne, avec config.js et supabase.js) */
+const OWNER = 'influence-mail.owner', store = { get: k => { try { return localStorage.getItem(k); } catch(e) { return null; } }, set: (k, v) => { try { v == null ? localStorage.removeItem(k) : localStorage.setItem(k, v); } catch(e) {} } };
+const OUT = 'influence-mail.out';
+const ACC = {mode: EMBED ? 'supabase' : 'claude', on:false, mail:'', err:''};
+const gate = () => EMBED && !ACC.on && (!store.get(OWNER) || !!store.get(OUT));
+const status = (on, t) => { ACC.on = on; $('#acct').classList.toggle('ok', on); $('#acct span').textContent = on ? 'Connecté' : 'Se connecter'; sync(t); };
+const accountPage = () => { const S = ACC.mode === 'supabase', data = gate() ? '' : `<section><h2>Mes données</h2><p class="hint">Un fichier avec tes clients, messages, campagnes et contacts : pour en garder une copie, ou les passer d’une version de l’appli à l’autre.</p><div class="chips"><button class="b" data-a="export">Sauvegarder mes données</button><button class="b" data-a="import">Restaurer une sauvegarde</button></div><input type="file" id="restore" accept=".json,application/json" hidden></section>`;
+  const who = S ? (ACC.on ? `<section><h2>Connecté</h2><p>${esc(ACC.mail)}</p><p class="hint">Même connexion qu’Influence Contrat. Tes données Mail sont synchronisées entre tes appareils et rangées à part des contrats.</p><button class="b" data-a="login">Ouvrir les Réglages</button></section>`
+    : `<section><h2>${ACC.err ? 'Presque prêt' : 'Une seule connexion pour les deux'}</h2><p class="hint">${ACC.err ? esc(ACC.err) : 'Connecte-toi une fois dans les Réglages d’Influence Contrat : Influence Mail s’ouvre avec le même compte.'}</p><button class="b main" data-a="${ACC.err ? 'retry' : 'login'}">${ACC.err ? 'Réessayer' : 'Se connecter'}</button></section>`)
+    : ACC.on ? `<section><h2>Connecté avec ton compte Claude</h2><p class="hint" style="margin:0">Rien à saisir ici : tes données te suivent sur tous les appareils où tu ouvres cette page avec ton compte Claude.</p></section>`
+    : `<section><h2>Non connecté</h2><p class="hint" style="margin:0">Ouvre cette page en étant connecté à ton compte Claude pour synchroniser tes appareils. En attendant, tout est enregistré ici.</p></section>`;
+  return `<div class="strip"><h1>${gate() ? 'Bienvenue' : 'Compte'}</h1></div><div class="one card">${who}${data}</div>`; };
+async function exportData(){ const d = JSON.stringify({app:'influence-mail', ...st}), filename = 'influence-mail-sauvegarde.json';
+  try { if (window.claude?.use) { const dl = await claude.use('downloads'); if (!dl) return toast('Le téléchargement n’est pas disponible ici'); await dl.save({filename, data:d}); }
+    else { const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([d], {type:'application/json'})); a.download = filename; document.body.append(a); a.click(); a.remove(); } toast('Sauvegarde créée'); } catch(e) { toast('Sauvegarde annulée'); } }
+async function restoreData(f){ if (!f) return; let d; try { d = JSON.parse(await f.text()); } catch(e) {}
+  if (d?.app !== 'influence-mail' || !Array.isArray(d.clients) || !d.clients.length || !Array.isArray(d.book) || d.clients.some(c => !/^[\w-]+$/.test(c?.id) || !Array.isArray(c.people) || !Array.isArray(c.brands) || !Array.isArray(c.products))) return toast('Ce fichier n’est pas une sauvegarde d’Influence Mail');
+  delete d.app; undoable('Sauvegarde restaurée', () => { st = d; norm(); }); }
+
+/* Affichage */
+function nav(){ const h = page(); if (EMBED) { const n = todo().length; $('#navc').hidden = false; document.querySelectorAll('#s-messages a').forEach(a => a.hidden = false); { const k = bills().length; $('#navf').hidden = false; $('#navf').innerHTML = 'Factures à envoyer' + (k ? `<span class="cbadge">${k}</span>` : ''); } $('#navc').innerHTML = 'Contrats à envoyer' + (n ? `<span class="cbadge">${n}</span>` : ''); }
+  ['clients','messages'].forEach(k => { $('#s-' + k).hidden = group !== k; const b = $('#g-' + k); b.setAttribute('aria-expanded', group === k); b.classList.toggle('in', groupOf(h) === k); });
+  $('#dl').innerHTML = st.book.filter(x => x.at).map(x => `<option value="${esc(x.at)}">${esc(x.email)}</option>`).join('');
+  $('#nav').innerHTML = st.clients.map(c => { const n = c.people.filter(p => p.name.trim() || p.email.trim()).length, s = c.people.filter(p => isSent(c, p)).length; return `<a href="#${c.id}" data-n="${c.id}">${esc(c.name)}${n ? `<small title="Mails envoyés">${s}/${n}</small>` : ''}</a>`; }).join('');
+  document.querySelectorAll('.side a').forEach(a => a.dataset.n === h ? a.setAttribute('aria-current','page') : a.removeAttribute('aria-current')); }
+const editor = (t, s, own) => `<div class="edit"><label class="l" for="tsubj">Objet</label><input id="tsubj" data-k="tsubj" value="${esc(s)}"><p class="hint" style="margin:12px 0 6px">Clique sur une case pour l’insérer dans l’objet ou le texte :</p>
+  <div class="vars">${varsOf(typ()).map(k => `<button data-a="ins" data-v="${k}">{${k}}</button>`).join('')}</div><textarea id="ttext" data-k="ttext" aria-label="Texte du message">${esc(t)}</textarea>
+  <button class="b" data-a="reset" ${own ? '' : 'disabled'}>Rétablir le message de départ</button></div>`;
+function render(focus){
+  const keep = focus || document.activeElement?.id, y = scrollY; nav();
+  document.body.classList.toggle('gate', gate());
+  if (gate() || page() === 'compte') app.innerHTML = accountPage();
+  else if (page() === 'accueil') app.innerHTML = homePage();
+  else if (location.hash === '#factures') { app.innerHTML = billsPage(); drawBill(); }
+  else if (location.hash === '#contrats') { app.innerHTML = contractsPage(); drawContract(); }
+  else if (location.hash === '#carnet') app.innerHTML = bookPage();
+  else if (location.hash === '#nouveau') app.innerHTML = `<div class="strip"><h1>Nouveau client</h1></div><div class="one card"><section><form data-f="client"><label class="l" for="ncname">Nom du client</label><input id="ncname" autocomplete="off" required><label class="l" for="ncbrand" style="margin-top:12px">Marque écrite dans les mails (vide = le nom du client)</label><input id="ncbrand" autocomplete="off"><p class="hint" style="margin:12px 0">Son message Proposition et son message Brief sont créés tout de suite, tu n’as plus qu’à les personnaliser.</p><button class="b main">Créer le client</button></form></section></div>`;
+  else if (inMsg()) { const c = cur(), y = typ(); app.innerHTML = `<div class="strip"><h1>${{'':'Proposition','2':'Brief','3':'Contrat','4':'Avenant','5':'Facture'}[y[0] || '']}</h1>${y === '5' ? '<a class="b" href="#factures">Factures à envoyer</a>' : y[0] > 2 ? '<a class="b" href="#contrats">Contrats à envoyer</a>' : `<a class="b" href="#${c.id}" data-a="use">Préparer les mails ${esc(c.name)}</a>`}</div><div class="one"><div class="card">
+    ${y === '5' ? '' : `<section><h2>Client</h2><div class="chips">${st.clients.map(x => `<span class="chip${x === c ? ' on' : ''}"><button id="gc-${x.id}" data-a="gcli" data-v="${x.id}" aria-pressed="${x === c}">${esc(x.name)}</button></span>`).join('')}</div>${y[0] > 2 ? `<h2 style="margin-top:16px">Langue</h2><div class="chips">${[['','Français'],['en','Anglais']].map(([k,n]) => `<span class="chip${k === mlang ? ' on' : ''}"><button id="ml-${k}" data-a="mlang" data-v="${k}" aria-pressed="${k === mlang}">${n}</button></span>`).join('')}</div><p class="hint" style="margin:8px 0 0">L’anglais part tout seul quand le contrat est en anglais (UK ou Espagne).</p>` : ''}</section>`}
+    ${editor(get(c,'tpl',y), get(c,'subj',y), own(c, y))}
+    ${y === '2' ? `<section style="padding:16px 0 4px"><h2 style="padding:0 18px">Fichier joint au brief</h2>${dropZone(c)}</section>` : ''}
+    <section><label class="l" for="sign">Ta signature, ajoutée à tous les messages (facultative)</label><textarea id="sign" data-k="sign" rows="3" placeholder="Prénom Nom, agence, téléphone">${esc(st.sign)}</textarea></section></div></div>`; }
+  else { const c = cur(); app.innerHTML = `<div class="strip"><h1>${esc(c.name)}</h1><button class="b" data-a="reuse">Nouvelle campagne</button></div><div class="desk"><div class="card">
+    <section><h2>Quel message ?</h2>${typeChips(c.type || '')}</section>
+    <section><h2>Marque</h2>${c.brands.length > 1 ? `<div class="chips" style="margin-bottom:10px">${c.brands.map((b,i) => `<span class="chip${i === c.brand ? ' on' : ''}"><button id="br${i}" data-a="brand" data-i="${i}" aria-pressed="${i === c.brand}">${esc(b)}</button></span>`).join('')}</div>` : ''}
+      <label class="l" for="brand">Nom écrit dans le mail</label><input id="brand" data-k="brand" value="${esc(c.brands[c.brand])}"></section>
+    <section><h2>Produits <small>clique pour choisir</small></h2><div class="chips">${c.products.map((p,i) => `<span class="chip${p.on ? ' on' : ''}"><button id="pr${i}" data-a="prod" data-i="${i}" aria-pressed="${!!p.on}">${esc(p.name)}</button><button class="x" data-a="proddel" data-i="${i}" aria-label="Supprimer ${esc(p.name)}">×</button></span>`).join('')}</div>
+      <form class="add" data-f="prod"><input id="newprod" placeholder="Ex. la nouvelle fontaine" aria-label="Nouveau produit" autocomplete="off"><button class="b">Ajouter</button></form></section>
+    <section><h2>Contenus demandés</h2><div class="chips">${KINDS.map(([k,n]) => { const q = c.kinds[k]; return `<span class="chip${q ? ' on' : ''}">${q ? `<button id="km-${k}" data-a="kind" data-i="${k}" data-d="-1" aria-label="Un ${n} de moins">−</button><b>${q}</b>` : ''}<button id="kp-${k}" data-a="kind" data-i="${k}" data-d="1" aria-label="Ajouter : ${n}">${n}${q ? ' +' : ''}</button></span>`; }).join('')}</div>
+      <label class="l" for="other" style="margin-top:10px">Autre contenu</label><input id="other" data-k="other" value="${esc(c.other)}" placeholder="Ex. un article de blog" autocomplete="off"></section>
+    <section><h2>Date de publication max</h2><input type="date" id="date" data-k="date" value="${esc(c.date)}" aria-label="Date de publication maximum"></section>
+    <section><h2>Influenceurs <small>un mail par personne</small></h2><button class="b" id="pick" data-a="pick" aria-expanded="${picking}" style="margin-bottom:10px">${picking ? 'Fermer le carnet' : 'Choisir dans le carnet'}</button>${picking ? pickBox(c) : ''}${c.people.map((p,i) => `<div class="inf${i === c.cur ? ' cur' : ''}" data-p="${i}"><input id="n-${p.id}" data-k="name" list="dl" data-i="${i}" value="${esc(p.name)}" placeholder="Prénom ou @pseudo" aria-label="Influenceur ${i+1}" autocomplete="off"><button class="x1" data-a="pdel" data-i="${i}" aria-label="Retirer l’influenceur ${i+1}">×</button>
+      <input class="em" type="email" id="e-${p.id}" data-k="email" data-i="${i}" value="${esc(p.email)}" placeholder="Adresse e-mail" aria-label="Adresse de l’influenceur ${i+1}" autocomplete="off">
+      <div class="foot"><button data-a="see" data-i="${i}">Voir son mail</button><button data-a="keep" data-i="${i}" ${canKeep(p) ? '' : 'hidden'}>Garder dans le carnet</button><label class="ck"><input type="checkbox" id="s-${p.id}" data-k="sent" data-i="${i}" ${isSent(c, p) ? 'checked' : ''}> Envoyé</label></div></div>`).join('')}
+      <button class="b" data-a="padd">+ Ajouter un influenceur</button>
+      <details><summary>Coller une liste</summary><label class="l" for="bulk">Une personne par ligne : nom, puis adresse</label><textarea id="bulk" rows="4" placeholder="@pseudo adresse@exemple.fr"></textarea><button class="b" data-a="bulk" style="margin-top:8px">Ajouter la liste</button></details></section>
+    <section><details><summary>Réglages du client</summary><label class="l" for="cname">Nom dans le menu</label><input id="cname" data-k="cname" value="${esc(c.name)}"><form class="add" data-f="brand"><input id="newbrand" placeholder="Ajouter une marque à ce client" aria-label="Nouvelle marque" autocomplete="off"><button class="b">Ajouter</button></form>
+      <div class="chips" style="margin-top:10px">${c.brands.length > 1 ? '<button class="b" data-a="branddel">Retirer la marque choisie</button>' : ''}${st.clients.length > 1 ? '<button class="b" data-a="cdel">Supprimer ce client</button>' : ''}</div></details></section>
+  </div><div class="card mail"><div class="hd"><span>À</span><span id="to"></span></div><div class="hd"><span>Objet</span><b id="su"></b></div><div id="pv"></div>${c.type ? dropZone(c) : ''}
+    <div class="acts"><span id="miss" role="status"></span><button class="b main" id="make" data-a="make"></button>${c.type ? '' : '<a class="b" id="open" target="_blank" rel="noopener">Ouvrir seulement celui-ci</a>'}<button class="b" data-a="copy">Copier le texte</button><button class="b" data-a="copysubj">Copier l’objet</button>${c.people.length > 1 ? '<button class="b" data-a="next">Suivant</button>' : ''}<p class="how" id="how"></p></div></div></div>`; }
+  if (!gate() && page() !== 'accueil') $('.strip').insertAdjacentHTML('afterbegin', '<button class="b back" id="back" data-a="back">‹ Retour</button>');
+  preview(); scrollTo(0, y); const f = keep && document.getElementById(keep); if (f) f.focus({preventScroll:true});
+}
+function preview(){ if (!$('#pv')) return; const c = cur(), m = mail(c), miss = [...new Set([...m.S,...m.T].filter(x => x.p).map(x => x.p))]; if (!m.p.email.trim()) miss.push('adresse e-mail');
+  $('#to').textContent = m.p.email.trim() || 'Adresse à ajouter'; $('#su').innerHTML = html(m.S); $('#pv').innerHTML = html(m.T);
+  $('#miss').textContent = miss.length ? 'À compléter : ' + miss.join(', ') : 'Prêt à envoyer'; $('#miss').className = miss.length ? '' : 'ok';
+  const R = ready4(c), n = R.L.length, mk = $('#make'); mk.disabled = !n || !!R.miss.length; mk.textContent = n > 1 ? 'Créer les ' + n + ' mails' : n ? 'Créer le mail' : R.done ? 'Mails déjà créés' : 'Créer les mails';
+  $('#how').textContent = [R.miss.length ? 'Pour créer les mails, il manque : ' + R.miss.join(', ') + '.' : '', R.out ? R.out + (R.out > 1 ? ' personnes sans nom ou sans adresse ne sont pas comptées.' : ' personne sans nom ou sans adresse n’est pas comptée.') : '', R.done ? 'Pour en recréer un, décoche « Envoyé ».' : '', n && !R.miss.length ? howMails(n) : ''].filter(Boolean).join(' ');
+  if ($('#open')) $('#open').href = 'mailto:' + encodeURIComponent(m.p.email.trim()).replace(/%40/g,'@') + '?subject=' + encodeURIComponent(text(m.S)) + '&body=' + encodeURIComponent(text(m.T).replace(/\n/g,'\r\n')); }
+/* Création des mails : un .eml par personne, regroupés dans un .zip */
+const ATT = {}, files = c => ATT[c.id] ||= [];
+const dropZone = (c, label) => `<div class="drop" role="button" tabindex="0" id="drop"><b>${label || 'Glisse ici le fichier du brief'}</b>ou clique pour choisir. Il reste sur cet appareil et s’efface quand tu fermes la page.<input type="file" id="file" multiple hidden></div>${files(c).length ? `<div class="files chips">${files(c).map((x,i) => `<span class="chip on"><button disabled>${esc(x.name)}</button><button class="x" data-a="filedel" data-i="${i}" aria-label="Retirer ${esc(x.name)}">×</button></span>`).join('')}</div>` : ''}`;
+function ready4(c){ const P = c.people.filter(p => p.name.trim() || p.email.trim()), okp = P.filter(p => p.name.trim() && /^[^\s@,;<>]+@[^\s@,;<>]+$/.test(p.email.trim())), L = okp.filter(p => !isSent(c, p));
+  const m = mail(c, person('x')), miss = [...new Set([...m.S, ...m.T].filter(x => x.p).map(x => x.p))]; if (c.type && !files(c).length) miss.push('fichier du brief');
+  return {L, miss, out:P.length - okp.length, done:okp.length && !L.length}; }
+const enc = new TextEncoder(), b64 = u => { let o = ''; for (let i = 0; i < u.length; i += 32766) o += btoa(String.fromCharCode(...u.subarray(i, i + 32766))); return o.replace(/.{76}/g, '$&\r\n'); };
+const hdr = t => { t = t.replace(/[\r\n]+/g, ' '); if (/^[\x20-\x7e]*$/.test(t)) return t; const W = []; let w = ''; for (const ch of t) { if (enc.encode(w + ch).length > 42) { W.push(w); w = ''; } w += ch; } W.push(w); return W.map(x => '=?UTF-8?B?' + b64(enc.encode(x)) + '?=').join('\r\n '); };
+const plain = t => t.normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[^A-Za-z0-9@._ -]+/g, ' ').replace(/\s+/g, ' ').trim();
+async function filePart(x, B){ const u = new Uint8Array(await x.arrayBuffer()), t = /^[\w.+-]+\/[\w.+-]+$/.test(x.type) ? x.type : 'application/octet-stream';
+  return enc.encode(`--${B}\r\nContent-Type: ${t}; name="${plain(x.name)}"\r\nContent-Transfer-Encoding: base64\r\nContent-Disposition: attachment; filename="${plain(x.name)}"; filename*=UTF-8''${encodeURIComponent(x.name).replace(/['()*]/g, k => '%' + k.charCodeAt(0).toString(16))}\r\n\r\n${b64(u)}\r\n`); }
+function eml(m, B, parts){ const t = text(m.T), A = B + 'a', h = `<!DOCTYPE html><html><head><meta charset="utf-8"></head><body><div style="font-family:'Helvetica Neue',Helvetica,Arial,sans-serif;font-size:13px">${esc(t).replace(/\n/g, '<br>')}</div></body></html>`;
+  return [enc.encode(['MIME-Version: 1.0','X-Unsent: 1','Date: ' + new Date().toUTCString().replace('GMT','+0000'),'To: ' + m.p.email.trim(),'Subject: ' + hdr(text(m.S)),`Content-Type: multipart/mixed; boundary="${B}"`,'','--' + B,`Content-Type: multipart/alternative; boundary="${A}"`,'',
+    '--' + A,'Content-Type: text/plain; charset=utf-8','Content-Transfer-Encoding: base64','',b64(enc.encode(t.replace(/\n/g,'\r\n'))),'--' + A,'Content-Type: text/html; charset=utf-8','Content-Transfer-Encoding: base64','',b64(enc.encode(h)),`--${A}--`,''].join('\r\n')), ...parts, enc.encode(`--${B}--\r\n`)]; }
+const CRC = Array.from({length:256}, (_, n) => { for (let k = 0; k < 8; k++) n = n & 1 ? 0xEDB88320 ^ (n >>> 1) : n >>> 1; return n >>> 0; });
+function zip(F){ const out = [], dir = []; let off = 0, dl = 0; const d = new Date(), tm = d.getHours() << 11 | d.getMinutes() << 5 | d.getSeconds() >> 1, dt = d.getFullYear() - 1980 << 9 | d.getMonth() + 1 << 5 | d.getDate();
+  for (const [name, P] of F) { const n = enc.encode(name); let c = 0xFFFFFFFF, z = 0; for (const u of P) { z += u.length; for (let i = 0; i < u.length; i++) c = CRC[(c ^ u[i]) & 255] ^ (c >>> 8); } c = (c ^ 0xFFFFFFFF) >>> 0;
+    const h = new DataView(new ArrayBuffer(30)); [[0,0x04034b50,4],[4,20,2],[6,0x800,2],[8,0,2],[10,tm,2],[12,dt,2],[14,c,4],[18,z,4],[22,z,4],[26,n.length,2],[28,0,2]].forEach(([o,v,w]) => w === 4 ? h.setUint32(o,v,true) : h.setUint16(o,v,true)); out.push(h.buffer, n, ...P);
+    const e = new DataView(new ArrayBuffer(46)); [[0,0x02014b50,4],[4,20,2],[6,20,2],[8,0x800,2],[12,tm,2],[14,dt,2],[16,c,4],[20,z,4],[24,z,4],[28,n.length,2],[42,off,4]].forEach(([o,v,w]) => w === 4 ? e.setUint32(o,v,true) : e.setUint16(o,v,true)); dir.push(e.buffer, n); dl += 46 + n.length; off += 30 + n.length + z; }
+  const t = new DataView(new ArrayBuffer(22)); [[0,0x06054b50,4],[8,F.length,2],[10,F.length,2],[12,dl,4],[16,off,4]].forEach(([o,v,w]) => w === 4 ? t.setUint32(o,v,true) : t.setUint16(o,v,true)); return new Blob([...out, ...dir, t.buffer], {type:'application/zip'}); }
+let making = false;
+/* Un seul mail : le .eml directement ; plusieurs : un .zip (dans Claude, toujours un .zip) */
+const saveMails = (F, name) => { const one = F.length === 1, a = document.createElement('a'); a.href = URL.createObjectURL(one ? new Blob(F[0][1], {type:'message/rfc822'}) : zip(F)); a.download = one ? name + ' - ' + F[0][0].split('/').pop().replace(/^\d+ /, '') : name + '.zip'; document.body.append(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(a.href), 60000); };
+const howMails = n => (n > 1 || window.claude?.use ? 'Tu reçois un dossier .zip avec un mail par personne. Ouvre-les' : 'Tu reçois le mail prêt (.eml). Ouvre-le') + ' dans Mail, puis Message › Envoyer de nouveau (⌘ + Maj + D).';
+async function make(){ const c = cur(), {L, miss} = ready4(c); if (making || !L.length || miss.length) return; making = true; $('#make').disabled = true;
+  try { const B = 'mail' + uid() + uid(), parts = c.type ? await Promise.all(files(c).map(x => filePart(x, B))) : [], k = 'sent' + (c.type || ''), dir = plain('Mails ' + c.name) + '/';
+    const F = L.map((p,i) => [dir + String(i + 1).padStart(2,'0') + ' ' + (plain(p.name) || 'mail') + '.eml', eml(mail(c,p), B, parts)]), base = plain('Mails ' + c.name + (c.type ? ' Brief' : ' Proposition'));
+    if (window.claude?.use) { const dl = await claude.use('downloads'); if (!dl) return toast('Le téléchargement n’est pas disponible ici : ouvre l’appli dans Chrome ou Safari'); await dl.save({filename:base + '.zip', data:zip(F)}); }
+    else saveMails(F, base);
+    const ids = L.map(p => p.id), set = v => st.clients.forEach(x => x.people.forEach(p => { if (ids.includes(p.id)) p[k] = v; })); set(true); save(); render(); toast((L.length > 1 ? L.length + ' mails créés et cochés' : 'Mail créé et coché') + ' « Envoyé »', () => { set(false); save(); render(); });
+  } catch(e) { toast(e?.code === 'declined' ? 'Téléchargement annulé, rien n’est coché' : 'Les mails n’ont pas pu être créés. Réessaie dans un instant.'); }
+  finally { making = false; preview(); } }
+function addFiles(F){ const c = dropFor(), A = files(c); for (const x of F) { if (A.reduce((n,y) => n + y.size, x.size) > 18e6) { toast(x.name + ' : trop lourd, 18 Mo maximum par mail'); continue; } A.push(x); } render(); }
+app.addEventListener('dragover', e => { e.preventDefault(); $('#drop')?.classList.toggle('over', !!e.target.closest('.mail, .one')); });
+app.addEventListener('dragleave', () => $('#drop')?.classList.remove('over'));
+app.addEventListener('drop', e => { if (!e.dataTransfer?.files.length) return; e.preventDefault(); $('#drop')?.classList.remove('over'); if ($('#drop') && e.target.closest('.mail, .one')) addFiles(e.dataTransfer.files); });
+app.addEventListener('click', e => { if (e.target.closest('#drop') && e.target.id !== 'file') $('#file').click(); });
+app.addEventListener('keydown', e => { if (e.target.id === 'drop' && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); $('#file').click(); } });
+app.addEventListener('change', e => { if (e.target.id === 'file') addFiles([...e.target.files]); if (e.target.id === 'restore') restoreData(e.target.files[0]); });
+
+/* Contrats à envoyer : lit le tableau d'Influence Contrat, joint le PDF du contrat et le brief */
+const CT = {camp:'', off:new Set(), cur:''};
+const words = t => t.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().split(/[^a-z0-9]+/).filter(Boolean);
+const fit = (t, name) => { const W = new Set(words(t)), N = words(name); const k = N.filter(x => W.has(x)).length; return k ? k - (N.length - k) / 10 : 0; };
+function clientFor(d){ const t = d.camp + ' ' + d.marque, sc = c => Math.max(...[c.name, ...c.brands].map(n => fit(t, n))), m = st.map?.[d.key];
+  let c = m === '' ? null : st.clients.find(x => x.id === m); if (!c && m !== '') { const L = st.clients.map(x => [sc(x), x]).sort((a,b) => b[0] - a[0]); c = L[0]?.[0] > 0 ? L[0][1] : null; }
+  const brand = c ? c.brands.map((b,i) => [fit(t, b), -i, b]).sort((a,b) => b[0] - a[0] || b[1] - a[1])[0][2] : d.marque || d.camp; return {c, brand}; }
+const mailOf = d => inBook(d.handle)?.email.trim() || '';
+const okMail = m => /^[^\s@,;<>]+@[^\s@,;<>]+$/.test(m);
+function contractMail(d){ const {c, brand} = clientFor(d), E = d.lang === 'en', y = (d.kind === 'avenant' ? '4' : '3') + (E ? 'en' : ''), g = k => c ? get(c, k, y) : START[''][k + y];
+  const v = {influenceur:at(d.handle), marque:brand, campagne:d.camp, avenant:d.n ? (E ? 'No. ' : 'n°') + d.n : '', contenus:list(d.deal.replace(/^FREE · /, '').split(' · ')[0].split(' + ').map(x => E ? enDeal(x.trim()) : x.trim()).filter(Boolean), E ? ' and ' : ' et '), periode:E ? enPer(d.periode.trim()) : d.periode.trim(), signature:st.sign.trim()};
+  return {p:{email:mailOf(d)}, S:tokens(g('subj'), v), T:tokens(g('tpl'), v)}; }
+const campBox = () => ({id:'camp:' + CT.camp});
+const dropFor = () => page() === 'contrats' ? campBox() : cur();
+function contractsPage(){ const A = todo(), K = [...new Map(A.map(d => [d.grp, d.camp + (d.kind === 'avenant' ? ' · avenants' : '')]))]; if (!K.some(k => k[0] === CT.camp)) CT.camp = K[0]?.[0] || '';
+  const L = A.filter(d => d.grp === CT.camp); if (!L.some(d => d.id === CT.cur)) CT.cur = L[0]?.id || '';
+  if (!A.length) return `<div class="strip"><h1>Contrats à envoyer</h1></div><div class="one card"><section><h2>Tout est à jour</h2><p class="hint">Dès que tu génères le PDF d’un contrat payant ou d’un avenant, il arrive ici avec le statut « édité ». Les influenceurs gratuits n’apparaissent pas.</p><button class="b main" data-a="app" data-v="contrat">Aller dans Influence Contrat</button></section></div>`;
+  const cl = clientFor(L[0]).c;
+  return `<div class="strip"><h1>Contrats à envoyer</h1></div><div class="desk"><div class="card">
+    <section><h2>Campagne</h2><div class="chips">${K.map(([k,n]) => `<span class="chip${k === CT.camp ? ' on' : ''}"><button data-a="ccamp" data-v="${esc(k)}" aria-pressed="${k === CT.camp}">${esc(n)} · ${A.filter(d => d.grp === k).length}</button></span>`).join('')}</div>
+      <label class="l" for="cclient" style="margin-top:12px">Message utilisé</label><select id="cclient" data-k="cclient">${st.clients.map(c => `<option value="${c.id}"${c === cl ? ' selected' : ''}>${esc(c.name)}</option>`).join('')}<option value=""${cl ? '' : ' selected'}>Message de base</option></select></section>
+    <section><h2>Influenceurs <small>un mail par personne</small></h2>${L.map((d,i) => `<div class="cr${d.id === CT.cur ? ' cur' : ''}" data-c="${esc(d.id)}"><input type="checkbox" id="cc${i}" data-k="con" data-v="${esc(d.id)}" ${CT.off.has(d.id) ? '' : 'checked'}><label for="cc${i}"><b>${esc(at(d.handle))}</b><small>${esc([d.lang === 'en' ? 'Mail en anglais' : '', d.nom, d.deal].filter(Boolean).join(' · '))}</small></label>
+      <input class="em" type="email" id="ce${i}" data-k="cmail" data-v="${esc(d.id)}" value="${esc(mailOf(d))}" placeholder="Adresse e-mail" aria-label="Adresse de ${esc(at(d.handle))}" autocomplete="off"><button class="see" data-a="csee" data-v="${esc(d.id)}">Voir son mail</button></div>`).join('')}<p class="hint" style="margin:8px 0 0">Une adresse saisie ici est gardée dans ton carnet.</p></section>
+  </div><div class="card mail"><div class="hd"><span>À</span><span id="cto"></span></div><div class="hd"><span>Objet</span><b id="csu"></b></div><div id="cpv"></div>
+    <div class="files chips"><span class="chip"><button disabled id="cpdf"></button></span></div>${dropZone(campBox(), L[0].kind === 'avenant' ? 'Autre fichier à joindre (facultatif)' : '')}
+    <div class="acts"><button class="b main" id="cmake" data-a="cmake"></button><p class="how" id="chow" role="status"></p></div></div></div>`; }
+function contractState(){ const L = todo().filter(d => d.grp === CT.camp && !CT.off.has(d.id)), R = L.filter(d => okMail(mailOf(d))), miss = [...new Set(R.flatMap(d => { const m = contractMail(d); return [...m.S, ...m.T].filter(x => x.p).map(x => x.p); }))]; if (L[0]?.kind !== 'avenant' && !files(campBox()).length) miss.push('fichier du brief'); return {R, miss, out:L.length - R.length}; }
+function drawContract(){ if (!$('#cpv')) return; const d = todo().find(x => x.id === CT.cur); if (!d) return; const m = contractMail(d), {R, miss, out} = contractState(), n = R.length, b = $('#cmake');
+  $('#cto').textContent = m.p.email || 'Adresse à ajouter'; $('#csu').innerHTML = html(m.S); $('#cpv').innerHTML = html(m.T); $('#cpdf').textContent = (d.kind === 'avenant' ? (d.both ? 'Contrat + avenant n°' : 'Avenant n°') + d.n : 'Contrat') + ' de ' + at(d.handle) + ' (PDF, joint automatiquement)';
+  b.disabled = !n || !!miss.length || making; b.textContent = n > 1 ? 'Créer les ' + n + ' mails' : 'Créer le mail';
+  $('#chow').textContent = [miss.length ? 'Il manque : ' + miss.join(', ') + '.' : '', out ? out + (out > 1 ? ' personnes cochées sans adresse valable ne sont pas comptées.' : ' personne cochée sans adresse valable n’est pas comptée.') : '', n && !miss.length ? howMails(n) + ' Le tableau passe en « envoyé » dès la création.' : ''].filter(Boolean).join(' '); }
+async function makeContracts(){ const {R, miss} = contractState(); if (making || !R.length || miss.length) return; making = true; $('#cmake').disabled = true; $('#cmake').textContent = 'Préparation…';
+  try { const B = 'mail' + uid() + uid(), brief = await Promise.all(files(campBox()).map(x => filePart(x, B))), name = plain((R[0].kind === 'avenant' ? 'Avenants ' : 'Contrats ') + R[0].camp), F = [];
+    for (const [i,d] of R.entries()) { const pdf = await parent.IC_API.pdf(d.id).catch(() => []); if (!pdf.length) throw {pdf:at(d.handle)}; F.push([name + '/' + String(i + 1).padStart(2,'0') + ' ' + (plain(at(d.handle)) || 'mail') + '.eml', eml(contractMail(d), B, [...await Promise.all(pdf.map(x => filePart(x, B))), ...brief])]); }
+    saveMails(F, name);
+    const ids = R.map(d => d.id); parent.IC_API.setSent(ids, true); making = false; render(); toast((ids.length > 1 ? ids.length + ' mails créés' : 'Mail créé') + ' et tableau passé en « envoyé »', () => { parent.IC_API.setSent(ids, false); render(); });
+  } catch(e) { making = false; render(); toast(e?.pdf ? 'PDF introuvable pour ' + e.pdf + ' : rien n’a été envoyé, rouvre son contrat et régénère-le' : 'Les mails n’ont pas pu être créés. Réessaie dans un instant.'); } }
+
+/* Factures à envoyer : factures déposées dans le tableau d'Influence Contrat, une par mail */
+const FT = {off:new Set(), cur:''};
+let ftoDefault = '';
+const billTo = () => { if (!(st.fto || '').trim()) { if (ftoDefault) return ftoDefault; try { return parent.IC_API.compta(); } catch(e) {} } return (st.fto || '').trim(); };
+const billMail = d => { const v = {influenceur:at(d.handle), nom:d.nom.trim() || at(d.handle), campagne:d.camp, signature:st.sign.trim()}; return {p:{email:billTo()}, S:tokens(get(st.f, 'subj', '5'), v), T:tokens(get(st.f, 'tpl', '5'), v)}; };
+function billsPage(){ const A = bills(); if (!A.some(d => d.id === FT.cur)) FT.cur = A[0]?.id || '';
+  if (!A.length) return `<div class="strip"><h1>Factures à envoyer</h1></div><div class="one card"><section><h2>Tout est à jour</h2><p class="hint">Glisse une facture sur la ligne de l’influenceur, dans le tableau de sa campagne : elle arrive ici avec le statut « Facture reçue ».</p><button class="b main" data-a="app" data-v="contrat">Aller dans Influence Contrat</button></section></div>`;
+  return `<div class="strip"><h1>Factures à envoyer</h1></div><div class="desk"><div class="card">
+    <section><h2>Destinataire</h2><input type="email" id="fto" data-k="fto" value="${esc(billTo())}" placeholder="Adresse e-mail de Sophie" aria-label="Adresse du destinataire" autocomplete="off"><p class="hint" style="margin:8px 0 0">Gardée pour toutes les factures.</p></section>
+    <section><h2>Factures <small>un mail par facture</small></h2>${A.map((d,i) => `<div class="cr${d.id === FT.cur ? ' cur' : ''}"><input type="checkbox" id="fc${i}" data-k="fon" data-v="${esc(d.id)}" ${FT.off.has(d.id) ? '' : 'checked'}><label for="fc${i}"><b>${esc(at(d.handle))}</b><small>${esc([d.camp, d.file].join(' · '))}</small></label><button class="see" data-a="fsee" data-v="${esc(d.id)}">Voir le mail</button></div>`).join('')}</section>
+  </div><div class="card mail"><div class="hd"><span>À</span><span id="cto"></span></div><div class="hd"><span>Objet</span><b id="csu"></b></div><div id="cpv"></div><div class="files chips"><span class="chip"><button disabled id="cpdf"></button></span></div>
+    <div class="acts"><button class="b main" id="fmake" data-a="fmake"></button><p class="how" id="chow" role="status"></p></div></div></div>`; }
+const billState = () => { const L = bills().filter(d => !FT.off.has(d.id)), miss = okMail(billTo()) ? [] : ['adresse du destinataire']; return {L, miss}; };
+function drawBill(){ if (!$('#fmake')) return; const d = bills().find(x => x.id === FT.cur); if (!d) return; const m = billMail(d), {L, miss} = billState(), n = L.length, b = $('#fmake');
+  $('#cto').textContent = m.p.email || 'Adresse à ajouter'; $('#csu').innerHTML = html(m.S); $('#cpv').innerHTML = html(m.T); $('#cpdf').textContent = d.file + ' (facture, jointe automatiquement)';
+  b.disabled = !n || !!miss.length || making; b.textContent = n > 1 ? 'Créer les ' + n + ' mails' : 'Créer le mail';
+  $('#chow').textContent = miss.length ? 'Il manque : ' + miss.join(', ') + '.' : n ? howMails(n) + ' Le tableau passe de « Facture reçue » à « Envoyé » dès la création.' : 'Coche au moins une facture.'; }
+async function makeBills(){ const {L, miss} = billState(); if (making || !L.length || miss.length) return; making = true; $('#fmake').disabled = true; $('#fmake').textContent = 'Préparation…';
+  try { const B = 'mail' + uid() + uid(), F = [];
+    for (const [i,d] of L.entries()) { const file = await parent.IC_API.invoiceFile(d.id).catch(() => null); if (!file) throw {bill:at(d.handle)}; F.push(['Factures/' + String(i + 1).padStart(2,'0') + ' ' + plain(at(d.handle) + ' ' + d.camp) + '.eml', eml(billMail(d), B, [await filePart(file, B)])]); }
+    saveMails(F, 'Factures'); const ids = L.map(d => d.id); parent.IC_API.setBillSent(ids, true); making = false; render(); toast((ids.length > 1 ? ids.length + ' mails créés' : 'Mail créé') + ' et tableau passé en « Envoyé »', () => { parent.IC_API.setBillSent(ids, false); render(); });
+  } catch(e) { making = false; render(); toast(e?.bill ? 'Fichier introuvable pour la facture de ' + e.bill + ' : rien n’a changé, redépose-la dans le tableau' : 'Les mails n’ont pas pu être créés. Réessaie dans un instant.'); } }
+
+function toast(msg, undo){ const t = $('#toast'), b = t.lastElementChild; t.firstElementChild.textContent = msg; b.hidden = !undo; b.onclick = () => { undo(); t.classList.remove('on'); }; t.classList.add('on'); clearTimeout(toast.h); toast.h = setTimeout(() => t.classList.remove('on'), undo ? 7000 : 2600); }
+const undoable = (msg, fn) => { const old = clone(st); fn(); save(); render(); toast(msg, () => { st = old; save(); render(); }); };
+async function copy(s, msg){ try { await navigator.clipboard.writeText(s); } catch(e) { const a = document.createElement('textarea'); a.value = s; document.body.append(a); a.select(); const ok = document.execCommand('copy'); a.remove(); if (!ok) return toast('Copie bloquée : sélectionne le texte à la main'); } toast(msg); }
+
+/* Actions */
+app.addEventListener('input', e => { const t = e.target, k = t.dataset.k;
+  if (t.id === 'find') { const q = t.value.trim().toLowerCase(); document.querySelectorAll('.bk.row').forEach(x => x.hidden = !x.dataset.s.includes(q)); return; }
+  if (!k) return; if (k === 'pk') { t.checked ? picked.add(t.dataset.v) : picked.delete(t.dataset.v); return; }
+  if (k === 'fon') { t.checked ? FT.off.delete(t.dataset.v) : FT.off.add(t.dataset.v); return drawBill(); }
+  if (k === 'fto') { st.fto = t.value.trim(); save(); return drawBill(); }
+  if (k === 'con') { t.checked ? CT.off.delete(t.dataset.v) : CT.off.add(t.dataset.v); return drawContract(); }
+  if (k === 'cclient') { (st.map ||= {})[CT.camp.replace(/\|[a-z]+$/, '')] = t.value; save(); return drawContract(); }
+  if (k === 'cmail') { const d = todo().find(x => x.id === t.dataset.v); if (!d) return; const x = inBook(d.handle); if (x) x.email = t.value.trim(); else if (t.value.trim()) keepIn(d.handle, t.value); CT.cur = d.id; document.querySelectorAll('.cr').forEach(e => e.classList.toggle('cur', e.dataset.c === d.id)); save(); return drawContract(); }
+  if (t.dataset.id) { const x = st.book.find(x => x.id === t.dataset.id); x[{bat:'at', bmail:'email', bcat:'cat'}[k]] = t.value; t.closest('.bk').dataset.s = (x.at + ' ' + x.email).toLowerCase(); save(); nav(); return; } const c = cur(), p = c.people[+t.dataset.i], v = t.value;
+  if (k === 'brand') { c.brands[c.brand] = v; const b = $('#br' + c.brand); if (b) b.textContent = v; } else if (k === 'other' || k === 'date') c[k] = v; else if (k === 'name' || k === 'email') { p[k] = v; const x = k === 'name' && inBook(v); if (k === 'email') p.auto = false; else if (x && (p.auto || !p.email.trim())) { p.email = x.email; p.auto = true; $('#e-' + p.id).value = x.email; } else if (!x && p.auto) { p.email = ''; p.auto = false; $('#e-' + p.id).value = ''; } t.closest('.inf').querySelector('[data-a=keep]').hidden = !canKeep(p); }
+  else if (k === 'sent') p['sent' + (c.type || '')] = t.checked; else if (k === 'cname') { c.name = v; $('h1').textContent = v; } else if (k === 'sign') st.sign = v;
+  else if (k === 'ttext' || k === 'tsubj') { const y = typ(), n = k === 'ttext' ? 'tpl' : 'subj'; c[n + y] = v === start(c, n + y) ? null : v; $('[data-a=reset]').disabled = !own(c, y); }
+  save(); nav(); preview(); });
+let lastField = '';
+app.addEventListener('focusin', e => { if (['tsubj','ttext'].includes(e.target.id)) lastField = e.target.id; const r = e.target.closest('.inf'); if (!r || e.target.tagName !== 'INPUT') return; const c = cur(), i = +r.dataset.p; if (c.cur === i) return; c.cur = i; document.querySelectorAll('.inf').forEach((x,j) => x.classList.toggle('cur', j === i)); preview(); });
+app.addEventListener('submit', e => { e.preventDefault(); 
+  if (e.target.dataset.f === 'client') { const n = $('#ncname').value.trim(); if (!n) return; const x = client('c-' + uid(), n, [$('#ncbrand').value.trim() || n]); st.clients.push(x); gcli = x.id; save(); location.hash = 'proposition'; return toast(n + ' ajouté : personnalise ses messages'); }
+  if (e.target.dataset.f === 'book') { const n = $('#bat').value; if (!n.trim()) { $('#bat').focus(); return; } const had = inBook(n); const k = $('#bcat').value; keepIn(n, $('#bmail').value, k); cat = ''; save(); render('bat'); $('#bcat').value = k; toast(had ? 'Contact mis à jour' : 'Contact ajouté'); return; }
+  const c = cur(), i = e.target.querySelector('input'), v = i.value.trim(); if (!v) return; if (e.target.dataset.f === 'prod') c.products.push({name:v, on:true}); else { c.brands.push(v); c.brand = c.brands.length - 1; } save(); render(i.id); });
+document.addEventListener('click', e => { const b = e.target.closest('[data-a]'); if (!b) return; const c = cur(), a = b.dataset.a, i = +b.dataset.i;
+  if (a === 'back') { const p = trail.pop() || 'accueil'; goingBack = true; location.hash = p; return; }
+  if (a === 'login') return parent.openInfluence('settings');
+  if (a === 'retry') return void ACC.start();
+  if (a === 'app') return parent.openInfluence(b.dataset.v);
+  if (a === 'export') return void exportData();
+  if (a === 'import') return $('#restore').click();
+  if (a === 'grp') { group = group === b.dataset.v ? '' : b.dataset.v; return nav(); }
+  if (a === 'home') { pickFor = pickFor === b.dataset.v ? null : b.dataset.v; return render(); }
+  if (a === 'go') { const x = st.clients.find(x => x.id === b.dataset.v); if (x) { x.type = pickFor || ''; save(); } return; }
+  if (a === 'use') { c.type = typ(); save(); return; }
+  if (a === 'copy' || a === 'copysubj') { const m = mail(c); return void copy(text(a === 'copy' ? m.T : m.S), a === 'copy' ? 'Texte copié' : 'Objet copié'); }
+  if (a === 'ins') { const t = lastField === 'tsubj' ? $('#tsubj') : $('#ttext'); t.setRangeText('{' + b.dataset.v + '}', t.selectionStart, t.selectionEnd, 'end'); t.focus(); t.dispatchEvent(new Event('input',{bubbles:true})); return; }
+  if (a === 'reset') return undoable('Message de départ rétabli', () => { const y = typ(); c['tpl' + y] = c['subj' + y] = null; });
+  if (a === 'reuse') return undoable('Campagne vidée, produits et influenceurs gardés', () => { c.products.forEach(p => p.on = false); c.kinds = {}; c.other = ''; c.date = ''; c.people.forEach(p => p.sent = p.sent2 = false); ATT[c.id] = []; c.cur = 0; });
+  if (a === 'proddel') return undoable('Produit supprimé', () => c.products.splice(i,1));
+  if (a === 'pdel') return undoable('Influenceur retiré', () => { c.people.splice(i,1); if (!c.people.length) c.people.push(person()); c.cur = Math.max(0, Math.min(i < c.cur ? c.cur - 1 : c.cur, c.people.length - 1)); });
+  if (a === 'branddel') return undoable('Marque retirée', () => { c.brands.splice(c.brand,1); c.brand = 0; });
+  if (a === 'cdel') return undoable('Client supprimé', () => { st.clients = st.clients.filter(x => x !== c); });
+  if (a === 'bdel') return undoable('Contact retiré', () => { st.book = st.book.filter(x => x.id !== b.dataset.id); });
+  if (a === 'bbulk') { const L = parse($('#bbulk').value).filter(p => p.name); if (!L.length) return toast('Aucune @mention trouvée'); return undoable(L.length + (L.length > 1 ? ' contacts enregistrés' : ' contact enregistré'), () => { const k = $('#bcat').value; cat = ''; L.forEach(p => keepIn(p.name, p.email, k)); }); }
+  if (a === 'keep') { keepIn(c.people[i].name, c.people[i].email); save(); render(); return toast('Gardé dans le carnet, catégorie à choisir là-bas'); }
+  if (a === 'make') return void make();
+  if (a === 'filedel') { files(dropFor()).splice(i,1); return render('drop'); }
+  if (a === 'fmake') return void makeBills();
+  if (a === 'fsee') { FT.cur = b.dataset.v; render(); if (innerWidth <= 760) $('.mail').scrollIntoView(); return; }
+  if (a === 'cmake') return void makeContracts();
+  if (a === 'ccamp') { CT.camp = b.dataset.v; CT.cur = ''; return render(); }
+  if (a === 'csee') { CT.cur = b.dataset.v; render(); if (innerWidth <= 760) $('.mail').scrollIntoView(); return; }
+  if (a === 'type') { c.type = b.dataset.v; save(); return render(); }
+  if (a === 'mlang') { mlang = b.dataset.v; return render(); }
+  if (a === 'gcli') { gcli = b.dataset.v; return render(); }
+  if (a === 'cat') { cat = b.dataset.v; return render(); }
+  if (a === 'pick') { picking = !picking; picked.clear(); return render(); }
+  if (a === 'pickall') { document.querySelectorAll('[data-k=pk]').forEach(x => { x.checked = true; picked.add(x.dataset.v); }); return; }
+  if (a === 'pickadd') { const L = st.book.filter(x => picked.has(x.id)).map(x => person(x.at, x.email)); if (!L.length) return toast('Coche au moins une personne'); picked.clear(); picking = false; return undoable(L.length + (L.length > 1 ? ' influenceurs ajoutés' : ' influenceur ajouté'), () => { c.people = c.people.filter(p => p.name.trim() || p.email.trim()); c.cur = c.people.length; c.people.push(...L); }); }
+  let f;
+  if (a === 'brand') c.brand = i; else if (a === 'prod') c.products[i].on = !c.products[i].on;
+  else if (a === 'kind') { const k = b.dataset.i, q = Math.max(0, (c.kinds[k] || 0) + +b.dataset.d); if (q) c.kinds[k] = q; else { delete c.kinds[k]; f = 'kp-' + k; } }
+  else if (a === 'padd') { const p = person(); c.people.push(p); c.cur = c.people.length - 1; f = 'n-' + p.id; }
+  else if (a === 'bulk') { const L = parse($('#bulk').value).map(p => person(p.name, p.email || inBook(p.name)?.email || '')); if (!L.length) return; c.people = c.people.filter(p => p.name || p.email).concat(L); c.cur = Math.min(c.cur, c.people.length - 1); toast(L.length + (L.length > 1 ? ' influenceurs ajoutés' : ' influenceur ajouté')); }
+  else if (a === 'see') c.cur = i; else if (a === 'next') c.cur = (c.cur + 1) % c.people.length; else return;
+  save(); render(f); if (a === 'see' && innerWidth <= 760) $('.mail').scrollIntoView(); });
+const follow = () => { const c = st.clients.find(c => c.id === location.hash.slice(1)); if (c) gcli = c.id; };
+follow(); group = groupOf(page());
+const trail = []; let here = page(), goingBack = false;
+addEventListener('hashchange', () => { const p = page(); if (!goingBack && here !== p) trail.push(here); if (trail.length > 40) trail.shift(); goingBack = false; here = p; follow(); group = groupOf(page()); pickFor = null; lastField = ''; picking = false; picked.clear(); cat = ''; render(); scrollTo(0,0); });
+render();
+
+const adopt = r => { st = clone(r); norm(); store.set(KEY, JSON.stringify(st)); render(); };
+if (ACC.mode === 'claude') (async () => { try { if (!window.claude?.use) return; const [db, user] = await Promise.all([claude.use('db'), claude.use('user')]); if (!db || !user) return; const id = await user.id(); if (!id) return;
+  ref = db.doc('data/users/' + id + '/mailing');
+  ref.onSnapshot(s => { if (s.metadata?.fromCache) return; const r = s.exists ? s.data() : null, first = !ready; ready = true; const was = ACC.on; status(true, 'Synchronisé entre tes appareils');
+    if (r?.clients && (r.t || 0) > (st.t || 0)) adopt(r); else { if (first && st.t && st.t > (r?.t || 0)) push(); if (!was && page() === 'compte') render(); }
+  }, () => sync('Synchronisation en échec, gardé sur cet appareil'));
+} catch(e) { sync('Enregistré sur cet appareil'); } })();
+else { const sb = window.supabase.createClient(IC_CONFIG.url, IC_CONFIG.key, {auth:{persistSession:true, autoRefreshToken:true, storageKey:'ic_sb_auth'}}), T = 'influence_mail_state'; let me = null;
+  const pull = async () => { const u = me; const {data, error} = await sb.from(T).select('data').eq('user_id', u.id).maybeSingle(); if (error) throw error; if (me !== u) return;
+    const r = data?.data, mine = store.get(OWNER) === u.id, was = ACC.on; if (!mine) { st = blank(); norm(); store.set(OWNER, u.id); } store.set(OUT, null); ACC.err = ''; ready = true; status(true, 'Synchronisé');
+    if (r?.clients && (!mine || (r.t || 0) > (st.t || 0))) adopt(r); else { if (st.t > (r?.t || 0)) push(); if (!was) render(); } };
+  const offline = e => { if (/influence_mail_state|schema cache/i.test(e?.message)) { ACC.err = 'Il reste à créer la table d’Influence Mail dans Supabase : lance le fichier supabase-influence-mail.sql, puis réessaie.'; store.get(OWNER) || render(); sync('Table Supabase à créer'); } else sync('Hors ligne, gardé sur cet appareil'); };
+  ACC.start = async () => { try { const {data} = await sb.auth.getSession(), u = data.session?.user; if (!u) return; if (me?.id !== u.id) { ready = false; me = u; ACC.mail = u.email || ''; ref = {set: async d => { const {error} = await sb.from(T).upsert({user_id: u.id, data: d, updated_at: new Date().toISOString()}); if (error) throw error; }}; } if (!busy) await pull(); if (!ftoDefault) { const {data:x} = await sb.from('influence_mail_reglages').select('valeur').eq('cle', 'destinataire_factures').maybeSingle(); if (x?.valeur) { ftoDefault = x.valeur; if (page() === 'factures' && document.activeElement?.id !== 'fto') render(); } } } catch(e) { offline(e); } };
+  const out = () => { if (!me) return; me = null; ref = null; ready = false; ACC.mail = ''; store.set(OUT, '1'); status(false, 'Non connecté'); render(); };
+  sb.auth.onAuthStateChange(ev => { if (ev === 'SIGNED_OUT') setTimeout(out); else if (ev === 'SIGNED_IN') setTimeout(ACC.start); });
+  status(false, 'Non connecté'); render(); ACC.start();
+  addEventListener('influence-show', () => { nameUI(); render(); ACC.start(); });
+  document.addEventListener('visibilitychange', () => { if (!document.hidden) ACC.start(); });
+  function nameUI(){ const n = parent.document.getElementById('brandWho'); $('#who').textContent = n ? n.textContent : ''; } nameUI(); }
+}
+</script>
+</body>
+</html>

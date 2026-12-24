@@ -287,13 +287,17 @@ body.v-home .camplist,body.v-camp .camplist{flex:1 1 auto;max-height:none;min-he
 .modal h3{margin:0 0 6px}
 .toast{position:fixed;bottom:22px;left:50%;transform:translateX(-50%);background:#1c1c1f;color:#fff;padding:10px 16px;border-radius:10px;font-size:12.5px;opacity:0;transition:.2s;pointer-events:none}
 .toast.on{opacity:1}
+/* Influence Mail intégré */
+.apps{display:grid;gap:6px;padding-bottom:16px;border-bottom:1px solid #34343a}.appb{display:flex;align-items:center;gap:10px;width:100%;min-height:42px;padding:8px 12px;border:1px solid #34343a;border-radius:10px;background:#1d1d22;color:#e9e8e6;font:600 14px/1.2 -apple-system,BlinkMacSystemFont,"SF Pro Text","Helvetica Neue",Arial,sans-serif;text-align:left;cursor:pointer}.appb svg{width:18px;height:18px;flex:none}.appb:hover{border-color:#f7b27c}.appb i{margin-left:auto;font-style:normal;background:#f7b27c;color:#111;border-radius:999px;font-size:12px;padding:2px 8px}.appb i[hidden]{display:none}.appb.on{background:#f7b27c;border-color:#f7b27c;color:#111}
+#mailFrame{position:fixed;inset:0;width:100%;height:100%;border:0;z-index:50;background:#f4f3f1;display:none}#mailFrame.on{display:block}
 </style>
 </head>
 <body>
 <div class="app">
   <!-- ===== Colonne 1 : choix du modèle ===== -->
   <aside class="side">
-    <div class="brand" id="homeBtn" title="Accueil"><img src="icon-512.png" alt=""><div><b>Influence Contrat</b><small id="brandWho">Agence YLG</small></div></div>
+    <div class="brand" id="homeBtn" title="Accueil"><img src="icon-512.png" alt=""><div><b>Influence</b><small id="brandWho">Agence YLG</small></div></div>
+    <div class="apps" role="group" aria-label="Applications"><button type="button" class="appb on" data-app="contrat" aria-pressed="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8zM14 2v6h6M8 13h8M8 17h5"/></svg>Influence Contrat</button><button type="button" class="appb" data-app="mail" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m4 7 8 6 8-6"/></svg>Influence Mail</button></div>
     <button class="homebox on" id="homeBox"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"><path d="M3 11 12 4l9 7v9h-6v-6H9v6H3z"/></svg>Accueil</button>
 
     <div id="sideForm">
@@ -1890,7 +1894,10 @@ function recordCampaign(){
     const hist=(r.avenants||[]).filter(a=>a.n!==nn).concat([{n:nn,date:S.date_sign,prix:add,deal:dealText(),fichier:S.av.ext?S.ext_file:'',st:S.av.ext?undefined:avSt}]);
     const base=Number(S.av.basePrix)||prev;
     const st=snapS(); if(S.av.ext){ st.ext_prix=String(base+(r.avenants||[]).filter(a=>a.n!==nn).reduce((t,a)=>t+(Number(a.prix)||0),0)+add); } else if(avMedIsNew()) st.med_prix=String(add); else st.total=String((num(S.total)||0)+add); // le contrat consolidé devient la nouvelle base
-    Object.assign(r,{ninf:(S.av.ext?'Contrat externe reçu + avenant':'Contrat envoyé + avenant')+(hist.length>1?'s n°1 à '+hist.length:' n°'+nn),deal:(freeOn()?'FREE · ':'')+dealText(),periode:S.periode,prix:freeOn()?0:base+hist.reduce((t,a)=>t+(Number(a.prix)||0),0),free:freeOn(),avenants:hist,cancelled:false,snap:st,updated:Date.now()});
+    const o0=r.orig||{}, avNoC=!S.av.ext&&o0.type!=='ugc'&&o0.paid==='free'; /* Free au départ */
+    const avFin=avNoC?'Contrat free + avenant'+(hist.length>1?'s n°1 à '+hist.length:' n°'+nn)+(freeOn()?'':hist.length>1?' envoyés':' envoyé'):(S.av.ext?'Contrat externe reçu + avenant':'Contrat envoyé + avenant')+(hist.length>1?'s n°1 à '+hist.length:' n°'+nn), avMail=!S.av.ext&&!freeOn(), avPend=/édité$/.test(r.ninf||'');
+    if(avMail){ r.avTodo=[...new Set([...(avPend&&r.avTodo||[]),nn])].sort((a,b)=>a-b); r.avOk=avFin; } else { delete r.avTodo; delete r.avOk; }
+    Object.assign(r,{ninf:avMail&&avNoC?'Contrat free + avenant n°'+nn+' édité':avMail?(/^Contrat édité/.test(r.ninf||'')?'Contrat édité':'Contrat envoyé')+' + avenant n°'+nn+' édité':avFin,deal:(freeOn()?'FREE · ':'')+dealText(),periode:S.periode,prix:freeOn()?0:base+hist.reduce((t,a)=>t+(Number(a.prix)||0),0),free:freeOn(),avenants:hist,cancelled:false,snap:st,updated:Date.now()});
     if(tv) r.ttc=Math.round(r.prix*(1+tvaRate()/100)*100)/100;
     c.updated=Date.now(); CAMPS.splice(CAMPS.indexOf(c),1); CAMPS.unshift(c); saveCamps(); campList(); return name; }
   if(S.type==='ext'){ const ht=num(S.ext_prix)||0, tt=num(S.ext_ttc);
@@ -1898,7 +1905,7 @@ function recordCampaign(){
     if(!c.brand) c.brand={campagne:campagne(),annee:S.annee};
     c.updated=Date.now(); CAMPS.splice(CAMPS.indexOf(c),1); CAMPS.unshift(c); saveCamps(); campList(); return name; }
   const ht=freeOn()?0:(TOT()||0), tv=!freeOn()&&tvaOn();
-  Object.assign(r,{handle,nom:S.nom,ninf:freeOn()?'-':((r.ninf&&r.ninf!=='-')?r.ninf:'Contrat envoyé'),deal:(freeOn()?'FREE · ':'')+dealText(),periode:S.periode,prix:ht,tva:tv,ttc:tv?Math.round(ht*(1+tvaRate()/100)*100)/100:'',free:freeOn(),cancelled:false,snap:snapS(),orig:snapS(),origDate:S.date_sign,updated:Date.now()});
+  Object.assign(r,{handle,nom:S.nom,ninf:freeOn()?'Contrat free':((r.ninf&&!['-','Contrat free','Contrat envoyé','Contrat édité'].includes(r.ninf))?r.ninf:'Contrat édité'),deal:(freeOn()?'FREE · ':'')+dealText(),periode:S.periode,prix:ht,tva:tv,ttc:tv?Math.round(ht*(1+tvaRate()/100)*100)/100:'',free:freeOn(),cancelled:false,snap:snapS(),orig:snapS(),origDate:S.date_sign,updated:Date.now()});
   c.brand=Object.fromEntries(BRAND_KEYS.map(k=>[k,S[k]]));
   if(S.logo){ c.logo=S.logo; const b=brandKey(); if(b){ LOGOS[b]=S.logo; saveLogos(); } }
   c.updated=Date.now(); CAMPS.splice(CAMPS.indexOf(c),1); CAMPS.unshift(c); // la campagne utilisée remonte en haut
@@ -1987,7 +1994,9 @@ function openCamp(c){
   clearTimeout(RET_T); homeHide(); allOff(); CUR=c; document.getElementById('campView').classList.add('on'); campList(); navNote();
   document.getElementById('cTitle').value=c.title; drawSheet();
 }
-const PAY_OPTS=['Paiement en attente','Payé'], FACT_OPTS=['En attente','Envoyé','Payé'];
+// Free : « Contrat free », aussi pour les lignes enregistrées avec « - »
+const NINF=r=>r.free&&(r.ninf==null||r.ninf==='-')?'Contrat free':(r.ninf??'Contrat envoyé');
+const PAY_OPTS=['Paiement en attente','Payé'], FACT_OPTS=['En attente','Facture reçue','Envoyé','Payé'];
 // ligne jaune pâle dès qu'une facture est déposée
 const rowSt=r=>r.cancelled?'':r.factureDoc?' st-fact':'';
 const factLab=r=>r.facture==='Envoyé'&&r.factureLe?'Envoyé le '+fmtDate(r.factureLe):'';
@@ -2016,8 +2025,8 @@ async function factDrop(i,file){ const c=CUR, r=c&&c.rows[i]; if(!r) return;
   if(!FACT_OK(file)){ toast('Glissez une facture en PDF ou en image'); return; }
   toast('Facture en cours d’ajout…');
   try{ const old=r.factureDoc; const m=await factPut(c,r,file); r.factureDoc=m; if(old) factDel(old);
-    r.factureLe=TODAY(); if(r.sophie!=='Payé'&&r.facture!=='Payé'){ r.facture='Envoyé'; r.sophie='Facture envoyée le '+fmtDate(r.factureLe); }
-    saveCamps(); drawSheet(); toast('Facture de @'+r.handle+' ajoutée'); }
+    r.factureLe=TODAY(); if(r.sophie!=='Payé'&&r.facture!=='Payé'){ r.facture='Facture reçue'; r.sophie='Facture reçue le '+fmtDate(r.factureLe); }
+    saveCamps(); drawSheet(); campList(); toast('Facture de @'+r.handle+' ajoutée · à envoyer dans Influence Mail'); }
   catch(e){ toast('Impossible d’ajouter la facture'+(e&&e.message?' : '+e.message:'')); } }
 let FV={i:-1,url:''};
 const cpGet=()=>{ try{ return {name:(localStorage.getItem('ic_cp_name')||'').trim()||'Sophie',mail:(localStorage.getItem('ic_cp_mail')||'').trim()}; }catch(e){ return {name:'Sophie',mail:''}; } };
@@ -2071,7 +2080,7 @@ function drawSheet(){
   const rows=c.rows.map((r,i)=>`<tr data-ri="${i}" class="${r.cancelled?'cancel':''}${r.free?' free':''}${rowSt(r)}">${i===0?`<td class="notea" rowspan="${n}"><textarea data-note rows="${Math.max(2,n)}" placeholder="Texte libre">${esc(c.note||'')}</textarea><div class="feesline">${feesLines(c).map(esc).join('<br>')}</div></td>`:''}
     <td>${stSel(i,'sophie',r.sophie,PAY_OPTS,r.free?'':PAY_OPTS[0])}</td>
     <td><textarea class="cell" data-r="${i}" data-f="colC" rows="1">${esc(r.colC||'')}</textarea></td>
-    <td><textarea class="cell" data-r="${i}" data-f="ninf" rows="1">${esc(r.ninf??(r.free?'-':'Contrat envoyé'))}</textarea></td>
+    <td><textarea class="cell" data-r="${i}" data-f="ninf" rows="1">${esc(NINF(r))}</textarea></td>
     <td><textarea class="cell" data-r="${i}" data-f="handle" rows="1">${esc(r.handle||'')}</textarea></td>
     <td><textarea class="cell" data-r="${i}" data-f="periode" rows="1">${esc(r.periode||'')}</textarea></td>
     <td>${r.cancelled?'<span class="tag">ANNULÉ</span>':r.free?'<span class="tag zero">€0.00</span>':`<input data-r="${i}" data-f="prix" value="${eur(r.prix)}" inputmode="decimal">`}</td>
@@ -2094,6 +2103,7 @@ document.getElementById('cSheet').addEventListener('change',e=>{
   if(el.dataset.f==='ttc'){ v=String(v).trim()?(num(String(v).replace(/[€\s,]/g,''))||0):''; }
   if(el.dataset.f==='facture'&&v==='Envoyé'&&r.facture!=='Envoyé') r.factureLe=TODAY();
   r[el.dataset.f]=v;
+  if(el.dataset.f==='facture'&&/^Facture (reçue|envoyée) le/.test(r.sophie||'')){ if(v==='Envoyé') r.sophie='Facture envoyée le '+fmtDate(r.factureLe||TODAY()); else if(v==='Facture reçue') r.sophie='Facture reçue le '+fmtDate(r.factureLe||TODAY()); }
   if(el.dataset.f==='sophie'){ if(v==='Payé') r.facture='Payé'; else if(r.facture==='Payé') r.facture='Envoyé'; }
   saveCamps(); drawSheet(); campList();
 });
@@ -2152,7 +2162,7 @@ document.getElementById('fvClose').onclick=()=>{ document.getElementById('factM'
 document.getElementById('fvDl').onclick=()=>{ const r=CUR&&CUR.rows[FV.i]; if(!r||!FV.url) return; const a=document.createElement('a'); a.href=FV.url; a.download=r.factureDoc.name; document.body.appendChild(a); a.click(); a.remove(); };
 document.getElementById('fvRep').onclick=()=>{ FV.add=FV.i; document.getElementById('fvClose').onclick(); document.getElementById('factFile').click(); };
 document.getElementById('fvDel').onclick=async()=>{ const r=CUR&&CUR.rows[FV.i]; if(!r||!r.factureDoc) return; if(!confirm('Supprimer la facture de @'+r.handle+' ?')) return;
-  const m=r.factureDoc; delete r.factureDoc; if(r.facture==='Envoyé') r.facture=''; if(/^Facture envoyée le/.test(r.sophie||'')) r.sophie=''; saveCamps(); document.getElementById('fvClose').onclick(); drawSheet(); factDel(m); toast('Facture supprimée'); };
+  const m=r.factureDoc; delete r.factureDoc; if(r.facture==='Envoyé'||r.facture==='Facture reçue') r.facture=''; if(/^Facture (reçue|envoyée) le/.test(r.sophie||'')) r.sophie=''; saveCamps(); campList(); document.getElementById('fvClose').onclick(); drawSheet(); factDel(m); toast('Facture supprimée'); };
 document.getElementById('cClose').onclick=()=>{ allOff(); document.getElementById('campView').classList.remove('on'); CUR=null; campList(); };
 let ALLY=null;
 function allOff(){ ALLY=null; document.getElementById('campView').classList.remove('allmode'); document.getElementById('cTitle').readOnly=false; }
@@ -2187,7 +2197,7 @@ function xlBlock(ws,c,r0){
   for(let i=0;i<n;i++){
     const r=c.rows[i]||{}, row=ws.getRow(r0+1+i); const lw=(ws.getColumn(9).width||40)*0.95; row.height=Math.max(rowH,Math.ceil(((r.deal||'').length||1)/lw)*15+6);
     const has=!!c.rows[i], ttc=has&&!r.free&&r.ttc!==''&&r.ttc!=null?Number(r.ttc)||0:null;
-    const dft=has&&!r.free&&!r.cancelled; const vals=[null,r.sophie||(dft?PAY_OPTS[0]:''),r.colC||'',has?(r.ninf??(r.free?'-':'Contrat envoyé')):'',r.handle||'',r.periode||'',has?Number(r.prix)||0:null,ttc,r.deal||'',r.facture||(dft?FACT_OPTS[0]:'')];
+    const dft=has&&!r.free&&!r.cancelled; const vals=[null,r.sophie||(dft?PAY_OPTS[0]:''),r.colC||'',has?NINF(r):'',r.handle||'',r.periode||'',has?Number(r.prix)||0:null,ttc,r.deal||'',r.facture||(dft?FACT_OPTS[0]:'')];
     vals.forEach((v,j)=>{ if(j===0) return; const cl=row.getCell(j+1); cl.value=v; cl.font=XL_FONT; cl.border=XL_B; cl.alignment={horizontal:'center',vertical:'middle',wrapText:j===8}; });
     row.getCell(7).numFmt='"€"#,##0.00'; row.getCell(8).numFmt='"€"#,##0.00';
     if(r.free&&!r.cancelled){ row.getCell(7).font={...XL_FONT,bold:true,color:{argb:XL_ORANGE}}; }
@@ -2336,7 +2346,7 @@ document.getElementById('pdfBtn').onclick=()=>{
   if(!fn.ok){ alert('Pour nommer le PDF, il faut la mention influenceur, le nom de la campagne et l’année.'); return; }
   pdfMake.createPdf(makePdf()).download(fn.name);
   const cname=recordCampaign(); S.done=true; saveNow();
-  toast('PDF généré : '+fn.name+(cname?' · ajouté à « '+cname+' »':''));
+  toast('PDF généré : '+fn.name+(cname?' · ajouté à « '+cname+' »'+(freeOn()?'':' · à envoyer dans Influence Mail'):''));
   if(RET_CAMP){ clearTimeout(RET_T); RET_T=setTimeout(backToCamp,700); };
 };
 
@@ -2441,7 +2451,7 @@ async function impGo(){ const todo=IMP.filter(o=>o.on); if(!todo.length) return;
   for(const o of todo){ const c=CAMPS.find(x=>x.key===impKey(o)); if(!c) continue; const handle=o.handle.replace(/^@/,'').trim();
     if(c.rows.some(r=>String(r.handle||'').toLowerCase()===handle.toLowerCase())) continue;
     const prix=o.free?0:(impNum(o.prix)||0);
-    const r={handle,nom:o.nom||'',ninf:o.free?'-':'Contrat envoyé',deal:o.deal||'',periode:o.periode||'',prix,free:!!o.free,tva:false,ttc:'',created:Date.now(),origDate:o.origDate||'',imported:true};
+    const r={handle,nom:o.nom||'',ninf:o.free?'Contrat free':'Contrat envoyé',deal:o.deal||'',periode:o.periode||'',prix,free:!!o.free,tva:false,ttc:'',created:Date.now(),origDate:o.origDate||'',imported:true};
     try{ const m=await factPut(c,r,o._f); r.contratDoc=m; }catch(e){}
     c.rows.push(r); c.updated=Date.now(); n++; }
   saveCamps(); campList(); IMP=IMP.filter(o=>!o.on); impDraw(); toast(`${n} contrat${n>1?'s':''} ajouté${n>1?'s':''} au tableau`);
@@ -2526,6 +2536,37 @@ if(/nohome/.test(location.search)) homeHide();
 S.date_sign=TODAY(); // toujours la date du jour à l’ouverture
 syncUI();
 if('serviceWorker' in navigator&&location.protocol==='https:') navigator.serviceWorker.register('sw.js').catch(()=>{});
+/* ---------- Influence Mail : ouvert par-dessus, les contrats restent en place derrière ---------- */
+/* ---------- pont vers Influence Mail : contrats édités à envoyer, PDF joint, statut ---------- */
+const IC_FIND=id=>{ for(const c of CAMPS) for(const r of c.rows) if(rowId(c,r)===id) return [c,r]; return []; };
+const IC_PREV=new Map(), IC_AV=r=>!!(r.avTodo&&r.avTodo.length&&/avenant n°\d+ édité$/i.test(r.ninf||''));
+window.IC_API={
+  pending:()=>CAMPS.flatMap(c=>c.rows.filter(r=>!r.free&&!r.cancelled&&!r.external&&(r.orig||r.snap)&&(r.ninf==='Contrat édité'||IC_AV(r))).map(r=>({id:rowId(c,r),kind:IC_AV(r)?'avenant':'contrat',n:IC_AV(r)?Math.max(...r.avTodo):0,both:IC_AV(r)&&/^Contrat édité/.test(r.ninf),lang:(r.orig||r.snap).type==='ugc'||((r.orig||r.snap).pays||'FR')==='FR'?'fr':'en',key:c.key,camp:c.name,marque:String((r.snap||{}).marque||(c.brand||{}).marque||''),handle:String(r.handle||''),nom:String(r.nom||''),deal:String(r.deal||''),periode:String(r.periode||'')}))),
+  invoices:()=>CAMPS.flatMap(c=>c.rows.filter(r=>r.factureDoc&&!r.cancelled&&r.facture==='Facture reçue').map(r=>({id:rowId(c,r),camp:c.name,handle:String(r.handle||''),nom:String(r.nom||''),file:String(r.factureDoc.name||'facture')}))),
+  async invoiceFile(id){ const [c,r]=IC_FIND(id); if(!r||!r.factureDoc) return null; const b=await factGet(r.factureDoc); return b?new File([b],r.factureDoc.name||'facture.pdf',{type:r.factureDoc.type||b.type}):null; },
+  compta:()=>cpGet().mail,
+  setBillSent(ids,on){ let n=0; ids.forEach(id=>{ const [c,r]=IC_FIND(id); if(!r) return;
+      if(on){ IC_PREV.set('f'+id,{facture:r.facture,factureLe:r.factureLe,sophie:r.sophie}); r.facture='Envoyé'; r.factureLe=TODAY(); if(r.sophie!=='Payé') r.sophie='Facture envoyée le '+fmtDate(r.factureLe); }
+      else { const p=IC_PREV.get('f'+id); if(!p) return; Object.assign(r,p); }
+      r.updated=Date.now(); c.updated=Date.now(); n++; }); if(n){ saveCamps(); campList(); if(CUR) drawSheet(); } },
+  async pdf(id){ const [c,r]=IC_FIND(id); if(!r) return []; const o=r.orig||r.snap, od=Object.assign({},o,{date_sign:r.origDate||o.date_sign||TODAY()});
+    const L=IC_AV(r)?r.avTodo.map(n=>(r.avenants||[]).find(a=>a.n===n&&a.st)).filter(Boolean).map(a=>Object.assign({},a.st,{av:Object.assign({},a.st.av,{orig:od,prev:r.avenants.filter(x=>x.st&&x.n<a.n).map(x=>x.st)})})):[Object.assign({},o,{av:null})];
+    if(IC_AV(r)&&/^Contrat édité/.test(r.ninf)&&!L.some(x=>x.av.mode==='complet')) L.unshift(Object.assign({},od,{av:null}));
+    const logo=c.logo||LOGOS[String(o.marque||'').trim().toLowerCase()]||''; await logoRatio(logo);
+    const s0=S, docs=[]; try{ L.forEach(st=>{ S=Object.assign({},DEF,st,{logo}); if(!S.date_sign) S.date_sign=r.origDate||TODAY(); const name=fileName().name; docs.push([name,pdfMake.createPdf(makePdf())]); }); } finally{ S=s0; render(); }
+    return Promise.all(docs.map(([name,doc])=>new Promise((ok,ko)=>{ const t=setTimeout(()=>ko(new Error('pdf')),30000); doc.getBlob(b=>{ clearTimeout(t); ok(new File([b],name,{type:'application/pdf'})); }); }))); },
+  setSent(ids,on){ let n=0; ids.forEach(id=>{ const [c,r]=IC_FIND(id); if(!r) return;
+      if(on){ IC_PREV.set(id,{ninf:r.ninf,avTodo:r.avTodo}); r.ninf=IC_AV(r)?(r.avOk||'Contrat envoyé + avenant n°'+Math.max(...r.avTodo)):'Contrat envoyé'; delete r.avTodo; delete r.avOk; }
+      else { const p=IC_PREV.get(id); if(!p) return; if(p.avTodo){ r.avOk=r.ninf; r.avTodo=p.avTodo; } r.ninf=p.ninf; }
+      r.updated=Date.now(); c.updated=Date.now(); n++; }); if(n){ saveCamps(); campList(); if(CUR) drawSheet(); } } };
+{ const badge=()=>{ const b=document.querySelector('.appb[data-app=mail]'), k=IC_API.pending().length, f=IC_API.invoices().length, n=k+f; let i=b.querySelector('i'); if(!i){ i=document.createElement('i'); b.appendChild(i); } i.textContent=n||''; i.hidden=!n; b.title=[k?k+' contrat'+(k>1?'s':'')+' à envoyer':'',f?f+' facture'+(f>1?'s':'')+' à envoyer':''].filter(Boolean).join(', '); };
+  new MutationObserver(badge).observe(document.getElementById('campList'),{childList:true}); badge(); }
+window.openInfluence=what=>{ let f=document.getElementById('mailFrame');
+  if(what==='mail'){ if(!f){ f=document.createElement('iframe'); f.id='mailFrame'; f.title='Influence Mail'; f.allow='clipboard-write'; f.src='mail.html'; document.body.appendChild(f); }
+    f.classList.add('on'); document.title='Influence Mail'; try{ f.contentWindow.dispatchEvent(new f.contentWindow.Event('influence-show')); f.contentWindow.focus(); }catch(e){} return; }
+  if(f) f.classList.remove('on'); document.title='Influence Contrat'; window.focus();
+  if(what==='settings') document.getElementById('setBtn').click(); };
+document.querySelectorAll('.appb').forEach(b=>b.addEventListener('click',e=>{ e.stopPropagation(); if(b.dataset.app==='mail') openInfluence('mail'); else document.getElementById('homeBtn').onclick(); }));
 </script>
 </body>
 </html>
