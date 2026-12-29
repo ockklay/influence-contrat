@@ -1998,8 +1998,8 @@ function openCamp(c){
 // Free : « Contrat free », aussi pour les lignes enregistrées avec « - »
 const NINF=r=>r.free&&(r.ninf==null||r.ninf==='-')?'Contrat free':(r.ninf??'Contrat envoyé');
 const PAY_OPTS=['Paiement en attente','Payé'], FACT_OPTS=['En attente','Facture reçue','Envoyé','Payé'];
-// ligne jaune pâle dès qu'une facture est déposée
-const rowSt=r=>r.cancelled?'':r.factureDoc?' st-fact':'';
+// ligne jaune pâle dès qu'une facture est déposée, ou que la colonne Facture est sur Payé
+const rowSt=r=>r.cancelled?'':r.factureDoc||r.facture==='Payé'?' st-fact':'';
 const factLab=r=>r.facture==='Envoyé'&&r.factureLe?'Envoyé le '+fmtDate(r.factureLe):'';
 function stSel(i,f,v,opts,def,label){ v=v||def||''; const all=v&&!opts.includes(v)?[v,...opts]:opts;
   return `<div class="stw${v?'':' empty'}"><span>${esc(label||v||'à remplir')}</span><select class="stsel" data-r="${i}" data-f="${f}">${def?'':'<option value="">à remplir</option>'}${all.map(o=>`<option${o===v?' selected':''}>${esc(o)}</option>`).join('')}</select></div>`; }
